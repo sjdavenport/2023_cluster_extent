@@ -1,0 +1,109 @@
+This is BibTeX, Version 0.99d
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: arxiv_submission.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 16 items.
+Reallocating 'name_of_file' (item size: 1) to 16 items.
+Reallocating 'name_of_file' (item size: 1) to 23 items.
+Reallocating 'name_of_file' (item size: 1) to 23 items.
+Reallocating 'name_of_file' (item size: 1) to 17 items.
+Reallocating 'name_of_file' (item size: 1) to 18 items.
+Database file #1: ../bibfiles/RFT.bib
+Repeated entry---line 1999 of file ../bibfiles/RFT.bib
+ : @article{Worsley1992
+ :                     ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 2322 of file ../bibfiles/RFT.bib
+ : @article{Worsley1996
+ :                     ,
+I'm skipping whatever remains of this entry
+Database file #2: ../bibfiles/MHT.bib
+Database file #3: ../bibfiles/Statistics.bib
+Repeated entry---line 368 of file ../bibfiles/Statistics.bib
+ : @misc{Nosko1969
+ :                ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 3187 of file ../bibfiles/Statistics.bib
+ : @article{Worsley1992
+ :                     ,
+I'm skipping whatever remains of this entry
+Database file #4: ../bibfiles/TomsPapers.bib
+Database file #5: ../bibfiles/fMRI.bib
+Repeated entry---line 691 of file ../bibfiles/fMRI.bib
+ : @book{Adler1981
+ :                ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 744 of file ../bibfiles/fMRI.bib
+ : @article{Eklund2016
+ :                    ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 1429 of file ../bibfiles/fMRI.bib
+ : @article{Cheng2015
+ :                   ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 2406 of file ../bibfiles/fMRI.bib
+ : @article{Worsley1999b
+ :                      ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 2562 of file ../bibfiles/fMRI.bib
+ : @article{Hayakaka2004
+ :                      ,
+I'm skipping whatever remains of this entry
+Repeated entry---line 2877 of file ../bibfiles/fMRI.bib
+ : @article{Friston1994
+ :                     ,
+I'm skipping whatever remains of this entry
+Database file #6: ../bibfiles/Books.bib
+Repeated entry---line 4 of file ../bibfiles/Books.bib
+ : @book{Adler2007
+ :                ,
+I'm skipping whatever remains of this entry
+Warning--I didn't find a database entry for "TelschowFWER"
+Warning--I didn't find a database entry for "Davenport2021conv"
+Warning--empty publisher in Adler2010
+Warning--empty journal in Aronowich1986
+Warning--can't use both volume and number fields in Belyaev1967
+Warning--can't use both volume and number fields in Nosko1969
+You've used 20 entries,
+            2773 wiz_defined-function locations,
+            760 strings with 8765 characters,
+and the built_in function-call counts, 10116 in all, are:
+= -- 914
+> -- 587
+< -- 16
++ -- 200
+- -- 180
+* -- 856
+:= -- 1554
+add.period$ -- 68
+call.type$ -- 20
+change.case$ -- 116
+chr.to.int$ -- 20
+cite$ -- 44
+duplicate$ -- 432
+empty$ -- 810
+format.name$ -- 212
+if$ -- 2104
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 23
+newline$ -- 114
+num.names$ -- 80
+pop$ -- 222
+preamble$ -- 1
+purify$ -- 99
+quote$ -- 0
+skip$ -- 334
+stack$ -- 0
+substring$ -- 480
+swap$ -- 43
+text.length$ -- 4
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 205
+warning$ -- 4
+while$ -- 94
+width$ -- 0
+write$ -- 278
+(There were 11 error messages)

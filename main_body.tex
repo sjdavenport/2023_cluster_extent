@@ -1,0 +1,946 @@
+\section{Assumptions and HW distributions}\label{S:deriv2}
+%We will want to obtain distributia of quantities at local maxima of a random field. The event that a random field has a local maximum at a given location has probability zero and so in order to condition on it we will need to introduce the notion of HW-distributia. This approach . 
+%
+%This will allow us to prove HW-convergence in probability  of the second derivative at a local maximum. 
+%\subsection{HW distributia}
+%Given a probability space $ \left( \Omega, \mathcal{F}, \mathbb{P} \right) $ and an event $ A \subset \mathcal{F} $ such that $ \mathbb{P}\left( A \right) =  0 $. Suppose that there exists a sequence of events $ (A_n)_{n \in \mathbb{N}}$ such that $ A = \cap_n A_n $ and $\mathbb{P}\left( A_n \right) > 0 $ for all $ n $. Given an event $ B \subseteq \mathcal{F} $ we define the probability of $ B $ HW-conditional on $ A $ to be:
+%\begin{equation*}
+%\mathbb{P}\left( B || A \right) = \lim_{n\rightarrow \infty} \mathbb{P}\left( B | A_n  \right) 
+%=\lim_{n\rightarrow \infty} \frac{\mathbb{P}\left( B \cap A_n \right)}{\mathbb{P}\left( A_n \right)}.
+%\end{equation*}
+%Given random variables $ (Z_n)_{n \in \mathbb{N}},  Z$ then $ HW $-conditional on $ A $ we say that $ Z_n $ converges in law/distribution to $ Z $ and write 
+%\begin{equation*}
+%Z_n \underset{hw}{\overset{d}{\longrightarrow}} Z
+%\end{equation*}
+%if for all $ z $ (conditions)
+%\begin{equation*}
+%\mathbb{P}\left( Z_n \leq z || A\right) \longrightarrow \mathbb{P}(Z \leq z || A).
+%\end{equation*}
+%Note that the event $ A $ is implicit in this notation and needs to be specified. $ HW $-conditional on $ A $ we say that 
+%$ Z_n $ converges in probability to $ Z $ and write 
+%\begin{equation*}
+%Z_n \underset{hw(A)}{\overset{\mathbb{P}}{\longrightarrow}} Z \text{ or } Z_n \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}}
+%\end{equation*}
+%(when $ A $ is specified)
+%if for all $ \epsilon > 0 $, 
+%\begin{equation*}
+%\mathbb{P}\left( \left| Z_n -Z\right| > \epsilon || A\right) \longrightarrow 0 \text{ as } n \rightarrow \infty.
+%\end{equation*}
+
+\subsection{Assumptions}
+% TODO get rid of C^3 and S compact, only used here so that you didn't have to state Dan's C2 condition. Need to investigate that condition further!
+Throughout we will take $ Y:S \rightarrow \mathbb{R} $ to be a mean-zero real a.s. thrice continuously differentiable Gaussian random field on a probability space $ \mathcal{P} = (\Omega, \mathcal{F}, \mathbb{P}) $ with compact domain $ S \subset \mathbb{R}^D $ for some dimension $ D \in \mathbb{N} $, where $ \mathbb{N} $ denotes the set of positive integers. Note that since $ S $ is bounded, $ \text{diam}(S) := \sup_{s,t \in S} \left\lVert s -t  \right\rVert < \infty$. We will write $ \sigma^2 = \var(Y)$, evaluated pointwise, let $ \text{int}(S) $ denote the interior of $ S  $ and for $ t \in S $ let
+\begin{align*}
+Y_i(t) = \nabla_i Y(t) := \frac{\partial Y(t)}{\partial t_i} \text{ and }
+Y_{ij}(t) = \nabla_{ij} Y(t)  := \frac{\partial^2 Y(t)}{\partial t_i t_j} \text{ for } i,j = 1, \dots, D.
+\end{align*}
+%\begin{align*}
+%Y_i(t) = \frac{\partial Y(t)}{\partial t_i}, \quad\nabla Y(t) = (Y_1(t), \dots, Y_D(t))^T \text{ and }\\
+%Y_{ij}(t) = \frac{\partial^2 Y(t)}{\partial t_i t_j},\quad \nabla^2 Y(t) = (Y_{ij}(t))_{1 \leq i,j \leq D}.
+%\end{align*}
+For $ t \in S $ and $ \epsilon > 0 $ we will take $ B_\epsilon(t) $ to be the open $ D $-dimensional ball of radius $ \epsilon $ that is centred at $ t $ and write $ \mybar{B}_\epsilon(t) $ to denote its closure. We will also take $ \phi $ to be the density of the standard normal random variable. In order to prove our results we will impose the following assumptions on $ Y $.
+\begin{assumption}\label{ass:tame}
+	\begin{enumerate}[label=(\alph*)]
+		\item For every $ s, t \in S $ with $ s \not= t $, the Gaussian random vector
+		\begin{equation*}
+		(Y(s), \nabla Y(s), Y_{jk}(s), Y(t), \nabla Y(t), Y_{jk}(t), 1 \leq j,k \leq D)
+		\end{equation*}
+		is non-degenerate.
+		\item There exists a real integrable random variable $ L $ on $ \mathcal{P} $ such that 
+		\begin{equation*}
+		\left| Y(t) - Y(s) \right| \leq L\left\lVert t - s \right\rVert
+		\end{equation*}
+		for all $ t,s \in S $.
+		\item For some $ V \in \mathbb{R} $, there exists a real random vector $ X \in \mathbb{R}^{V}$ on $ \mathcal{P} $, indexed by a set $ \mathcal{V} $ containing $ V $ elements, and a constant $ c' \in \mathbb{R} $ such that 
+		\begin{equation*}
+		\left\lVert   \nabla Y(t) - \nabla Y(s) \right\rVert  \leq c'\sum_{l \in \mathcal{V}} \left| X(l) \right|\left\lVert t - s \right\rVert
+		\end{equation*}
+		for all $ t,s \in S $. Assume further that for each $ t \in \text{int}(S) $ there exists some $ r > 0 $ such that $ \sup_{l \in \mathcal{V}}\sup_{s \in \bar{B}_r(t)} p_{\nabla Y(t)|X(l), \nabla^2 Y(s), Y(s)} < \infty.$ Hereon we will write $ L' = c' \sum_{l \in \mathcal{V}}\left| X(l) \right| $.
+		\item For $ 1\leq i,j \leq D  $, there exist real constants $ c_{ij} $ such that for all $ t,s \in S, $
+		\begin{equation*}
+		\left| Y_{ij}(t) - Y_{ij}(s) \right| \leq c_{ij}\sum_{l \in \mathcal{V}} \left| X(l) \right|\left\lVert t - s \right\rVert
+		\end{equation*}
+		Hereon we will write $ L_{ij} = c_{ij}\sum_{l \in \mathcal{V}} \left| X(l) \right| $. We will further assume that for each $l \in \mathcal{V}, \left| X(l) \right|^D $ is integrable, that $ \sup_{t \in S} \mathbb{E}\left[ \left| X(l) \right|^{2D} | \nabla Y(t) = 0 \right]  < \infty$ and that there exists some $ \epsilon > 0 $ such that 
+		\begin{equation*}
+		\mathbb{E}\left[ \left( \sum_{l \in \mathcal{V}} \left| X(l) \right|\right)^{1+\epsilon}  \right]< \infty.
+		\end{equation*}
+		% 	TODO include explanation for each condition. Final one needed so that g) in Adler 2007 holds!
+		% 	 and that for each $ t \in \text{int}(S) $ there exists some $ r > 0 $ such that $ \sup_{1\leq v \leq V}\sup_{i,j}\sup_{s \in \bar{B}_r(t)} p_{\nabla Y(t)|L_{ij}, \nabla^2 Y(s), Y(s)} <  \infty.$ 
+		\item $ \sigma^2:S \rightarrow \mathbb{R} $ is continuous.
+	\end{enumerate}	
+\end{assumption}
+
+% TODO note that if you use different X(l) in b and c, then you need to add a bound on the pdf in 1c just like in 1b. for now okay though as we assume they are the same!
+
+% TODO check conditions for continuity of the mean and the variance for Lemma 7.2
+
+%Note that assumption b implies Dan's assumption!
+Let us now define a useful class of random fields that satisfy these assumptions.
+\begin{definition}
+	Given a finite lattice $ \mathcal{V} \subset \mathbb{R}^D $ and real random variables $ \left\lbrace X(l): l \in \mathcal{V} \right\rbrace $ and a continuous kernel $ K:\mathbb{R}^D \rightarrow \mathbb{R} $, define the \textbf{convolution field} $ Y:\mathbb{R}^D \rightarrow \mathbb{R} $ such that for each $ s \in \mathbb{R}^D $, 
+	\begin{equation*}
+	Y(s) = \sum_{l \in \mathcal{V}} K(s-l) X(l).
+	\end{equation*}
+	We will use the notation $ (Y, X, \mathcal{V}, K) $ to denote the convolution field and will write $ \mathbb{V}(X) $ to denote the $ \left| \mathcal{V} \right| $ length vector each entry of which is a distinct element of $ \left\lbrace X(l): l \in \mathcal{V} \right\rbrace $. We say that $ (Y, X, \mathcal{V}, K) $ is a \textbf{Gaussian convolution field} if $ \mathbb{V}(X) $ is a Gaussian random vector.
+\end{definition}
+Convolution fields were introduced in \cite{TelschowFWER}. They appear in a number of diverse settings; in particular in brain imaging where it may be most interesting to apply our theoretical results in practice. In \cite{Davenport2021conv} (Chapter \ref{chap:voxelwise}) we showed that they can be used to accurately control the familywise error rate in fMRI when conducting voxelwise inference.
+\begin{definition}
+	It is often convenient to work with constant variance fields as they have the property that the field is independent of its derivative. Given a convolution field $ (Y, X, \mathcal{V}, K) $ we define the \textbf{scaled convolution field} to be the variance 1 random field $ Z:\mathbb{R}^D \rightarrow \mathbb{R} $ such that 
+	\begin{equation*}
+	Z = \frac{Y}{\sigma}.
+	\end{equation*}
+	where division is calculated pointwise.
+\end{definition}
+As with $ Y $, we will denote the partial derivatives of $ K $ and $ Z $ using subset indices. Importantly convolution fields typically have non-degenerate marginal distributions. To show this we need to introduce a relevant notion of linear independence of functions.
+\begin{definition}
+	Given a $ D $-dimensional lattice $ \mathcal{V} $, we say that functions $ f_1, \dots, f_n: \mathbb{R}^D \rightarrow \mathbb{R}$ are $ \mathcal{V} $-linearly independent if given constants $ a_1, \dots, a_{n} \in \mathbb{R} $ (some $ n \in \mathbb{N} $) and any $ s \in \mathbb{R}^D $, the relation 
+	\begin{equation*}
+	\sum_{i = 1}^n a_i f_i(s - l) = 0
+	\end{equation*}
+	holding for all $ l \in \mathcal{V}$ implies that $ a_i = 0 $ for all $ i = 1, \dots, n$. We say that they are doubly  $ \mathcal{V} $-linearly independent if given constants $ a_1, \dots, a_{n}, b_1, \dots, b_n \in \mathbb{R} $ and any $ s \not= t \in \mathbb{R}^D $, the relation 
+	\begin{equation*}
+	\sum_{i = 1}^n a_i f_i(s - l) +	\sum_{i = 1}^n b_i f_i(t - l)= 0
+	\end{equation*}
+	holding for all $ l \in \mathcal{V}$ implies that $ a_i = b_i =  0 $ for all $ i = 1, \dots, n$.
+\end{definition}
+Let $ \mathbb{V} $ denote the \textbf{vech} operation sending $ D $ dimensional symmetric matrices to $ \mathbb{R}^{D(D+1)/2} $, see Section \ref{App:vech} for a formal definition. Given these definitions we have the following Lemma.
+\begin{lemma}\label{lem:nondegen}
+	Let $ (Y, X, \mathcal{V},K) $ be a convolution field with twice differentiable $ D $-dimensional kernel $ K $ such that $ \mathbb{V}(X) $ is a non-degenerate Gaussian vector and $ K, K_i, K_{jk}$ for $ 1 \leq i,j,k \leq D $ are $ \mathcal{V} $-linearly independent. Let $ Z $ be the corresponding scaled field. Then for all $ s \in \mathbb{R}^D $,
+	\begin{equation*}
+	(Y(s), \nabla Y(s), (\mathbb{V}(\nabla^2 Y(s)))^T)^T \text{ and }	(Z(s), \nabla Z(s), (\mathbb{V}(\nabla^2 Z(s)))^T)^T
+	\end{equation*}
+	are non-degenerate Gaussian random vectors. If  $ K, K_i, K_{jk}$ are doubly $ \mathcal{V} $-linearly independent then Assumption \ref{ass:tame}a holds for $ Y $ and $ Z. $
+\end{lemma}
+\begin{proof}
+	Given $ s \in \mathbb{R}^D$, suppose that there exist sets of real constants $ a, a_i, a_{jk}, c$ ($ 1 \leq i \leq D, 1 \leq j \leq k \leq D $) such that 
+	\begin{equation*}
+	aY(s) + \sum_{i = 1}^D a_{i} Y_i(s) + \sum_{ 1 \leq j \leq k \leq D} a_{jk} Y_{jk}(s) = c.
+	\end{equation*}
+	Non-degeneracy of $ \mathbb{V}(X) $ then implies that for all $ l \in \mathcal{V} $
+	\begin{equation*}
+	a K(s-l)  + \sum_{i = 1}^D a_i K_i(s-l) + \sum_{ 1 \leq j \leq k \leq D} a_{jk} K_{jk}(s-l) = 0,
+	\end{equation*}
+	which by the linear independence constraint implies that the constants are all zero. This proves non-degeneracy of $ (Y(s), \nabla Y(s), \mathbb{V}(\nabla^2 Y(s))^T)^T $. For the scaled field, we note that 
+	\begin{equation*}
+	\nabla	\frac{Y}{\sigma} = \frac{\nabla Y}{\sigma} - \frac{Y \nabla \sigma}{\sigma^2} = \frac{\nabla Y}{\sigma} - \frac{\nabla \sigma}{\sigma}\left( \frac{Y}{\sigma} \right)
+	\end{equation*}
+	and 
+	\begin{equation*}
+	\nabla^2 \frac{Y}{\sigma} = \frac{\nabla^2 Y}{\sigma} - \frac{2\left( \nabla Y \right)^T(\nabla \sigma)}{\sigma^2} - \frac{Y\nabla^2 \sigma}{\sigma^2} + \frac{2(\nabla \sigma)^T(\nabla \sigma)Y}{\sigma^3}.
+	\end{equation*}
+	So a linear combination of $ \frac{Y}{\sigma}, \nabla_i \frac{Y}{\sigma}, \nabla_{ij}^2  \frac{Y}{\sigma}$ yields a linear combination of $ Y, Y_i, Y_{jk} $. This means that non-degeneracy of $ (Z(s), \nabla Z(s), \mathbb{V}(\nabla^2 Z(s))^T)^T $ is equivalent to non-degeneracy of $ (Y(s), \nabla Y(s), \mathbb{V}(\nabla^2 Y(s))^T)^T $. The proof of the second claim follows similarly. 
+\end{proof}
+Non-degeneracy is one of the conditions for the Gaussian Kinematic formula to hold for convolution fields. In our context it is needed in order to ensure that $ Y $ satisfies the KR (Kac-Rice) conditions \citep{Adler2007} and we will use it to prove that the bounds on the conditional pdfs, required in Assumption \ref{ass:tame}, hold. \noindent Taking $ (X(l))_{l \in \mathcal{V}} $ to be jointly Gaussian and restricting $ Y $ to a compact $ S \subset \mathbb{R} $ ensures that $ Y $ falls under our desired framework. In particular we have the following result.
+\begin{proposition}\label{prop:convass}
+	Let $ (Y, X, \mathcal{V},K) $ be a $ D $-dimensional convolution field such that $ \mathbb{V}(X) $ is a non-degenerate Gaussian random vector and $ K $ is a $ C^3 $ kernel such that $ K, K_i, K_{jk}$ for $ 1 \leq i,j,k \leq D $ are doubly $ (\mathcal{V}\setminus l) $-linearly independent for all $ l \in \mathcal{V} $. Then $ Y $ restricted to $ S $ satisfies Assumption \ref{ass:tame}.
+\end{proposition}
+\begin{proof}
+	Assumption \ref{ass:tame}a holds by the previous Lemma. Now let 
+	\begin{equation*}
+	S' = \left\lbrace s - l: s \in S, l \in \mathcal{V} \right\rbrace,
+	\end{equation*}
+	then $ 	S' $ is bounded as $ S $ is bounded and $ \mathcal{V} $ is finite. Given $ t, s \in S,$
+	\begin{equation*}
+	\left| Y(t) - Y(s) \right| \leq \sum_{l \in \mathcal{V}} \left| X(l) \right| \left| K(s-l) - K(t-l) \right| \leq \sup_{s' \in S'}\left\lVert \nabla K(s')  \right\rVert\sum_{ l \in \mathcal{V}} \left| X(l) \right| \left\lVert s-t \right\rVert
+	\end{equation*}
+	so that Assumption \ref{ass:tame}b is satisfied as $ \nabla K $ is continuous. Since $ K $ is $ C^3 $ we can apply the same argument to the first two derivatives of $ Y $ to show that the Lipschitz requirements of Assumption \ref{ass:tame}c,d are satisfied with Lipschitz constants of the form $ c \sum_{l \in \mathcal{V}}\left| X(l) \right| $ for some constant $ c $.
+	
+	Given $ t \in \text{int}(S) $, choose $ r > 0 $ such that $ \mybar{B}_r(t) \subset S $. Then for all $ s \in \mybar{B}_r(t) $, for each $ l \in \mathcal{V} $, $ \left( \nabla Y(t), X(l), Y(s), \mathbb{V}(\nabla^2 Y(s))^T\right)^T$ is a non-degenerate Gaussian random vector (arguing as in Lemma \ref{lem:nondegen}) with continuous covariance structure so, by compactness of the ball, there exists a bound on the supremum of the required conditional pdf for Assumption \ref{ass:tame}c.  The integrability conditions follow as the Gaussian distribution has finite moments and as for each $ l \in \mathcal{V} $, $ (X(l), \nabla Y(t)) $ has a continuous covariance structure.
+	%	Note need the continuous covariance structure so that det(Sigma) (for Sigma being the conditional covariance) is bounded above. as exp(-x^2) \leq 1! and the rest are just constants.
+\end{proof}
+
+In our context convolution fields provide a realistic example that is easy to work with and satisfies all of our  assumptions. Importantly, scaled convolution fields also satisfy these assumptions.
+\begin{proposition}
+	Let $ (Y, X, \mathcal{V}, K) $ be a  $ D $-dimensional convolution field satisying the conditions of Proposition \ref{prop:convass}. Let $ K $ have support $ A $ and suppose that 
+	\begin{equation*}
+	S \subset \left\lbrace x \in \mathbb{R}^D: x = l+a, \text{ some } l \in \mathcal{V} \text{ and } a \in A\right\rbrace.
+	\end{equation*}
+	Then $ \frac{Y}{\sigma} $ restricted to $ S $ satisfies Assumption \ref{ass:tame}.
+\end{proposition}
+\begin{proof}
+	$ S $ is bounded and so contained within a compact set meaning that the variance is bounded above and below. The bound below is greater than 0 since for it to be equal to zero would mean there was a point in $ S $ at which the field had zero variance which would imply that $ \mathbb{V}(X)$ were non-degenerate. 
+	By the mean value inequality, for all $ s,t \in S $,
+	\begin{equation*}
+	\left| \frac{Y(t)}{\sigma(t)} - \frac{Y(s)}{\sigma(s)} \right| \leq \sup_{s' \in S}\left\lVert \nabla \frac{Y(s')}{\sigma(s')} \right\rVert \left\lVert t-s \right\rVert,
+	\end{equation*}
+	and we have
+	\begin{align*}
+	\sup_{s' \in S}\left\lVert \nabla \frac{Y(s')}{\sigma(s')} \right\rVert 
+	&= \sup_{s' \in S} \left\lVert \frac{\nabla Y(s')}{\sigma(s')} - \frac{\nabla \sigma(s')Y(s')}{\sigma^2(s')}\right\rVert\\
+	&\leq \frac{L}{\inf_{s' \in S} \sigma(s)} + \sup_{s'\in S} \left| Y(s') \right|\frac{\sup_{s' \in S} \left\lVert \nabla \sigma(s') \right\rVert}{\inf_{s' \in S} \sigma^2(s')}.
+	\end{align*}
+	%	 As \left| dY \right| = \left| lim (Y(x+h) - Y(x))/h \right| \leq L, since a_n \rightarrow a \implies \left| a_n \right| \rightarrow \left| a \right|, i.e. \left| a \right| = \lim_{n \rightarrow \infty} \left| a_ns \right| \leq L.
+	The kernel is bounded above (as discussed in the proof of Proposition \ref{prop:convass}) by some constant $ K^* $ and so 
+	\begin{equation*}
+	\sup_{s' \in S} \left| Y(s') \right| \leq K^* \sum_{l \in \mathcal{V}} \left| X(l) \right|.
+	\end{equation*}
+	This means that an integrable Lipschitz bound exists so that Assumption \ref{ass:tame}b is satisfied. Arguing similarly for the first and second derivatives for each of them we obtain Lipschitz constants of the form \begin{equation*}
+	c \sum_{l \in \mathcal{V}} \left| X(l) \right|.
+	\end{equation*}
+	Arguing as in the proof of Proposition \ref{prop:convass} it follows that the remaining constraints of Assumption \ref{ass:tame} are satisfied.
+\end{proof}
+
+The linear independence condition is satisfied for a wide-range of kernels and lattices. In particular we have the following.
+
+\begin{proposition}\label{trollol}
+	Let $ K $ be the $ D $-dimensional Gaussian kernel and let $ \mathcal{V} $ be a $ D $-dimensional lattice such that for each $ d = 1,\dots, D $, there exist at least 3 points of $ \mathcal{V} $ with distinct $ d $th entries. Then $ K, K_i, K_{jk}$ for $ 1 \leq i,j,k \leq D $ are $ \mathcal{V} $-linearly independent.
+\end{proposition}
+\begin{proof}
+	For $ 1\leq i,j,k \leq D $, and $ x \in \mathbb{R}^D $, $ K_i(x) = x_i K(x) $ and $ K_{jk}(x) = (x_jx_k + \delta_{jk})K(x)$, where here $ \delta $ denotes the dirac delta function. So given $ s \in \mathbb{R}^D $, if there exist constants $ a, a_i, a_{jk} $ such that 
+	\begin{equation*}
+	a K(s-l)  + \sum_{i = 1}^D a_i K_i(s-l) + \sum_{ 1 \leq j \leq k \leq D} a_{jk} K_{jk}(s-l) = 0,
+	\end{equation*}
+	for all $ l\in \mathcal{V} $, then by the linear independence condition it follows that 
+	\begin{equation}\label{eq:lincor}
+	a  + \sum_{i = 1}^D a_i(s_i-l_i) + \sum_{ 1 \leq j \leq k \leq D} a_{jk} \left( (s_j - l_j)(s_k - l_k)  + \delta_{jk} \right)= 0.
+	\end{equation}
+	Given $ i = 1, \dots, D $, if we fix $ (l_1, \dots, l_{i-1}, l_{i+1}, \dots, l_D) $ then (\ref{eq:lincor}) is a quadratic in $ l_i $ so the only way that it can have more than 2 distinct solutions is if $a_{ii} = 0 $ and 
+	\begin{equation*}
+	a_i + \sum_{j \not= i} a_{ij}(s_j - l_j) = 0.
+	\end{equation*}
+	If $ a_{ij} \not= 0 $ for some $ j \not=i $ then will only be 1 distinct solution for $ l_j $ which is a contradiction. As such it follows that $ a_i, a_{ij} = 0 $ for all $ i,j $ and that $ a = 0.$
+\end{proof}
+
+In order to ensure that the Gaussian kernel and its derivatives are $ \mathcal{V}\setminus l $ independent for all $ l \in \mathcal{V} $ it is thus sufficient that the lattice has at least 4 points in each direction. In most applications (e.g. in fMRI) this assumption is easily satisfied. Double linear independence holds for the Gaussian kernel but is more difficult to show. However, arguing as in the proof of the above proposition, it can easily be shown to hold for any polynomial kernel given a large enough lattice.
+
+\subsection{HW distributia}
+The event that $ Y $ has a maximum at a point $ t_0 \in \text{int}(S)$ can be written as  
+\begin{equation*}
+\mathcal{M}(t_0) := \left\lbrace \nabla Y(t_0) = 0 \text{ and } \nabla^2 Y(t_0) \prec 0 \right\rbrace 
+\end{equation*}
+This event has probability zero and so in order to condition on it we will invoke HW (horizontal window) distributions as in \cite{Adler1981}, \cite{Cau1999} and \cite{Cheng2015}. (See \cite{Kac1959} for a discussion of the motivation behind using horizontal as opposed to vertical windowing.) In particular given $ u \in \mathbb{R} $ we will want to condition on observing a maximum above a threshold $ u $ at $ t_0 $: conditioning on the event
+\begin{equation*}
+\mathcal{M}_u(t_0) := \mathcal{M}(t_0) \cap \left\lbrace Y(t_0) > u \right\rbrace.
+\end{equation*}
+In order to do so, for $ T \subset S $ let 
+\begin{equation*}
+\mathcal{M}(T) := \bigcup_{t \in T} \mathcal{M}(t).
+\end{equation*}
+Then, given $ A \subseteq \mathcal{F} $, we define the probability of $ A $ HW-conditional on $ \mathcal{M}_u(t_0) $ to be 
+\begin{equation*}
+\mathbb{P}\left( A || \mathcal{M}_u(t_0) \right) := \lim_{r\rightarrow 0} \mathbb{P}\left( A | \mathcal{M}(U_{r}(t_0)), Y(t_0) > u  \right) =\lim_{r\rightarrow 0}  \frac{\mathbb{P}\left( A \cap \mathcal{M}(U_{r}(t_0)), Y(t_0) > u \right)}{\mathbb{P}\left(\mathcal{M}(U_{r}(t_0)), Y(t_0) > u\right)}
+\end{equation*}
+where for $ r > 0 $, $ U_{r}(t_0) $ is the $ D $-dimensional open cube of side length $ r $ centred at $ t_0. $ We can similarly define the probability of $ A $ HW-conditional on $ \mathcal{M}(t_0) $ to be
+\begin{equation*}
+\mathbb{P}\left( A || \mathcal{M}(t_0) \right) = \lim_{r\rightarrow 0}  \frac{\mathbb{P}\left( A \cap \mathcal{M}(U_{r}(t_0)) \right)}{\mathbb{P}\left( \mathcal{M}(U_{r}(t_0)) \right)}.
+\end{equation*}
+%these events can be approximated using horizontal windows in the same manner as above but with the additional requirements that $ Y(t_0) > u - \epsilon $ for the former and $ u+h > Y(t_0) > u - h $ for the latter.
+Let $ (V_n)_{n \in \mathbb{N}},V$ be a sequence of real random variables on $ (\Omega, \mathcal{F}, \mathbb{P}) $, then HW-conditional on $ \mathcal{M}_u(t_0) $ we say that $ V_n $ converges HW in probability to $ V $ and write 
+\begin{equation*}
+V_n \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} V
+\end{equation*}
+%(using the later when $U $ and $ t_0  $ are clearly specified)
+(where $ t_0 $ is taken to be implicit) if for all $ \delta > 0 $, 
+\begin{equation*}
+\mathbb{P}\left(\left\lVert V_n -V \right\rVert > \delta ||\mathcal{M}_u(t_0) \right) \longrightarrow 0 \text{ as } n \rightarrow \infty.
+\end{equation*}
+% TODO? DO WE NEED THIS PART OF THE DEfINiTION? We can similarly define this notion conditional on $ \mathcal{M}(t_0) $, and in a slight abuse of notation will also write $ Z_n \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} Z $ in this case.
+%Note that we need $ t_0 $ to lie within the interior of $ S $ so that we can take open balls around it. (MAYBE COULD BE DROPPED by being more careful!)
+We observe that
+\begin{equation*}
+\mathcal{M}(U_r(t_0)) = \left\lbrace \mu(U_r(t_0)) \geq 1 \right\rbrace .
+\end{equation*}
+where for $ T \subset S $, $ \mu(T) $ is the number of maxima of $ Y $ that lie within $ T. $ In order to evaluate HW probabilities we will take advantage of the fact that on a small ball the number of local maxima that occur is zero or one with high probability. As a result the probability of at least one maximum occurring is close to the expected number of maxima.
+The following Lemma, which is a generalization of part of the proof of \cite{Cheng2015}'s Theorem 2.1, formalizes this. Note that the conditions of \cite{Cheng2015} are satisfied given Assumption \ref{ass:tame}a and the fact that $ Y $ is $ C^3 $ and $ S $ is compact.
+% TODO check if Assumtion 1d already provides the necessary condition for Dan's paper.
+\begin{lemma}\label{lem:order}
+	Suppose that $ Y $ satisfies Assumption \ref{ass:tame}a, then given $ A \subseteq \mathcal{F}$ and $ t_0 \in \text{int}(S) $, as $ r \rightarrow 0, $
+	\begin{equation*}
+	\mathbb{E}\left[  \mu(U_r(t_0))1[A]\right] - \mathbb{P}\left(\mu(U_r(t_0)) \geq 1, A\right) =  o(r^{D}).
+	\end{equation*}
+	%	and for all $ v $,
+	%	\begin{equation*}
+	%	\mathbb{E}\left[  \mu_{> v}(t_0, \epsilon)1[A]\right] - \mathbb{P}\left( \mu_{>v}(t_0, \epsilon) \geq 1, A\right) =  o(\epsilon^{N})
+	%	\end{equation*}
+\end{lemma}
+\begin{proof}
+	Using the fact that $ 1 = \sum_{i = 0}^{\infty} 1[  \mu(U_r(t_0)) = i] $ and, for $ j \in \mathbb{N}_0 := \mathbb{N} \cup \left\lbrace 0 \right\rbrace $, letting $ p_j = \mathbb{P}(A, \mu(U_r(t_0)) = j)  $,
+	we have:
+	\begin{align*}
+	\mathbb{E}\left[  \mu(U_r(t_0))\right. &\left.1[A] \right] - \mathbb{P}\left( \mu(U_r(t_0)) \geq 1, A \right) = \\
+	&=\mathbb{E}\left[ \sum_{j = 1}^{\infty}j 1[A, \mu(U_r(t_0))  = j)] - \sum_{j = 1}^{\infty} 1[A, \mu(U_r(t_0))  = j )]\right]\\
+	&= \sum_{j = 2}^{\infty} (j-1) p_j  \leq \sum_{j = 2}^{\infty} \frac{j(j-1)}{2}p_j = \frac{1}{2}\mathbb{E}\left[ \mu(U_r(t_0)) (\mu(U_r(t_0))  - 1)1[A] \right]\\
+	&\leq \frac{1}{2}\mathbb{E}\left[ \mu(U_r(t_0)) (\mu(U_r(t_0))  - 1)\right] = o(r^{D})
+	\end{align*} 
+	where the last inequality holds as $ \mu(U_r(t_0)) \in \mathbb{N}_0$ so $ \mu(U_r(t_0))(\mu(U_r(t_0))-1) \geq 0 $ and
+	%	where the last equality holds by Lemma 4.1 from \cite{Cheng2015}. Another way to see the last partni is to observe that:
+	\begin{equation*}
+	\sum_{j = 2}^{\infty} \frac{j(j-1)}{2}p_j \leq \sum_{i = 2}^{\infty} \frac{j(j-1)}{2}\mathbb{P}\left( \mu(U_r(t_0)) = j \right) = \frac{1}{2}\mathbb{E}\left[ \mu(U_r(t_0)) (\mu(U_r(t_0))  - 1)\right] = o(r^D).
+	\end{equation*}
+	%	The second part follows similarly as $ \mu_{> v} \leq \mu. $
+\end{proof}
+This result will prove to be very useful in our context as the expected number of maxima is a well studied quantity and we can take advantage of results of \cite{Adler2007}, such as the Kac-Rice formula, in order to evaluate and bound it.
+
+\subsection{HW convergence of the field and its derivatives}
+At high thresholds the (scaled) distribution of the excess height of an excursion above the threshold is asymptotically exponential. This result is stated in \cite{Cheng2015} without proof as a consequence of their Corollary 2.4. In fact, in order to show this we need to obtain the following small modification of their result (the difference being that our statement allows $ w $ to depend on $ u $).
+\begin{proposition}\label{prop:Chenggen}
+	Suppose that $ Y $ satisfies Assumption \ref{ass:tame}a and is mean zero and has unit-variance. Then given $ t_0 \in \text{int}(S) $, as $ u \rightarrow \infty $, given $ w = w(u), $
+	\begin{equation*}
+	\mathbb{P}\left( Y(t_0) > u + w || \mathcal{M}_u(t_0)\right) = \frac{(u+w)^{D-1}e^{-(u+w)^2/2}(1 + O((u+w)^{-2}))}{u^{D-1}e^{-u^2/2}(1 + O(u^{-2}))}.
+	\end{equation*}
+\end{proposition}
+\begin{proof}
+	The proof is essentially the same as that of \cite{Cheng2015}'s Corollary 2.4, see Section \ref{app:Chenggen} for the details.
+\end{proof}
+Using this proposition we can prove the following theorem.
+\begin{theorem}\label{lem:expdist}
+	Suppose that $ Y $ satisfies Assumption \ref{ass:tame}a and is mean zero and has unit-variance. Then given $ t_0 \in \text{int}(S) $ and $ x \geq 0$, as $ u \rightarrow \infty $,
+	\begin{equation*}
+	\mathbb{P}\left( u(Y(t_0)-u) > x || \mathcal{M}_u(t_0) \right) \conv e^{-x}.
+	\end{equation*}
+	Furthermore,
+	\begin{equation*}
+	\frac{Y(t_0)}{u} \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} 1.
+	\end{equation*}
+\end{theorem}
+\begin{proof}
+	By Proposition \ref{prop:Chenggen}, as $ u \rightarrow \infty $,
+	\begin{align*}
+	\mathbb{P}\left( u(Y(t_0)-u) > x || \mathcal{M}_u(t_0) \right) &= \mathbb{P}\left( Y(t_0) - u > x/u || \mathcal{M}_u(t_0)\right)\\
+	&=\frac{\left( \frac{x}{u} + u \right)^{D-1}e^{-(u+x/u)^2/2}(1 + O((u+x/u)^{-2}))}{u^{D-1}e^{-u^2/2}(1 + O(u^{-2}))}\conv e^{-x}. 
+	\end{align*}
+	Since the scaled height above the threshold is asymptotically exponential the second result follows immediately. More formally we see that, for each $ \delta > 0 $ as $ u \rightarrow \infty, $
+	\begin{align*}
+	\mathbb{P}\left( \frac{Y(t_0)}{u} > 1 + \delta || \mathcal{M}_u(t_0) \right) &= \frac{(\delta u+u)^{D-1}e^{-(\delta u+u)^2/2}(1+O((u+\delta u)^{-2}))}{u^{D-1}e^{-u^2/2}(1+O(u^{-2}))} \\
+	&\sim (1+\delta)^{D-1} e^{-\delta^2 u^2 - 2\delta u^2} \conv 0,
+	\end{align*}
+	from which the second result follows as $ Y(t_0) > u $ on the event $ \mathcal{M}_u(t_0) $.
+\end{proof}
+As observed in \cite{Cheng2015}, these results generalize those of \cite{Nosko1969} in that stationarity is no longer required for them to be valid. We will make use of this exponential distribution in Section \ref{S:Gform} when we bound components of the excursion set using inner and outer ellipsoids whose volumes are proportional to the scaled height. 
+
+First however we need to investigate what the first and second derivatives are doing in the neighbourhood of the peak. To do so, let $ \Lambda = \cov(\nabla^T Y) $, $\Delta = \cov(\mathbb{V}(\nabla^2 Y), \nabla^T Y) $ and $ \Omega = \cov(\mathbb{V}(\nabla^2 Y)) $, all pointwise. Suppose that the variance of $ Y $ is constant, then for all $ t \in S, $
+	\begin{equation*}
+	\pmatrix{Y(t);\nabla Y(t); \mathbb{V}(\nabla^2 Y(t))} \sim N\left( 0, \pmatrix{\sigma^2. 0. -\mathbb{V}(\Lambda(t))^T; 0.\Lambda(t).\Delta(t)^T;-\mathbb{V}(\Lambda(t)).\Delta(t).\Omega(t)} \right)
+	\end{equation*}
+% TODO need to figure out under what conditions the above is valid! I.e. need to exchange expectation and derivative.
+and as such 
+\begin{align*}
+\mathbb{V}(\nabla^2 Y(t)) &| Y(t) = y, \nabla Y(t) = 0 \\
+&\sim N\left( -y\mathbb{V}(\Lambda(t))/\sigma^2, \Omega(t) -\mathbb{V}(\Lambda(t))\mathbb{V}(\Lambda(t))^T/\sigma^2 - \Delta(t)\Lambda(t)^{-1}\Delta(t)^T\right).
+\end{align*}
+Here we have used the formula for the conditional normal since
+	\begin{equation*}
+	(-\mathbb{V}(\Lambda(t)),\Delta(t))\pmatrix{\sigma^{-2}. 0;0.\Lambda(t)^{-1} }\pmatrix{y;0_{D}}  = -y\mathbb{V}(\Lambda(t))/\sigma^2
+	\end{equation*}
+and
+	\begin{align*}
+	\Omega(t) &- (-\mathbb{V}(\Lambda(t)),\Delta(t))\pmatrix{\sigma^{-2}. 0;0.\Lambda(t)^{-1} }\pmatrix{-\mathbb{V}(\Lambda(t))^T;\Delta(t)}\\
+	&\hspace{3cm}= \Omega(t) - \mathbb{V}(\Lambda(t))\mathbb{V}(\Lambda(t))^T/\sigma^2 - \Delta(t)\Lambda(t)^{-1}\Delta(t)^T.
+	\end{align*}
+If $ t_0 $ is a maximum of $ Y $, then $ \nabla Y(t_0) = 0 $ so as the peak height, $ Y(t_0) $, goes to infinity we would expect
+\begin{equation*}
+\mathbb{V}(\nabla^2 Y(t_0))/Y(t_0) \conv -\mathbb{V}(\Lambda)/\sigma^2.
+\end{equation*}
+We need to show this holds $ HW $-conditional on $ t_0 $ being a maximum. To this end we have the following more formal result.
+\begin{proposition}\label{prop:deriv2}
+	Suppose that $ \frac{Y}{\sigma} $ is a unit-variance field which satisfies Assumption \ref{ass:tame}, then HW-conditional on $ \mathcal{M}_u(t_0) $, as $ u \rightarrow \infty$, 
+	\begin{equation*}
+	\nabla^2 Y(t_0)/Y(t_0) \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} -\cov\left( \nabla^T Y(t_0) \right)
+	\end{equation*}
+	and in particular,
+	\begin{equation*}
+	\nabla^2 Y(t_0)/u \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} -\cov\left( \nabla Y(t_0) \right).
+	\end{equation*}
+\end{proposition}
+\begin{proof}
+	As above, let $ \Lambda = \cov(\nabla^T Y) $ and for any $ \eta > 0 $ and $ u \in \mathbb{R} $, define the event 
+	\begin{equation*}
+	A_u(t_0) = \left\lbrace  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace.
+	\end{equation*}
+	Then, invoking HW conditioning,
+	\begin{align*}
+	\mathbb{P}&\left(  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0)  \right\rVert> \eta|| \mathcal{M}_u(t_0)\right)\\
+	&\hspace{4cm}= \lim_{r \rightarrow 0}\frac{\mathbb{P}\left( \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)}{\mathbb{P}\left( \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)}\\
+	&\hspace{4cm}= \lim_{r \rightarrow 0} \frac{\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u(t_0)\right]\right]+ o(r^D)}{\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right] + o(r^D)},
+	\end{align*}
+	where we have applied Lemma \ref{lem:order} twice. The proof proceeds by bounding the numerator using \cite{Adler2007}'s Theorem 11.2.3. See Section \ref{AA:lemderiv2proof} for the full details. Note that the second result follows immediately from the first result by applying Theorem \ref{lem:expdist}.
+\end{proof}
+
+
+%This Lemma allow us to show...
+%
+%Taking $ A = \left\lbrace  X(t_i) \leq x_i \,\,\forall i\right\rbrace $
+%implies that 
+%\begin{equation*}
+%\mathbb{E}\left[  \mu(U_r(t_0))1[X(t_i) \leq x_i \,\,\forall i] \right] - \mathbb{P}\left( \mu(U_r(t_0)) \geq 1 , X(t_i) \leq x_i \,\,\forall i\right) = o(\epsilon^{N})
+%\end{equation*}
+Because the derivative is zero at the maximum, we have the following result (noting that here we no longer require unit-variance).
+\begin{proposition}\label{prop:deriv1}
+	Suppose that $ Y $ satisfies Assumption \ref{ass:tame}a,b. Then HW-conditional on $ \mathcal{M}_u(t_0) $, $ \nabla Y(t_0) \underset{hw}{\overset{\mathbb{P}}{=}} 0 $. 
+\end{proposition}
+\begin{proof}
+	See Section \ref{AA:deriv1proof}.
+\end{proof}
+%In particular this implies that for any $ k > 0 $, $ \nabla Y(t_0)/Y(t_0)^k \underset{hw}{\overset{\mathbb{P}}{=}} 0$: a result which we will make use of in the next section.
+
+%\begin{lemma}
+%	Given an event $ A $ which has zero probability and sequences of random variables $ (Z_n)_{n \in \mathbb{N}} $ and $ (Y_n)_{n \in \mathbb{N}} $ such that $Z_n \underset{hw(A)}{\overset{\mathbb{P}}{\longrightarrow}} Z  $ and $ Y_n \underset{hw(A)}{\overset{\mathbb{P}}{\longrightarrow}} Y $, then
+%	\begin{equation*}
+%	Y_n + Z_n \underset{hw(A)}{\overset{\mathbb{P}}{\longrightarrow}} Y + Z.
+%	\end{equation*}
+%\end{lemma}
+%\begin{proof}
+%	Let $ A_n $ be a sequence of events that decreases to $ A $, then
+%\end{proof}
+
+Propositions \ref{prop:deriv2} and \ref{prop:deriv1} are important because they allow us to understand how the field behaves HW conditional on there being a peak at a given point of a given height.
+
+\section{Asymptotic distribution of the size of a cluster above a threshold}\label{S:Gform}
+In this section we will derive the asymptotic HW distribution of the size of a cluster above a threshold in a mean-zero unit-variance Gaussian convolution field. To do so we require the following functional limit theorem which is proved using the results and ideas of the previous section.
+% TODO mention the model field here and its use in other papers!
+% TODO check if you need both Y and Y/sigma to satisfy Assumption 1 rather than just one of them!
+\begin{theorem}\label{thm:flim}
+	Let $ (Y, X, \mathcal{V}, K) $ be a mean-zero unit-variance Gaussian convolution field on $ S \subset \mathbb{R}^D $ with $ C^3 $ kernel $ K $ that satisfies Assumption \ref{ass:tame}, and assume (without loss of generality, shifting $ S $ if necessary) that $ 0 \in \text{int}(S) $. Let $ E \subset \mathbb{R}^D $ be a bounded set, then for any $ \eta > 0 $,
+	\begin{equation*}
+	\lim_{u \rightarrow \infty} \mathbb{P}\left.\left( \sup_{t \in E} \left| u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t  \right| > \eta \,  \Big|\Big| \mathcal{M}_{u}(0) \right)\right. = 0.
+	\end{equation*}
+\end{theorem}
+\begin{proof}
+	Take $ u $ large enough so that $ B_{u^{-1}\text{diam}(E)}(0) \subset S$. 0 lies within the interior of $ S $ and $ E $ is bounded so this is always possible and in particular it follows that the probabilities in the limit above are well-defined for large enough $ u $. Then,
+	\begin{align}
+	\mathbb{P}&\left.\left( \sup_{t \in E} \left|  u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t  \right| >\eta\,  \Big|\Big| \mathcal{M}_{u}(0) \right)\right. \label{al:1}\\
+	&\leq \mathbb{P}\left.\left( \sup_{t \in E} \left|  u(Y(t/u) - Y(0)) -t^T\nabla Y(0) -  \frac{t^T\nabla^2Y(0)t}{2u}   \right| > \frac{\eta}{3} \, \Big|\Big| \mathcal{M}_{u}(0) \right)\right.\label{eq:firstterm}\\
+	&\hspace{0.1cm}+\mathbb{P}\left.\left( \sup_{t \in E}\left| \nabla Y(0)t\right| > \frac{\eta}{3}  \Big|\Big| \mathcal{M}_{u}(0) \right)\right. + \mathbb{P}\left( \sup_{t \in E}\left| \frac{1}{2}t^T \Lambda(0) t + \frac{1}{2}\frac{t^T\nabla^2 Y(0)t}{u} \right| > \frac{\eta}{3} \Big|\Big| \mathcal{M}_{u}(0)  \right).
+	\end{align}
+	Our proof will show that each of these terms tends to zero as $ u \rightarrow \infty$. In each of the last two probabilities we can get rid of the supremum over $ E $  as it is less than or equal to the value attained at some $ t \in \mybar{B}_{\text{diam}(E)}(0)  $. For instance, taking $ h = \text{diam}(E) $,
+	\begin{equation}
+	1\left[ \sup_{t \in E} \nabla Y(0) t > \frac{\eta}{3} \right]
+	\leq
+	1\left[ \left\lVert \nabla Y(0)  \right\rVert h  > \frac{\eta}{3}\right].
+	\end{equation}
+	As such the second term is HW equal to 0 by Proposition \ref{prop:deriv1}. It similarly follows that the final term converges to zero by Proposition \ref{prop:deriv2}.
+	
+	Showing that the first term converges to zero is more difficult but can be shown using similar arguments. In this case, unlike for the second two terms, it is not possible to remove the supremum from the integral as easily. Instead we Taylor expand the kernel, allowing us to taking the supremum of the kernel. See Section \ref{proof:flim} for details.
+\end{proof}
+We are now is a position to prove our main results. To do so, let us first define the excursion set
+\begin{equation*}
+C_u = \left\lbrace t \in S: Y(t) > u  \right\rbrace,
+\end{equation*}
+and let $ c_u $ be the connected component of $ C_u $ that contains the origin. We will show that $ \lambda(c_u) $ is asymptotically exponential in nature, where $ \lambda $ is the Lebesgue measure on $ \mathbb{R}^D $. To do so we will use the results of the previous section to bound $ c_u $ with an inner and an outer elliptic paraboloid whose volumes are a function of the scaled height above the threshold. This idea was used in \cite{Wilson1988} and \cite{Cau1999} to obtain clustersize distributions under stationarity. Scaling space, we obtain the following.
+
+\begin{theorem}\label{thm:Cvbound}
+	Let $ (Y, X, \mathcal{V}, K) $ be a unit-variance Gaussian convolution field on $ S \subset \mathbb{R}^D $ with $ C^3 $ kernel $ K $ that satisfies Assumption \ref{ass:tame}, and assume (without loss of generality, shifting $ S $ if necessary) that $ 0 \in \text{int}(S) $.  Given $ \epsilon > 0 $, and bounded $ E \subset \mathbb{R}^D $ which contains the origin. For $ u \in \mathbb{R} $, define the sets
+	\begin{equation*}
+	F_{u}^{\pm}(\epsilon, E) = \left\lbrace t \in E: u(Y(0) - u) \pm\epsilon > \frac{1}{2}t^T\Lambda(0) t \right\rbrace
+	\end{equation*}
+	and
+	\begin{equation*}
+	C^*_{u}(E) = \left\lbrace t \in E: tu^{-1} \in S \text{ and } Y(t/u) > u \right\rbrace.
+	\end{equation*}
+	Let $ c_u^*(E) $ be the connected component of $ C_u^*(E) $ that contains the origin. Then
+	\begin{equation*}
+	\lim_{u \rightarrow \infty}\mathbb{P}\left( F_{u}^{-}(\epsilon, E) \subseteq C^*_{u}(E) \subseteq F_{u}^{+}(\epsilon, E)  || \, \mathcal{M}_{u}(0)\right) = 1
+	\end{equation*}
+	and
+	\begin{equation*}
+	\lim_{u \rightarrow \infty}\mathbb{P}\left( F_{u}^{-}(\epsilon, E)  \subseteq c^*_u(E)  \subseteq C^*_{u}(E) \subseteq F_{u}^{+}(\epsilon, E)  || \, \mathcal{M}_{u}(0)\right) \geq e^{-\epsilon}.
+	\end{equation*}
+\end{theorem}
+\begin{proof}
+	Given $ \epsilon, \delta > 0 $, applying Theorem \ref{thm:flim}, choose $ U \in \mathbb{R}$ such that $ tU^{-1} \in S $ for all $ t \in E $ and such that for all $ u \geq U $,
+	\begin{equation*}
+	\mathbb{P}\left( \sup_{t \in E} \left| u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t  \right| > \epsilon \, || \mathcal{M}_{u}(0) \right) < \delta.
+	\end{equation*}
+	Then $ t \in C^*_{u}(E) \implies $
+	\begin{equation*}
+	u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t > u( u - Y(0)) +  \frac{1}{2}t^T\Lambda(0) t
+	\end{equation*}
+	so with HW probability greater than $ 1- \delta $,
+	\begin{equation*}
+	\epsilon > u(u - Y(0)) +  \frac{1}{2}t^T\Lambda(0) t
+	\end{equation*}
+	and in particular $ t \in F_{u}^{+}(\epsilon, E) $.
+	Similarly, given $ t \in  F_{u}^{-}(\epsilon, E)$ we have
+	\begin{equation*}
+	-\epsilon > u(u - Y(0)) + \frac{1}{2}t^T\Lambda(0) t
+	\end{equation*}
+	so with HW probability greater than $ 1 - \delta $,
+	\begin{equation*}
+	u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t > u(u -Y(0))+  \frac{1}{2}t^T\Lambda(0) t
+	\end{equation*} 
+	so $ Y(t/u) \geq u$ i.e. $t \in C^*_{u}(E)$. In particular taking $ u $ large enough we can ensure that 
+	\begin{equation*}
+	\mathbb{P}\left( F_{u}^{-}(\epsilon, E) \subseteq C^*_{u}(E) \subseteq F_{u}^{+}(\epsilon, E)  || \, \mathcal{M}_{u}(0)\right)
+	\end{equation*}
+	is as close to 1 as we like. Since $ F_{u}^{-}(\epsilon,E) $ is connected, on the inner event, $ F_{u}^{-}(\epsilon, E) \subseteq  c^*_{u}(E) $ if $ F_{u}^{-}(\epsilon, E) $ contains the origin which happens if and only if $ u(Y(0) - u) > \epsilon $. So the second result follows by taking the limit as $ u \rightarrow \infty$ and applying Theorem \ref{lem:expdist}.
+	%	The last bit follows using the result from the set probability section of the probability notes. I.e. given $ \delta > 0 $, there exists some $ V $ such that for all $ v \geq V $ we have \mathbb{P}\left( A_u || \mathcal{M}_v(0) \right) \geq 1 - \delta and that \mathbb{P}\left( v(Y(0) - v) > \epsilon || \mathcal{M}_v(0) \right) \geq 1 - e^{-\epsilon} - \delta so the probability of the intersection is greater than e^{-\epsilon} + 2\delta which 
+\end{proof}
+
+%\begin{cor}
+%	For all $ \delta > 0 $, there exists $ V \in \mathbb{R} $ and $ H > 0 $ such that for all $ v \geq V $ and $ h \geq 0 $
+%\end{cor}
+Given $ h > 0 $, define $ E(h) = \left\lbrace t \in \mathbb{R}^D: h \geq t^T\Lambda(0)t/2 \right\rbrace $ to be a series of compact ellipsoids centred at the origin. Given $ u \in \mathbb{R} $ and $ \epsilon > 0 $, applying Theorem \ref{lem:expdist} it follows that, as $ u \rightarrow \infty $,
+\begin{align*}
+\mathbb{P}\left( u(Y(0) - u) + \epsilon \geq h/2 || \mathcal{M}_u(0) \right) &= \mathbb{P}\left(  u(Y(0) - u) \geq h/2 - \epsilon || \mathcal{M}_u(0) \right) \rightarrow e^{-h/2 + \epsilon}.
+\end{align*}
+So taking large enough $ U $ and $ h $, we can ensure that this conditional probability is as small as we like for all $ u > U $. As such for all $ \epsilon > 0 $, applying Theorem \ref{thm:Cvbound}  (with $ E = E(h) $) and taking large enough $ U $ we can ensure that,
+\begin{equation}\label{eq:contprob}
+\mathbb{P}\left( F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \subset E(h/2) || \mathcal{M}_u(0)\right) > 1 - \delta_h(\epsilon)
+\end{equation}
+for all $ u > U $, where $ \delta_h(\epsilon) = 2 - (e^{-\epsilon} + e^{-h/2 + \epsilon}- \epsilon) $. Here we have used the fact that $ u(Y(0) - u) + \epsilon < h/2 $ implies that $ F_{u}^{+}(\epsilon, E(h)) \subset E(h/2) $. On the inner event in the probability in \eqref{eq:contprob}, $ c^*_u(E(h)) \subset E(h/2)$ and so the connected component of 
+\begin{equation*}
+\left\lbrace t \in \mathbb{R}^D: tu^{-1} \in S, Y(t/u) > u \right\rbrace,
+\end{equation*}
+that contains the origin, lies within $ E(h/2) $ and so completely within $ E(h) $; meaning that $ c^*_u(E(h)) $ is in fact equal to this connected component. In particular on this inner event,
+\begin{equation*}
+\lambda(c_{u})= \lambda(c^*_u(E(h)))/u^D.
+\end{equation*}
+As such,
+\begin{equation}\label{eq:finprob}
+\lim_{u \rightarrow \infty} \mathbb{P}\left( \lambda(F_{u}^{-}(\epsilon, E(h))) \subset \lambda(c_u)u^D \subset \lambda(F_{u}^{+}(\epsilon, E(h))) || \mathcal{M}_u(0)\right) \geq 1 - \delta_h(\epsilon).
+\end{equation}
+The volumes of $ F^{\pm}_u(\epsilon, E(h)) $ can be obtained as a function of $ u(Y(0) - u) $ which has an asymptotic exponential HW distribution. This leads to the following theorem.
+
+%TODO INCLUDE A IMAGE OF BOUNDS THE excursion set by the paraboloids. 1 in 1D and 1 in 2D.
+
+\begin{theorem}\label{thm:33}
+	Let $ (Y, X, \mathcal{V}, K) $ be a mean-zero unit-variance Gaussian convolution field on $ S \subset \mathbb{R}^D $ with $ C^3 $ kernel $ K $. Then for all $ t_0 \in \text{int}(S) $ and $ x \geq 0, $
+	\begin{equation*}
+	\lim_{ u \rightarrow \infty} \mathbb{P}\left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \geq x \,||\, \mathcal{M}_u(t_0) \right) = \exp(-x^{2/D}),
+	\end{equation*}
+	where $ \omega_D $ is the volume of the unit ball in $ \mathbb{R}^D. $
+\end{theorem}
+\begin{proof}
+	Without loss of generality suppose that $ t_0 = 0. $ For $ a > 0 $,
+	\begin{equation*}
+	\lambda\left( \left\lbrace t: a \geq \frac{1}{2}t^T\Lambda(0) t \right\rbrace \right) = (2a)^{D/2}\omega_D\det(\Lambda(0))^{-1/2}.
+	\end{equation*}
+	So from \eqref{eq:finprob} it follows that for all $ \epsilon > 0 $,
+	\begin{align}\label{eq:limdist}
+	\lim_{u \rightarrow \infty}\mathbb{P}\left(\omega_D2^{D/2}\right.&(u(Y(0)-u)-\epsilon)^{D/2}\det(\Lambda(0))^{-1/2} <  u^{D}\lambda(c_u)\\
+	&\left.< \omega_D2^{D/2}(u(Y(0)-u)+\epsilon)^{D/2}\det(\Lambda(0))^{-1/2} || \mathcal{M}_u(0)\right) \geq 1 - \delta_h(\epsilon)
+	\end{align}
+	As such the result follows by setting $ h = h(\epsilon) = \epsilon^{-1} $ (or any function of $ \epsilon $ that converges to $ \infty $ as $ \epsilon \rightarrow 0 $) and taking the limit as $ \epsilon \rightarrow 0.$ More formally, let
+	\begin{equation*}
+	A_{\epsilon} = \left\lbrace  \left| \left(u^D \omega_D^{-1} 2^{-D/2}\det(\Lambda(0))^{1/2}\lambda(c_u)  \right)^{2/D}  - u(Y(0) - u) \right| < \epsilon\right\rbrace.
+	\end{equation*} 
+	%	 TODO fix equation referencing for Align here, i.e. figure out how to only show 1 align equation number.
+	Then \eqref{eq:limdist} implies that $ \lim_{u \rightarrow \infty} \mathbb{P}\left( A_{\epsilon}|| \mathcal{M}_u(0)\right) \geq 1 - \delta_{\epsilon^{-1}}(\epsilon) $ and it follows that
+	\begin{align*}
+	&\mathbb{P}\left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \geq x \,||\, \mathcal{M}_u(t_0) \right) \\
+	&\hspace{1.5cm}\leq \mathbb{P}\left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \geq x, A_{\epsilon} \,||\, \mathcal{M}_u(t_0) \right) + \mathbb{P}\left( A_{\epsilon}^C|| \mathcal{M}_u(0)\right) \\
+	&\hspace{1.5cm}\leq \mathbb{P}\left( \left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \right)^{2/D} \geq x^{2/D}, A_{\epsilon} \,||\, \mathcal{M}_u(t_0) \right) +\delta_{\epsilon^{-1}}(\epsilon)\\
+	&\hspace{1.5cm}\leq \mathbb{P}\left( u(Y(0)-u) \geq x^{2/D} - \epsilon\,||\, \mathcal{M}_u(t_0) \right) + \delta_{\epsilon^{-1}}(\epsilon) \conv e^{\epsilon - x^{2/D}}  +\delta_{\epsilon^{-1}}(\epsilon)
+	\end{align*}
+	as $ u \rightarrow \infty $ by Theorem \ref{lem:expdist}. Arguing similarly to obtain a lower bound and taking the limit as $ \epsilon $ tends to zero yields the result.
+	
+	%	Maybe need to worry about whether its the whole excursion set or just the largest near the origin as per the applied book. Shouldn't make a difference but the former may be more difficult to show!
+\end{proof}
+
+This result generalizes Theorem 6.5.1 of \cite{Adler2010} to non-stationary Gaussian random fields. Taking $ \Lambda $ to be constant throughout $ S $ and applying Theorem \ref{thm:33} we recover the stationary result.
+
+\section{Discussion}\label{S:discussion}
+
+In this work we have derived the asymptotic HW distribution for the size of a cluster above a high threshold in a unit-variance Gaussian convolution field. We hope that this will form the basis for future work on cluster size inference in Gaussian random fields and its application in neuroimaging, however, this requires considerable further work. Clustersize inference using RFT is much faster than the main alternative: permutation testing and because it makes parametric assumptions it has the potential to be more powerful when the assumptions that it makes holds. In light of the large sample sizes which are increasingly being used in practice (resulting in very large computation time when performing permutation testing to control false positive rates), with the rise of Biobank level data \citep{Alfaro2018}, developing a clustersize inference framework that solves the problems of \cite{Eklund2016} is of great interest. Our recent work, \cite{Davenport2021conv}, extended the voxelwise RFT inference framework of \cite{Worsley1992}, \cite{Worsley1996} so that it accurately controlled the FWER in fMRI. If it is possible (there are a number of challenges involved as clustersize inference makes a number of additional assumptions relative to voxelwise inference) the next step is to combine these results in order to provide valid clustersize inference.
+
+Future work could extend these results by removing the unit-variance assumption and considering more general forms of Gaussian and other types of random fields (such as $ \chi^2, T$ and $ F $) that are useful in performing inference. Many of the clustersize results that we have proved can likely be extended to these settings, following arguments in \cite{Cau1999}. The primary difficulty lies in extending the peak height distribution (derived in \cite{Cheng2015} for non-stationary Gaussian random fields) to these other types of fields.
+
+%Note that applying the Gform theorem it doesn't matter whether the peak $ t_0 $ has $ Y(t) > u $ or whether $ Y(t_0) > u $ because for small enough $ \epsilon $, on $ B_\epsilon(t_0) $,
+%\begin{equation*}
+%Y(t_0) = Y(t_0) + \epsilon M
+%\end{equation*}
+%where $ M = \max(\nabla Y(t_0), \dots)$ and $ M $ is bounded since it is the max of a finite number of Gaussian variables.
+
+
+\newpage
+\section{Proofs}\label{SCE:proofs}
+\subsection{Vech/$ \mathbb{V} $ notation}\label{App:vech}
+It is helpful to introduce some further notation in order to discuss the distribution of second derivatives of Gaussian field. These derivatives are $ D \times D $ symmetric matrices and so when analysing their distribution we need only consider the elements in the upper triangular part of the matrix. Furthermore we will want to vectorize this so that we consider these elements but in the form of a vector: this will make our notation more compact and allow us to more easily write out joint distributions. To that end, letting $ \text{Sym}_D $ be the set of $ D \times D $ symmetric matrices, we define the \textbf{vech} operation to be
+\begin{equation*}
+\mathbb{V}:\text{Sym}_D \rightarrow \mathbb{R}^{D(D+1)/2}
+\end{equation*}
+such that for $ Q \in \text{Sym}_D $, for $ i \leq j \leq D $, $ \mathbb{V}(Q)_{j(j-1)/2 + i} = Q_{i,j} $.
+
+\subsection{Proof of Theorem \ref{prop:Chenggen}}\label{app:Chenggen}
+As in the proof of \cite{Cheng2015}'s Theorem 2.3, as $ x \rightarrow \infty $,
+\begin{align*}
+\mathbb{E}&\left[ \left| \det\nabla Y(t_0) \right| 1[\nabla^2 Y(t_0) \prec 0]  \middle| Y(t_0) = x, \nabla Y(t_0) = 0 \right] =\\
+&\hspace{3cm}=(-1)^{D}\mathbb{E}\left[ \det \nabla^2 Y(t_0) \middle| Y(t_0) = x, \nabla Y(t_0) = 0\right] + o(e^{-\alpha x^2})
+\end{align*}
+for some constant $ \alpha > 0 $. As such, applying their Lemma 4.2, as $ x \rightarrow \infty $,
+\begin{align*}
+\mathbb{E}\left[ \left| \det\nabla Y(t_0) \right| 1[\nabla^2 Y(t_0) \prec 0]  \middle| Y(t_0) = x, \nabla Y(t_0) = 0\right] 
+=\det(\Lambda(t_0)) x^D (1 + O(x^{-2}))
+\end{align*}
+since $ O(x^{-2}) $ dominates $ o(e^{-\alpha x^2}) $. Applying their Theorem 2.2, and taking $ \phi $ to be the standard normal density, it follows that 
+\begin{align*}
+\mathbb{P}\left( Y(t_0) > u + w || \mathcal{M}_u(t_0)\right) &=
+\frac{\int_{u + w}^{\infty}\phi(x)\mathbb{E}\left[ \det \nabla^2 Y(t_0) \middle| Y(t_0) = x, \nabla Y(t_0) = 0 \right]\,dx}{\int_{u}^{\infty}\phi(x)\mathbb{E}\left[ \det \nabla^2 Y(t_0) \middle| Y(t_0) = x, \nabla Y(t_0) = 0 \right]\,dx}\\
+& = \frac{\int_{u + w}^{\infty}x^D (1 + O(x^{-2}))\phi(x)\,dx}{\int_{u}^{\infty}x^D (1 + O(x^{-2}))\phi(x)\,dx}\\
+& = \frac{(u + w)^{D-1}e^{-(u + w)^2/2}(1 + O((u + w)^{-2}))}{u^{D-1}e^{-u^2/2}(1 + O(u^{-2}))}.
+\end{align*}
+\subsection{Supporting Lemmas}
+For the proof of Proposition \ref{prop:deriv2}, we will need the following Lemma.
+
+\begin{lemma}\label{lem:detdiff}
+	For $ i, j = 1, \dots, D $ let $ L_{ij} $ be the Lipschitz constant of $ Y_{ij}(t) $. Let $ P_D $ be the set of permutations of $ \left\lbrace 1, \dots, D \right\rbrace $, then for all $ t_0, t \in S, $
+	\begin{equation*}
+	\left| \det(\nabla^2 Y(t)) - \det(\nabla^2 Y(t_0)) \right| \leq \left\lVert t - t_0 \right\rVert \sum_{p \in P_D} \sum_{j = 1}^D L_{jp(j)} \prod_{i = 1}^{j-1}\left| \nabla^2 Y(t)_{ip(i)} \right| \prod_{h = j+1}^{D}\left|\nabla^2  Y(t_0)_{hp(h)} \right|.
+	\end{equation*}
+\end{lemma}
+\begin{proof}
+	Given $ p \in P_D $, let $ s(p) $ denote its sign, then 
+	\begin{align*}
+	&\left| \det(\nabla^2 Y(t)) - \det(\nabla^2 Y(t_0)) \right| = \left| \sum_{p \in P_D} s(p) \left( \prod_{i = 1}^{D} (\nabla^2 Y(t))_{i p(i)} - \prod_{k = 1}^{D} (\nabla^2 Y(t_0))_{k p(k)}\right) \right|\\
+	&= \left| \sum_{p \in P_D} s(p) \sum_{j = 1}^D\left( \nabla^2 Y(t)_{1p(1)} \dots \nabla^2 Y(t)_{jp(j)}\nabla^2 Y(t_0)_{j+1 p(j+1)}\dots \nabla^2 Y(t_0)_{D p(D)}\right.\right.\\ 
+	& \hspace{4cm}\left.\left.- \nabla^2 Y(t)_{1p(1)} \dots \nabla^2 Y(t)_{j-1p(j-1)}\nabla^2 Y(t_0)_{j p(j)}\dots \nabla^2 Y(t_0)_{D p(D)}\right)  \right|\\
+	&= \left| \sum_{p \in P_D} s(p) \left( \sum_{j = 1}^D \prod_{i = 1}^{j-1}\nabla^2 Y(t)_{ip(i)} \prod_{k = j+1}^{D}\nabla^2 Y(t_0)_{kp(k)} (\nabla^2 Y(t)_{jp(j)} -\nabla^2 Y(t_0)_{jp(j)}) \right) \right|\\
+	&\hspace{2cm}\leq \sum_{p \in P_D} \sum_{j = 1}^D \prod_{i = 1}^{j-1}\left| \nabla^2 Y(t)_{ip(i)} \right| \prod_{k = j+1}^{D}\left|\nabla^2  Y(t_0)_{kp(k)} \right|\left|  \nabla^2 Y(t)_{jp(j)} -\nabla^2 Y(t_0)_{jp(j)})  \right|\\
+	&\hspace{2cm}\leq  \left\lVert t - t_0 \right\rVert \sum_{p \in P_D} \sum_{j = 1}^D L_{jp(j)} \prod_{i = 1}^{j-1}\left| \nabla^2 Y(t)_{ip(i)} \right| \prod_{k = j+1}^{D}\left|\nabla^2  Y(t_0)_{kp(k)} \right|.
+	\end{align*}
+\end{proof}
+% TODO simplify the notation to Y_{jk}!
+\begin{lemma}\label{lem:bound}
+	Let $ Y $  be a Gaussian random field on a compact subset $  S  $ of $ \mathbb{R}^D $ with continuous mean and variance. Then $ \sup_{t \in S}\mathbb{E}\left[ \left| Y(t) \right|^D\right] < \infty$.
+\end{lemma}
+\begin{proof}
+	Because of Gaussianity, $ \mathbb{E}\left[ \left| Y(t) \right|^D\right] $ is a continuous function of $ \mathbb{E}\left[ Y(t) \right] $ and $ \var(Y(t)) $ and so is a continuous function of $ t $ on $ S $ and is therefore bounded as $ S $ is compact.
+	%	TODO (CHECK!) this proof!
+\end{proof}
+\noindent Note that this Lemma applies under Assumption \ref{ass:tame}e for mean-zero fields. 
+
+To demonstrate convergence of the number of critical points we will need to define some notation and to prove the Lemma below which formalizes part of the proof of \cite{Adler2007}'s Theorem 11.2.6. For $ \epsilon > 0 $, let $ \delta_{\epsilon}:\mathbb{R}^D \rightarrow \mathbb{R}$ be constant on  $ B_{\epsilon}(0) $ and zero elsewhere, normalized so that 
+\begin{equation*}
+\int_{B_{\epsilon}(0)} \delta_{\epsilon}(t) \, dt  = 1.
+\end{equation*}
+Then we have the following Lemma.
+% TODO check the conditions on the density here and how well defined things need to be etc. Need to essentially check when these densities exist. Not essential for the phd as obviously things are well defined for Gaussian densities.
+\begin{lemma}\label{lem:adlerconv}
+	Let $ V$ and $ W $ be real random vectors (with a well defined joint density) taking values in sets $ \mathcal{X} \subseteq \mathbb{R}^D$ and $ \mathcal{Y} \subseteq \mathbb{R}^m$ respectively (some $ m \in \mathbb{N} $) such that $ B_k(0) \subseteq \mathcal{X}$  for some $ k > 0$. Then a)
+	 suppose that the conditional density $ p_{V|W}(\cdot|w) $ is continuous at $ 0 $ for all $ w \in \mathcal{Y}$ and that $ \sup_{v \in B_k(0), w \in \mathcal{Y}} p_{V|W}(v|w) < \infty $.
+	Then, given some $ g:\mathcal{Y} \rightarrow \mathbb{R}$, such that $ \mathbb{E}\left[ \left| g(W) \right| \right] < \infty,$ for all $ \epsilon < k $ we have 
+	\begin{equation*}
+	\mathbb{E}\left[ \delta_{\epsilon}(V)\left| g(W) \right| \right] \leq  \sup_{v \in B_k(0), w \in \mathcal{Y}} p_{V|W}(v|w )\mathbb{E}\left[ \left| g(W) \right| \right] < \infty\text.
+	\end{equation*}
+	Instead 
+	b) suppose that the joint density $ p_{V,W}(\cdot,w) $ is continuous at $ 0 $ for all $ w \in \mathcal{Y}$ and that $ \sup_{v \in B_k(0), w \in \mathcal{Y}} p_{V,W}(v,w) < \infty $.
+	Then, given some $ g:\mathcal{Y} \rightarrow \mathbb{R}$, such that $\int_{\mathcal{Y}} g(w) \,dw < \infty$, for all $ \epsilon < k $ we have 
+	\begin{equation*}
+	\mathbb{E}\left[ \delta_{\epsilon}(V)\left| g(W) \right| \right] \leq  \sup_{v \in B_k(0), w \in \mathcal{Y}} p_{V,W}(v,w )\int_{\mathcal{Y}} g(w) \,dw.
+	\end{equation*}
+	Moreover under both $ a $ and $b $,
+	\begin{equation*}
+	\lim_{ \epsilon \rightarrow 0 }\mathbb{E}\left[ \delta_{\epsilon}(V)g(W) \right] = \mathbb{E}\left[ g(W)\middle| V = 0 \right]p_V(0).
+	\end{equation*}
+\end{lemma}
+\begin{proof}
+	We first assume setting a) and seek to first establish the convergence. As $ \epsilon \rightarrow 0 $
+	\begin{align*}
+	\mathbb{E}\left[ \delta_{\epsilon}(V)g(W)\right] &= \int_{\mathcal{X} \times \mathcal{Y}} \delta_{\epsilon}(v) g(w) p_{V,W}(v,w)\,dv\,dw\\ 
+	&= 
+	\int_{\mathcal{Y}} g(w) p_W(w) \int_{\mathcal{X}}\delta_{\epsilon}(v) p_{V|W}(v|w) \,dv \,dw\\
+	&\hspace{1cm}\longrightarrow \int_{\mathcal{Y}} g(w) p_{V,W}(0,w) \,dw= \int_{\mathcal{Y}} g(w) p_{W|V}(w|0) \,dw \,p_V(0).
+	\end{align*}
+	Since, as $ \epsilon \rightarrow 0 $,
+	\begin{equation*}
+	\int_{\mathcal{X}}\delta_{\epsilon}(v) p_{V|W}(v|w) \,dv \longrightarrow p_{V|W}(0|w) 
+	\end{equation*}
+	by Lebesgue's Continuity Theorem. Here we have applied the Dominated Convergence Theorem, since 
+	\begin{equation*}
+		\int_{\mathcal{X}}\delta_{\epsilon}(v) p_{V|W}(v|w) \,dv \leq \sup_{v \in B_0(k), w \in \mathcal{Y}}p_{V|W}(v|w)\int_{\mathcal{X}}\delta_{\epsilon}(v)\,dv = \sup_{v \in B_0(k), w \in \mathcal{Y}}p_{V|W}(v|w)
+	\end{equation*} and so we can use 
+	\begin{equation*}
+	\left| g(w) \right|p_W(w)\times\sup_{v \in B_0(k), w \in \mathcal{Y}}p_{V|W}(v|w)
+	\end{equation*}
+	as the dominating function. This function is measurable as the product of measurable functions and integrable by assumption. The bound on the integral follows as for any $ \epsilon < k $,
+	\begin{align*}
+	&\mathbb{E}\left[ \delta_{\epsilon}(V)\left| g(W)  \right|\right] 
+	= \int_{\mathcal{X} \times \mathcal{Y}} \delta_{\epsilon}(v) \left| g(w) \right| p_{V,W}(v,w)\,dv\,dw \\
+	&\hspace{0.5cm}\leq \int_{\mathcal{Y}} \left| g(w) \right| p_W(w) \int_{\mathcal{X}}\delta_{\epsilon}(v) p_{V|W}(v|w) \,dv \,dw \leq \sup_{v \in B_0(k), w \in \mathcal{Y}} p_{V|W}(v|w )\mathbb{E}\left[ \left| g(W) \right| \right].
+	\end{align*}
+	%	\begin{equation*}
+	%	\int_{\mathcal{X}}\delta_{\epsilon}(v) p_{V|W}(v|w) \,dv\leq \sup_{v,w}p_{V|W}(v|w) \int_{\mathbb{R}^n}\delta_{\epsilon}(v) \,dv = \sup_{v,w}p_{V|W}(v|w).
+	%	\end{equation*} 
+	This establishes a) and b) follows similarly.
+\end{proof}
+
+Note that if $ V $ and $ W $ are non-degenerate Gaussian vectors then $ p_{V|W}(v|w)$ is continuous and bounded and so the result holds.
+
+\subsection{Proof of Proposition \ref{prop:deriv2} }\label{AA:lemderiv2proof}
+By Theorem 11.2.3 from \cite{Adler2007} (the conditions of which hold by Adler's Lemmas 11.2.10, Lemmas 11.2.11 and 11.2.12 under Assumption \ref{ass:tame}) we have $ \mu(U_r(t_0)) = \lim_{\epsilon \rightarrow 0} N_{\epsilon} $, where
+\begin{equation*}
+N_{\epsilon} = \int_{U_r(t_0)} \delta_{\epsilon}(\nabla Y(t)) 1[\nabla^2 Y(t) \prec 0] \left| \det \nabla^2 Y(t) \right| \,dt.
+\end{equation*}
+It follows that
+\begin{equation*}
+\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u(t_0)\right]\right] = \mathbb{E}\left[ \lim_{\epsilon \rightarrow 0}  N_{\epsilon}1\left[A_u(t_0)\right]]\right]
+\leq \lim_{\epsilon \rightarrow 0} \mathbb{E}\left[ N_{\epsilon}1\left[A_u(t_0)\right]\right]
+\end{equation*}
+% TODO check that Fatou holds for lim as a result of holding for liminf to be safe.
+where the inequality holds by Fatou's Lemma. Now,
+\begin{equation*}
+N_{\epsilon} \leq \int_{U_r(t_0)} \delta_{\epsilon}(\nabla Y(t))\left| \det \nabla^2 Y(t) \right| \,dt.
+\end{equation*}
+and so 
+\begin{align}
+\mathbb{E}\left[ N_{\epsilon}1[A_u(t_0)] \right] &\leq \mathbb{E}\left[ \int_{U_r(t_0)}\delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| \,dt \times 1[A_u(t_0)] \right]\\
+&= \int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A_u(t_0)]\right] \,dt\\
+&\leq \int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t_0)) \right| 1[A_u(t_0)]\right] \label{eq:firstint}\\
+&\hspace{3cm}+ \mathbb{E}\left[ \delta_{\epsilon}(\nabla(Y(t)))\left| \det(\nabla^2Y(t)) - \det(\nabla^2Y(t_0))\right| \right]\,dt.\label{eq:secondint}
+\end{align}
+The equality above holds by Fubini's theorem as the inner terms are non-negative. The terms in the first integral in the final expression satisfy the conditions of Lemma \ref{lem:adlerconv}. These conditions follow as for each $ t \in U_r(t_0) $, $ \left( \nabla Y(t), Y(t_0), \mathbb{V}(\nabla^2 Y(t_0))^T\right) $ is a non-degenerate Gaussian vector (so the requisite densities are well-defined and continuous) and by integrating the bound on the conditional pdf in Assumption \ref{ass:tame}$c$ to obtain the bound required for the Lemma. Note that we needed to replace $ \nabla^2Y(t) $ with $ \nabla^2Y(t_0) $ in order to ensure non-degeneracy because $ \nabla^2Y(t_0) $ appears in the definition of $ A_u. $ As such, applying the Dominated Convergence Theorem (using the bound from Lemma \ref{lem:adlerconv} and the fact that all powers of combinations of elements of $ \nabla^2 Y(t_0) $ are integrable (and their expectations bounded over $ S $ by Lemma \ref{lem:bound}) and $ U_r(t_0) $  is bounded),
+%Note that need U_r(t_0) to be bounded so that the integral of a constant is finite!!
+the first integral \eqref{eq:firstint} converges to
+\begin{equation*}
+\int_{U_r(t_0)} \mathbb{E}\left[\left| \det(\nabla^2 Y(t_0)) \right| 1[A_u(t_0)] \middle| \nabla Y(t) = 0 \right] p_{\nabla Y(t)}(0) \,dt
+\end{equation*}
+as $ \epsilon \rightarrow 0$. For the second integral \eqref{eq:secondint},
+\begin{align*}
+&\int_{U_r(t_0)}\mathbb{E}\left[ \delta_{\epsilon}(\nabla(Y(t)))\left| \det(\nabla^2Y(t)) - \det(\nabla^2Y(t_0))\right| \right]\,dt \\
+&\hspace{0.5cm}\leq r\sum_{p \in P_D} \sum_{j = 1}^D \int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t)) L_{jp(j)} \prod_{i = 1}^{j-1}\left| \nabla^2 Y(t)_{ip(i)} \right| \prod_{h = j+1}^{D}\left|\nabla^2  Y(t_0)_{hp(h)} \right| \right]\,dt\\
+&\hspace{0.5cm}\leq r\sum_{p \in P_D} \sum_{j = 1}^D c_{jp(j)}\sum_{l \in \mathcal{V}}\int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t)) \left| X(l) \right| \prod_{i = 1}^{j-1}\left| \nabla^2 Y(t)_{ip(i)} \right| \prod_{h = j+1}^{D}\left|\nabla^2  Y(t_0)_{hp(h)} \right| \right]\,dt
+\end{align*}
+% TODO condition on nabla Y(t) within the expectation using the Tower law and take L to be the supremum and then use the fact that the expected value of the supremum should be finite, note that the conditional field is not finite, but will contain a term involving \nabla Y(t).
+using Lemma \ref{lem:detdiff}. The requisite densities are well-defined, continuous and bounded by Assumption \ref{ass:tame} and the expectation of 
+\begin{equation*}
+\left| X(l) \right| \prod_{i = 1}^{j-1}\left| \nabla^2 Y(t)_{ip(i)} \right| \prod_{h = j+1}^{D}\left|\nabla^2  Y(t_0)_{hp(h)} \right| 
+\end{equation*}
+is bounded (by Lemma \ref{lem:bound}, Assumption \ref{ass:tame}d and \cite{Adler2007}'s Lemma 11.2.5). As such, as $ \epsilon $ tends to zero, by Lemma \ref{lem:adlerconv} and the Dominated Convergence Theorem, the upper bound converges to 
+\begin{equation*}
+r\sum_{p \in P_D} \sum_{j = 1}^D c_{jp(j)}\sum_{l \in \mathcal{V}}\int_{U_r(t_0)} \mathbb{E}\left[ \left| X(l) \right| \prod_{i = 1}^{j-1}\left| \nabla^2 Y(t)_{ip(i)} \right| \prod_{h = j+1}^{D}\left|\nabla^2  Y(t_0)_{hp(h)} \right| \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0)\,dt.
+\end{equation*}
+For each $ j$ and $p $ we can bound the inner expectation, arguing as above (but with the expectation conditional on $ \nabla Y(t) = 0 $). As such, there is some constant $ C $ such that we can bound the overall sum by
+\begin{equation*}
+rD\times D!C \lambda(U_r(t_0)) \max_{t} p_{\nabla Y(t)}(0).
+\end{equation*} 
+% TODO isn't p_{\nabla Y(t)}(0) actually constant over t as have a variance 1 normal?
+%(Note could instead derive a bound using $  p_{t}(0 | K_{j p(j)}) $ and following Adler's proof if you wanted to).
+As such, there is some constant $ C' $ such that the second integral \eqref{eq:secondint} is bounded by $ r^{D+1}C'$ and so, applying Lebesgue's continuity theorem (which we can as the inner expectation inherits continuity from the densities) to the first integral \eqref{eq:firstint}, it follows that
+\begin{equation*}
+\lim_{r \rightarrow  0}\frac{1}{r^D}\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u(t_0)\right]\right] \leq \mathbb{E}\left[\left| \det(\nabla^2 Y(t_0)) \right| 1[A_u(t_0)] \middle| \nabla Y(t_0) = 0 \right] p_{\nabla Y(t_0)}(0).
+\end{equation*}
+Following the logic of \cite{Cheng2015}, 
+\begin{equation}\label{eq:CSuse}
+\frac{1}{r^D}\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right] \rightarrow \mathbb{E}\left[ \left| \det \nabla^2 Y(t_0)\right| 1[\nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]p_{\nabla Y(t_0)}(0)
+\end{equation}
+as $ r \rightarrow 0 $. And so 
+\begin{align*}
+\mathbb{P}&\left(  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert> \eta|| \mathcal{M}_u(t_0)\right) \\
+&\quad\quad\leq \frac{\mathbb{E}\left[\left| \det(\nabla^2 Y(t_0)) \right| 1\left[  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, Y(t_0) > u \right] \middle| \nabla Y(t_0) = 0 \right]}{\mathbb{E}\left[ \left| \det( \nabla^2 Y(t_0))\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]}.
+\end{align*}
+
+Let $ V = \nabla^2 Y(t_0) + \Lambda(t_0)Y(t_0) $, then the distribution of $ V $ conditional on $ \nabla Y(t_0) = 0 $ is Gaussian and doesn't depend on $ Y(t_0) $ (with pdf $p'_{V} := p_{V|\nabla Y(t_0) = 0} $). We can thus write (and expand as in \cite{Adler1981} Theorem 6.3.1) the numerator as
+\begin{align*}
+&\left| \int_{u}^{\infty} \phi(y) \int_{\mathbb{R}^{D(D+1)/2}} \det\left( v - y\Lambda(t_0)\right) 1\left[ \left\lVert v\right\rVert > y\eta\right] p'_V(v) \,dv \,dy \right|\\
+\\
+& = \left| \int_{u}^{\infty} \phi(y) \int_{\mathbb{R}^{D(D+1)/2}} 1\left[ \left\lVert v \right\rVert > y \eta \right] \sum_{k = 0}^D b_k(v)y^k p'_V(v) \, dv\,dy \right|\\
+&\leq \mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0  \right)\left| b_D \right|\int_u^{\infty} y^D\phi(y)  \,dy \\
+&\hspace{3cm} + \sum_{k = 0}^{D-1} \int_{\mathbb{R}^{D(D+1)/2}} \left| b_k(v) \right|p'_V(v) \,dv \int_u^{\infty} y^k \phi(y)  \,dy
+\end{align*}
+where we have expanded the determinant in terms of some polynomials $ b_k, k = 0, 1\dots, D $. The last inequality holds because $ y \geq u $ implies that $ 1\left[ \left\lVert v \right\rVert > y \eta \right] \leq 1\left[ \left\lVert v \right\rVert > u \eta \right]$ and uses the fact that $ b_D = (-1)^D\det(\Lambda(t_0))$ is a constant and doesn't depend on $ v$ as
+\begin{equation*}
+\det\left( v - y \Lambda(t_0)\right) = (-1)^D\det(\Lambda(t_0))\det\left( y - \Lambda(t_0)^{-1}v\right).
+\end{equation*}
+Arguing as in the proof of \cite{Adler1981} Theorem 6.3.1, we can expand the bound as
+\begin{equation}\label{eq:numexp}
+\det(\Lambda(t_0))\mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0 \right)u^{D-1}e^{-u^2/2} + O\left( u^{-1} \right) u^{D-1}e^{-u^2/2}.
+\end{equation}
+% TODO Dan seems to say it should be O(u^-2) using some argument that the expection of the u^{-1} term cancels out. Need to check this.
+%V integrates out as the moments of V are finite wrt p_V'
+Once more arguing as in the proof of \cite{Adler1981} Theorem 6.3.1, we can write  
+\begin{equation*}
+\mathbb{E}\left[ \left| \det \nabla^2 Y(t_0)\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]
+\end{equation*}
+as 
+\begin{equation}\label{eq:denomexp}
+a_u u^{D-1}e^{-u^2/2} + O\left( u^{-1} \right) u^{D-1}e^{-u^2/2}
+\end{equation}
+where $ a_u $ is a sequence such that
+\begin{equation*}
+\det(\Lambda(t_0))\left( 1 - O(u^{-1}) \right) \leq a_u \leq \det(\Lambda(t_0)).
+\end{equation*}
+%A similar expansion shows that $ \mathbb{E}\left[ \left| \det \nabla^2 Y(t_0)\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right] $ equals
+%\begin{align*}
+%(-1)^D\mathbb{P}&\left( \nabla^2 Y(t_0) \prec 0 \middle| \nabla Y(t_0) = 0 \right)b_D\int_u^{\infty} y^D p_Y(y)   \,dy \\
+%&+ (-1)^D\sum_{k = 0}^{D-1} \int_u^{\infty} y^k p_Y(y)  \int_{V - y\Lambda(t_0) \prec 0 } b_k(z) p'_Z(z) \,dz  \,dy
+%\end{align*}
+%where $ z \prec 0 $ denotes that $ z $ is a uectorized symmetric negatiue definite matrix. Arguing as aboue, we can write this as
+%\begin{equation*}
+%\det(\Lambda(t_0))\mathbb{P}\left( \nabla^2 Y(t_0) \prec 0 \middle| \nabla Y(t_0) = 0 \right)u^{D-1}e^{-u^2/2} + O\left( u^{-1} \right) u^{N-1}e^{-u^2/2}.
+%\end{equation*}
+%
+%there exist constants $ c_{1,k}, c_{2,k} $ such that 
+%\begin{equation*}
+%c_{1,k} \leq \int_{z - \frac{y\Lambda}{\sigma^2} \prec 0 } b_k(z) p'_Z(z) \,dz \leq c_{2,k}
+%\end{equation*}
+%% NOTE to me: need to deal with the minus sign issue, think it just switches the direction so it doesn't matter!
+%
+%the $ k $th term in the sum can be bounded above and below by terms of the form $ q_k(u)e^{-u^2/2} $ for some $ k -1 $ degree polynomials $ q_k. $
+%
+%
+%$ Z $ is positive definite if $ \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \frac{\Lambda(t_0)}{\sigma^2}$ is. $ \frac{\Lambda(t_0)}{\sigma^2} $  is positive definite by assumption and $ \frac{\nabla^2 Y(t_0)}{Y(t_0)}  $ converges to zero a.s. as $ v \longrightarrow \infty$  so $ \mathbb{P}\left( Z \prec 0 \right) \longrightarrow 1.$ Now, integrating by parts, for $ k = 0, 1, \dots, D $, we can write
+%\begin{equation*}
+% \int_{v}^{\infty}y^k p_Y(y) = q_k(v)e^{-v^2/2} + c_k(1-\Phi(v))
+%\end{equation*}
+%where $ q_k(v) $ is a polynomial in $ v $ of degree $ k - 1 $, $ c_k $ is some constant and $ \Phi $ is the Gaussian cdf. Note that $ (1-\Phi(v)) \propto \int_{v}^\infty e^{-y^2/2}\,dy \leq \int_{v}^\infty y e^{-y^2/2} \,dy = -2e^{-v^2/2} $. 
+Taking the ratio of \eqref{eq:numexp} and  \eqref{eq:denomexp}, the numerator and the denominator are dominated by the leading terms as $ u \rightarrow \infty$. In particular, $ \mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0  \right) \conv 0 $ and $a_u$ converges to $ \det(\Lambda(t_0)) $ as $ u \rightarrow \infty$ so the ratio converges to 0 as $ u \rightarrow \infty $, as required.
+
+\subsection{Proof of Proposition \ref{prop:deriv1}}\label{AA:deriv1proof}
+%For the second result, the proof proceeds in a similar fashion but is easier because the joint distribution of $ \left( \nabla Y(t), Y(t_0), \nabla Y(t_0) \nabla^2 Y(t) \right) $
+The proof proceeds in a similar fashion to that of Proposition \ref{prop:deriv2}. For, $ u > 0 $ let \\$ A_u'(t_0) = \left\lbrace  \left\lVert  \nabla Y(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace $,
+\begin{equation}\label{eqdiv}
+\mathbb{P}\left( \left\lVert  \nabla Y(t_0) \right\rVert > \eta || \mathcal{M}_u(t_0)\right) 
+= \lim_{r \rightarrow 0} 
+\frac{\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u'(t_0)\right]\right]+ o(r^D)}
+{\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right] + o(r^D)}.
+\end{equation}
+Arguing as before, we need to evaluate
+\begin{equation}\label{eq:deriv1lim}
+\lim_{\epsilon \rightarrow 0}\int_{U_r(t_0)}\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A_u'(t_0)] \right]\,dt.
+\end{equation}
+in order to obtain an upper bound. Now,
+\begin{align*}
+1&\left[ A_u'(t_0)\right] = 1\left[ \left\lVert \nabla Y(t_0) \right\rVert  > \eta, \left\lVert \nabla Y(t_0) - \nabla Y(t) \right\rVert > \frac{\eta}{2},  Y(t_0) > u\right] \\
+&\hspace{3cm} + 1\left[ \left\lVert \nabla Y(t_0) \right\rVert  > \eta, \left\lVert \nabla Y(t_0) - \nabla Y(t) \right\rVert \leq \frac{\eta}{2}, Y(t_0) > u \right]\\
+&\leq 1\left[ L' \left\lVert t_0 - t \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right] + 1\left[ \left\lVert \nabla Y(t) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right]\\
+& \leq  1\left[ \left| X(l) \right| \left\lVert t_0 - t \right\rVert > \frac{\eta}{2\left| \mathcal{V} \right|c'} \text{ for some } l \in \mathcal{V}, Y(t_0) > u \right] + 1\left[ \left\lVert \nabla Y(t) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right]\\
+& \leq \sum_{l \in \mathcal{V}}1\left[ \left| X(l) \right| \left\lVert t_0 - t \right\rVert > \frac{\eta}{2\left| \mathcal{V} \right|c'}, Y(t_0) > u \right] + 1\left[ \left\lVert \nabla Y(t) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right].
+\end{align*}
+As such we can bound the integral in \eqref{eq:deriv1lim} by
+\begin{align*}
+&\sum_{l \in \mathcal{V}}\int_{U_r(t_0)}\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[  \left| X(l) \right| \left\lVert t_0 - t \right\rVert > \frac{\eta}{2\left| \mathcal{V} \right|c'}, Y(t_0) > u  \right] \right]\,dt \\
+&\hspace{3cm} +\int_{U_r(t_0)}\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|  1\left[ \left\lVert \nabla Y(t) \right\rVert  > \frac{\eta}{2\left| \mathcal{V} \right|c'}, Y(t_0) > u \right]\right]\,dt.
+\end{align*}
+For $ \epsilon < \frac{\eta}{2\left| \mathcal{V} \right|c'}$ the second term is 0. Thus, using Assumption \ref{ass:tame} and applying Lemmas \ref{lem:bound} and \ref{lem:adlerconv} and the Dominated Convergence Theorem, the limit, (\ref{eq:deriv1lim}), is bounded above by
+\begin{align*}
+&\sum_{l \in \mathcal{V}}\int_{U_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right| 1\left[ \left| X(l) \right|\left\lVert t_0 - t \right\rVert > \frac{\eta}{2\left| \mathcal{V} \right|c'}, Y(t_0) > u\right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \,dt\\
+&\leq \sup_{s \in S} \mathbb{E}\left[ \det(\nabla^2 Y(s))^2 \middle| \nabla Y(s)= 0 \right]^{\frac{1}{2}} \sum_{l \in \mathcal{V}} \int_{U_r(t_0)} \mathbb{P}\left( \left| X(l) \right| > \frac{\eta}{2r\left| \mathcal{V} \right|c'} \middle| \nabla Y(t) = 0 \right)^{\frac{1}{2}} p_{\nabla Y(t)}(0) \,dt\\
+&\leq \sup_{s \in S} \mathbb{E}\left[ \det(\nabla^2 Y(s))^2 \middle| \nabla Y(s)= 0 \right] \frac{2r^{D+\frac{1}{2}}\left| \mathcal{V} \right|c'}{\eta^{\frac{1}{2}}} \sum_{l \in \mathcal{V}} \sup_{t \in U_r(t_0)}\mathbb{E}\left[ \left| X(l) \right| \middle| \nabla Y(t) = 0 \right]^{\frac{1}{2}}p_{\nabla Y(t)}(0).
+\end{align*}
+The middle inequality  follows by \cite{Adler2007}'s Lemma 11.2.5 and the final inequality follows by Markov's Theorem. The suprema are bounded above so this term is $ o(r^D) $ as $ r \rightarrow 0. $ As such
+\begin{equation*}
+r^{-D}\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u'(t_0)\right]\right] \longrightarrow 0
+\end{equation*}
+and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$ equals 0. Here we have used the fact that the limit as $ r \rightarrow 0 $, of $ r^{-D} $ times the denominator of \eqref{eqdiv}, equals 
+\begin{equation*}
+\mathbb{E}\left[ \left| \det \nabla^2 Y(t_0)\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]
+\end{equation*}
+(as in \eqref{eq:CSuse}) which is positive and therefore non-zero.
+
+%% What happens here is that once you switch the integrals, X(l) is fixed. So for r s.t
+%X(l)r > eta/2 the indicator is zero so for sure the limit is zero no matter what power of r is used!!
+
+%Alternatiively write out and expand as in the Proof of Theorem 3.2!
+
+\subsection{Proof of Theorem \ref{thm:flim}}\label{proof:flim}
+\begin{proof}
+	We can expand the first term \eqref{eq:firstterm} as
+	\begin{equation}\label{eq:main1}
+	\lim_{r \rightarrow 0} \frac{\mathbb{P}\left( \sup_{t \in E} \left|u(Y(t/u) - Y(0))  - t^T\nabla Y(0) -  \frac{t^T\nabla^2Y(0)t}{2u} \right| > \frac{\eta}{3}, \mathcal{M}_u(U_r(0)), Y(0) > u \right)}{\mathbb{P}\left( \mathcal{M}(U_r(0)), Y(0) > u\right)}.
+	\end{equation}
+	%On the event $ Y(0) > v $, $ tY(0)^{-1/2} \leq tv^{-1/2} $. As such, 
+	%\begin{align*}
+	%&\sup_{t \in E} \left|v(Y(t/v) - Y(0)) + \frac{1}{2}t^T\Lambda t \right| \\
+	%& \hspace{3cm}\leq  \sup_{t \in E} \left| Y(t/v^{\frac{1}{2}}) - Y(0) -\frac{t^T \nabla Y(0)}{\sqrt{v}} -  \frac{t^T\nabla^2Y(0)t}{2v}   \right|.
+	%\end{align*}
+	%As such the numerator in the limit is less than 
+	%\begin{equation*}
+	%\mathbb{P}\left(\sup_{t \in E} \left| Y(t/v^{\frac{1}{2}}) - Y(0) -\frac{t^T \nabla Y(0)}{\sqrt{v}} -  \frac{t^T\nabla^2Y(0)t}{2v}   \right| > \frac{\eta}{3}, \mathcal{M}_v(U_r(0)), Y(0) > v \right).
+	%\end{equation*}
+	
+	$ Y $ is $C^3$ and so Taylor expanding about $ s_0 \in S$, for each $ s \in S, $
+	\begin{align*}
+	Y(s)& = Y(s_0) + (s-s_0)^T \nabla Y(s_0) + \frac{1}{2} (s-s_0)^T \nabla^2 Y(s_0) (s-s_0) \\
+	& \hspace{2cm} + \frac{1}{6}\sum_{i,j,k = 1}^D (s^* - s_0)_i(s^* - s_0)_j(s^* - s_0)_k \nabla_{ijk}^3 Y(s^*)
+	\end{align*}
+	for some $ s^* \in B_{s_0}(\left\lVert s - s_0 \right\rVert) $. Taking $ s = tu^{-1} $ and expanding about $ s_0 = 0 $, we see that 
+	\begin{align}
+	\sup_{t \in E} &\left| u(Y(t/u) - Y(0)) - t^T\nabla Y(0) -  \frac{t^T\nabla^2Y(0)t}{2u} \right|\\
+	& \hspace{3.5cm}= \frac{u}{6}\sup_{t \in E} \left|\sum_{i,j,k = 1}^D s^*_i(t)s^*_j(t)s^*_k(t) \nabla_{ijk}^3 Y(s^*(t)) \right|\label{eq:do}
+	\end{align}
+	where for each $ t \in E, $ $ s^*(t) \in B_0(\left\lVert tu^{-1} \right\rVert) \subseteq B_0(hu^{-1})$, recalling that $ h = \text{diam}(E) \subset S$. We can thus bound \eqref{eq:do} by 
+	$ \frac{h^3}{6u^2} \sum_{i,j,k = 1}^D\sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right|. $ As such we can bound the numerator within the limit in \eqref{eq:main1} by
+	\begin{equation*}
+\mathbb{P}\left(\sum_{i,j,k = 1}^D \frac{h^3}{6u^2} \sup_{s \in S} \left| \sum_{i,j,k = 1}^D\nabla^3_{ijk}Y(s) \right| > \frac{\eta}{3}, \mathcal{M}(U_r(0)), Y(0) > u \right).
+	\end{equation*}
+	Now, as in the proof of Proposition \ref{prop:deriv2}, applying Lemma \ref{lem:order}, 
+	\begin{equation}\label{eq:rat}
+	\lim_{r \rightarrow 0} \frac{\mathbb{P}\left( A_u', \mathcal{M}_u(U_r(0)) \right)}{\mathbb{P}\left( \mathcal{M}_u(U_r(0)), Y(0) > u  \right)} = \lim_{r \rightarrow 0} \frac{\mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right] + o(r^D)}{\mathbb{E}\left[ \mu(U_r(0))1[ Y(0) > u ]\right] + o(r^D)}
+	\end{equation}
+	where $ A_u' = \left\lbrace \sum_{i,j,k = 1}^D \frac{h^3}{2u^2} \sup_{s \in S} \left| \sum_{i,j,k = 1}^D\nabla^3_{ijk}Y(s) \right| > \eta, Y(0) > u \right\rbrace $ and in particular,
+	\begin{equation*}
+	\mathbb{E}\left[\mu(U_r(0))1[A_u'] \right] \leq \lim_{\epsilon \rightarrow 0}\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right].
+	\end{equation*}
+	where $ N_{\epsilon} $ is defined as in the proof of Proposition \ref{prop:deriv2}. For $ \epsilon > 0 $,
+	\begin{equation*}
+	\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right] \leq \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1[A_u'] \right] \,dt.
+	\end{equation*}
+	Arguing as in the proof of Proposition \ref{prop:deriv1},
+	\begin{equation*}
+	1\left[A_u'\right] 
+	\leq \sum_{i,j,k = 1}^D1\left[ \frac{h^3}{2u^2} \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| > \frac{\eta}{D^3}, Y(0) > u \right] 
+	\end{equation*}
+	and so the integral is bounded by 
+	\begin{equation}\label{eqint}
+	\sum_{i,j,k = 1}^D\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3}{6u^2} \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt.
+	\end{equation}
+	For each $ 1 \leq i,j,k \leq D, $ we have $ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla Y(t) + a_{s,t}\nabla Y(t) $ and so 
+	\begin{equation*}
+		 \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| \leq \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t) \right| + A\left\lVert \nabla Y(t)\right\rVert
+	\end{equation*}
+	where $ a_{t,s} = \cov(\nabla^3_{ijk} Y(s), \nabla Y(t))\cov( \nabla Y(t))^{-1} $ and $ A = \sup_{s \in S} ||a_{t,s}||. $ Letting $ U(t) = \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t) \right| $, we can bound the $ ijk $th integral in \eqref{eqint} by 
+	\begin{align*}
+		\int_{U_r(0)} \mathbb{E}&\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt\\
+		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3A\left\lVert \nabla Y(t)\right\rVert}{u^2} > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt
+	\end{align*}
+	\begin{equation*}
+		|\det(\nabla^2 Y(t))| = \left|\sum_{p \in P_D} s(p) \prod_{i =1}^D (\nabla^2 Y(t))_{ip(i)} \right| \leq \sum_{p \in P_D} \prod_{i = 1}^D  |(\nabla^2 Y(t))_{ip(i)} - a_{ip(i)}| + 
+	\end{equation*}
+	
+	Arguing as in the proof of Proposition \ref{prop:deriv1} the second term is equal to zero for small enough $ \epsilon$ and so can be ignored. The terms inside the first integral satisfy the conditions of Lemma \ref{lem:adlerconv} and so as $ \epsilon \rightarrow 0 $ this converges to 
+	\begin{align*}
+	\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| \det(\nabla^2Y(t)) \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt
+	\end{align*}
+	Let $ V(t) =  $ 
+	
+	Letting $ d_t = \mathbb{V}^{-1}\left(\cov(\mathbb{V}(\nabla^2 Y(t)), Y(0))\right) $ then rerunning the above argument but first expanding $ \det(\nabla^2Y(t)) $ in a similar fashion to XXX we can bound \eqref{eqint} by:
+	\begin{align}\label{al1}
+		&\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| d_tY(0)^D\right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt\\
+		&\quad+
+		\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| \sum_{d = 0}^{D-1} b_{k,t}(\nabla^2 Y(t))Y(0)^{d}\right| \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt
+	\end{align}
+	
+	The terms within the conditional expectation of \eqref{al1} are independent of $ \nabla  Y(t) $ and so we can write \eqref{al1} as 
+	\begin{equation}
+		\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| d_tY(0)^D \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \right]p_{\nabla Y(t)}(0) \, dt
+	\end{equation}
+	
+	As $ t \rightarrow 0, $ 
+	\begin{align}
+		&\left| d_tY(0)^D \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \\
+		&\quad\quad\rightarrow \det(\Lambda(0))Y(0)^D 1\left[ \frac{ \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,0}\nabla Y(0) \right|h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right].
+	\end{align}
+	By the dominated convergence theorem, using $ (\sup_t d_t) Y(0)^D $ as a dominating function, it follows that the function $ t\mapsto \mathbb{E}\left[ \left| d_tY(0)^D \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \right] $ is continuous at $ t = 0. $ In the limit as $ r \rightarrow 0 $ it thus follows, by Lebesgue's continuity theorem, that
+	\begin{equation}
+		\lim_{r \rightarrow 0}r^{-D} \sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| d_tY(0)^D\right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt
+	\end{equation}
+	is equal to 
+	\begin{equation}
+		\sum_{l \in \mathcal{V}} \mathbb{E}\left[ \left| d_tY(0)^D\right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \right]p_{\nabla Y(t)}(0)
+	\end{equation}
+	
+	
+	
+	\begin{equation*}
+	\lim_{r \rightarrow 0}r^{-D}\mathbb{E}\left[ \mu(U_r(0))1[A_u']\right]
+	\end{equation*}
+	is bounded above by 
+	\begin{align*}
+	\sum_{l \in \mathcal{V}}\mathbb{E}\left[ \left| \det(\nabla^2Y(0)) \right| 1\left[ Mu^{-2}\left| X(l) \right| > \frac{\eta}{3\left| \mathcal{V} \right|}, Y(0) > u \right] \middle| \nabla Y(0) = 0 \right]p_{\nabla Y(0)}(0) \, dt.
+	\end{align*}
+	For each $ 1 \leq i,j,k \leq D $, let $ V = \nabla^2 Y(t_0) + \Lambda(t_0)Y(t_0) $ and $ W = \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s}Y(0)\right|$ where $ a_{s} =  \cov(Y(0), \nabla^3_{ijk} Y(s))$ for each $ s \in S $. $ Y(0) $ is independent of $ V $ and $ W $ and so, arguing as in the proof of Proposition \ref{prop:deriv2}, we can bound the leading term of the $ l $th expectation by 
+	\begin{align*}
+	\int_{u}^{\infty} y^D \phi(y) \int_{\mathbb{R}^{D(D+1)/2}}\left( 1\left[ M\left| w \right| > \frac{\eta u^{2}}{6\left| \mathcal{V} \right|}\right]  + 1\left[ M\left|a_l y\right| > \frac{\eta u^{2}}{6\left| \mathcal{V} \right|} \right] \right) \left| b_D \right| p'_{V, W}(v, w) \,dw\, dv\,dy
+	\end{align*}
+	where $ p'_{V, W} $ is the joint pdf of $ V $ and $ W $ conditional on $ \nabla Y(0) = 0 $. For sufficiently large $ u $ (so that $ \frac{\eta u^{2}}{6M\left| \mathcal{V} \right|\left| a_l \right|} > u $), this can be written as 
+	\begin{align*}
+	&\det(\Lambda(t_0))\mathbb{P}\left( M\left| W \right| > \frac{\eta u^{2}}{6\left| \mathcal{V} \right|}\middle| \nabla Y(t_0) = 0 \right)u^{D-1}e^{-u^2} \\
+	&\hspace{5cm}+ \det(\Lambda(t_0))\left( \frac{\eta u^2}{6\left| \mathcal{V} \right|Ma_l} \right)^{D-1}e^{\frac{-\eta^2u^4}{72\left| \mathcal{V} \right|^2M^2a_l^2}}.
+	\end{align*}
+	Expressing the denominator of \eqref{eq:rat} as in the proof of Proposition \ref{prop:deriv2} and taking the limit as $ u \rightarrow 0 $ it follows that the first term, i.e. \eqref{eq:main1}, converges to 0. Combining this with the results for the second and the third term yields the overall result.
+\end{proof}
+% TODO note could bound as in the proof of Prop 2.10 to get rid of the Z term. Might give a shorter proof. 
+
+
+\section{Acknowledgments}
+I am immensely grateful to Robert J. Adler, Dan Cheng, Fabian Telschow, Thomas E. Nichols, and  Armin Schwartzman for helpful discussions on Random Field Theory.

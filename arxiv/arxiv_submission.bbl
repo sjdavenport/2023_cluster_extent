@@ -1,0 +1,143 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adler(1981)]{Adler1981}
+Robert~J. Adler.
+\newblock \emph{{The Geometry of Random Fields}}.
+\newblock Society for Industrial and Applied Mathematics, 1981.
+
+\bibitem[Adler and Taylor(2007)]{Adler2007}
+Robert~J Adler and Jonathan~E Taylor.
+\newblock \emph{Random fields and geometry}.
+\newblock Springer Science \& Business Media, 2007.
+
+\bibitem[Adler et~al.(2010)Adler, Taylor, and Worsley]{Adler2010}
+Robert~J Adler, Jonathan~E Taylor, and Keith~J. Worsley.
+\newblock \emph{Applications of random fields and geometry: Foundations and
+  case studies}.
+\newblock 2010.
+
+\bibitem[Alfaro-Almagro et~al.(2018)Alfaro-Almagro, Jenkinson, Bangerter,
+  Andersson, Griffanti, Douaud, Sotiropoulos, Jbabdi, Hernandez-Fernandez,
+  Vallee, et~al.]{Alfaro2018}
+Fidel Alfaro-Almagro, Mark Jenkinson, Neal~K Bangerter, Jesper~LR Andersson,
+  Ludovica Griffanti, Gwena{\"e}lle Douaud, Stamatios~N Sotiropoulos, Saad
+  Jbabdi, Moises Hernandez-Fernandez, Emmanuel Vallee, et~al.
+\newblock Image processing and quality control for the first 10,000 brain
+  imaging datasets from uk biobank.
+\newblock \emph{Neuroimage}, 166:\penalty0 400--424, 2018.
+
+\bibitem[Aronowich and Adler(1986)]{Aronowich1986}
+M~Aronowich and Robert~J Adler.
+\newblock {Extrema and Level Crossings of Chi2 Processes}.
+\newblock 18\penalty0 (4):\penalty0 901--920, 1986.
+
+\bibitem[Belyaev(1967)]{Belyaev1967}
+Yuri~Konstantinovich Belyaev.
+\newblock Bursts and shines of random fields.
+\newblock In \emph{Doklady Akademii Nauk}, volume 176, pages 495--497. Russian
+  Academy of Sciences, 1967.
+
+\bibitem[Cao(1999)]{Cau1999}
+J~Cao.
+\newblock The size of the connected components of excursion sets of $\chi$ 2, t
+  and f fields.
+\newblock \emph{Advances in Applied Probability}, 31\penalty0 (3):\penalty0
+  579--595, 1999.
+
+\bibitem[Cheng and Schwartzman(2015)]{Cheng2015}
+Dan Cheng and Armin Schwartzman.
+\newblock {Distribution of the height of local maxima of Gaussian random
+  fields}.
+\newblock \emph{Extremes}, 18\penalty0 (2):\penalty0 213--240, 2015.
+\newblock ISSN 1572915X.
+\newblock \doi{10.1007/s10687-014-0211-z}.
+
+\bibitem[Eklund et~al.(2016)Eklund, Nichols, and Knutsson]{Eklund2016}
+Anders Eklund, Thomas~E Nichols, and Hans Knutsson.
+\newblock Cluster failure: Why fmri inferences for spatial extent have inflated
+  false-positive rates.
+\newblock \emph{Proceedings of the national academy of sciences}, 113\penalty0
+  (28):\penalty0 7900--7905, 2016.
+
+\bibitem[Friston et~al.(1994)Friston, Worsley, Frackowiak, Mazziotta, and
+  Evans]{Friston1994}
+Karl Friston, Keith~J. Worsley, R~Frackowiak, J~Mazziotta, and A~Evans.
+\newblock {Assessing the significance of focal activations using their spatial
+  extent}.
+\newblock \emph{Human Brain Mapping}, 1:\penalty0 214--220, 1994.
+
+\bibitem[Hayasaka and Nichols(2003)]{Hayasaka2003}
+Satoru Hayasaka and Thomas~E. Nichols.
+\newblock {Validating cluster size inference: Random field and permutation
+  methods}.
+\newblock \emph{NeuroImage}, 20\penalty0 (4):\penalty0 2343--2356, 2003.
+\newblock ISSN 10538119.
+\newblock \doi{10.1016/j.neuroimage.2003.08.003}.
+
+\bibitem[Hayasaka et~al.(2004)Hayasaka, Phan, Liberzon, Worsley, and
+  Nichols]{Hayakaka2004}
+Satoru Hayasaka, K.~Luan Phan, Israel Liberzon, K.~J. Worsley, and Thomas~E.
+  Nichols.
+\newblock {Nonstationary cluster-size inference with random field and
+  permutation methods}.
+\newblock \emph{NeuroImage}, 22\penalty0 (2):\penalty0 676--687, 2004.
+\newblock ISSN 10538119.
+\newblock \doi{10.1016/j.neuroimage.2004.01.041}.
+
+\bibitem[Kac and Slepian(1959)]{Kac1959}
+Mark Kac and David Slepian.
+\newblock Large excursions of gaussian processes.
+\newblock \emph{The Annals of Mathematical Statistics}, 30\penalty0
+  (4):\penalty0 1215--1228, 1959.
+
+\bibitem[Nosko(1969)]{Nosko1969}
+Vladimir~P Nosko.
+\newblock Local structure of {G}aussian random fields in the neighborhood of
+  high-level shines.
+\newblock In \emph{Doklady Akademii Nauk}, volume 189, pages 714--717. Russian
+  Academy of Sciences, 1969.
+
+\bibitem[Nosko(1988)]{Nosko1988}
+VP~Nosko.
+\newblock Asymptotic distributions of characteristics of high-level overshoots
+  of a homogeneous gaussian random field.
+\newblock \emph{Theory of Probability \& Its Applications}, 32\penalty0
+  (4):\penalty0 659--669, 1988.
+
+\bibitem[Wilson(1988)]{Wilson1988}
+Richard~J. Wilson.
+\newblock Model fields in crossing theory: A weak convergence perspective.
+\newblock \emph{Advances in Applied Probability}, 20:\penalty0 756--774, 1988.
+
+\bibitem[Wilson and Adler(1982)]{Wilson1982}
+Richard~J. Wilson and Robert~J. Adler.
+\newblock The structure of gaussian fields near a level crossing.
+\newblock \emph{Advances in Applied Probability}, 14:\penalty0 543--565, 1982.
+
+\bibitem[Worsley et~al.(1992)Worsley, Evans, Marrett, and Neelin]{Worsley1992}
+Keith~J. Worsley, Alan~C Evans, Sean Marrett, and P~Neelin.
+\newblock A three-dimensional statistical analysis for cbf activation studies
+  in human brain.
+\newblock \emph{Journal of Cerebral Blood Flow \& Metabolism}, 12\penalty0
+  (6):\penalty0 900--918, 1992.
+
+\bibitem[Worsley et~al.(1996)Worsley, Marrett, Neelin, Vandal, Friston, and
+  Evans]{Worsley1996}
+Keith~J. Worsley, Sean Marrett, Peter Neelin, Alain~C Vandal, Karl~J Friston,
+  and Alan~C Evans.
+\newblock A unified statistical approach for determining significant signals in
+  images of cerebral activation.
+\newblock \emph{Human brain mapping}, 4\penalty0 (1):\penalty0 58--73, 1996.
+
+\bibitem[Worsley et~al.(1999)Worsley, Andermann, Koulis, MacDonald, and
+  Evans]{Worsley1999b}
+Keith~J. Worsley, M~Andermann, T~Koulis, D~MacDonald, and AC~Evans.
+\newblock Detecting changes in nonisotropic images.
+\newblock \emph{Human brain mapping}, 8\penalty0 (2-3):\penalty0 98--101, 1999.
+
+\end{thebibliography}
