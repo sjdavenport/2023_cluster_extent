@@ -1,0 +1,1579 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath, amsthm, amssymb}
+
+\usepackage{graphicx}
+
+\usepackage[round]{natbib}
+
+\usepackage{enumerate}
+
+\usepackage[a4paper, lmargin=2.7cm, rmargin=2.5cm, bottom=2.5cm, top=2.3cm]{geometry}
+
+\usepackage{float}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{clm}[thm]{Claim}
+\newtheorem{res}[thm]{Result}
+\newtheorem{counter}[thm]{Counter Example}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{defn}[thm]{Definition}
+
+%Include Urls
+
+\usepackage{hyperref}
+
+\graphicspath{{../Images/}}
+
+\usepackage{../../../../../Macros/mymacros}
+
+\usepackage{../../../../../Macros/packagemacros}
+
+%opening
+
+\title{Cluster Extent}
+\author{Samuel Davenport}
+
+\begin{document}
+
+\maketitle
+
+\subsection{Scaling}
+Suppose that you have a random field $ X: \mathbb{R}^n \longrightarrow \mathbb{R} $. Then given a continuous (probs need diffable for the Jacobian stuff) 1-1 function $ f: \mathbb{R}^n \longrightarrow \mathbb{R}^n $ let $ Y:\mathbb{R}^n \longrightarrow \mathbb{R} $ be the random field such that for each $ t \in \mathbb{R}^n $,
+\begin{equation*}
+Y(t) = X(f(t))
+\end{equation*} 
+
+Supposing $ n = 1 $ and that $ \lambda = \cov(X(t)) $ for all $ t $ and that $ f: x \mapsto ax $ some $ a \in \mathbb{R} $ then 
+\begin{equation*}
+Y'(t) = f'(t) X'(f(t)) = aX'(f(t))
+\end{equation*} 
+so in particular 
+\begin{equation*}
+\cov(Y'(t)) = a^2 \cov(X'(f(t))) = a^2 \lambda.
+\end{equation*} 
+
+More generally for general $ n $ suppose that $ \cov((\nabla X(t))^T) = \Lambda $ and that $ f(x) = Ax $ for some $ n \times n $ matrix $ A $. Then
+
+\begin{equation*}
+\nabla Y(t) = \nabla X |_{f(t)} \nabla f|_t = \nabla X|_{f(t)} A.
+\end{equation*} 
+
+Note that $ \nabla Y(t) $ is a row vector (since $ Y: \mathbb{R}^n \rightarrow \mathbb{R} $ implies that $ \nabla Y: \mathbb{R}^n \rightarrow \mathbb{R} $) so when you write $ \cov( \nabla_t Y) $ you really mean $ \cov( (\nabla_t Y)^T) $. In particular we have:
+
+\begin{equation*}
+\cov( (\nabla_t Y)^T)) = \cov( A \nabla X|_{f(t)} ) = A \Lambda A^T.
+\end{equation*} 
+
+So taking $ A = \Lambda{-1/2} $ gives you an isotropic Gaussian field. (For Gaussianity need to check the fdds but this is easy!)
+
+\subsection{Areas}
+Let $ A_u(X) = \left\lbrace t : X(t) > u \right\rbrace $, then 
+\begin{equation*}
+A_u(Y) = \left\lbrace t:Y(t) > u  \right\rbrace = \left\lbrace t: X(f(t))> u  \right\rbrace  = \left\lbrace t: f(t) \in A_u(X) \right\rbrace = \left\lbrace t: t \in f^{-1}(A_u(X))  \right\rbrace = f^{-1}(A_u(X)).
+\end{equation*} 
+
+In particular the cluster extent of $A_u$ is
+
+\begin{equation*}
+S(A_u(X)) = \int_{A_u(X)} \,dt = \int_{f^{-1}(A_u(X))} |J(f)| \,ds = \int_{f^{-1}(A_u(X))} |\det(\nabla f)| \,ds = S(A_u(Y)) \det(\Lambda^{-1/2})
+\end{equation*}
+so $S(A_u(Y)) = \det(\Lambda)S(A_u(X))$. Note that the 2nd equality holds by a change of variables i.e taking $ t = f(s) $.
+
+In general $ B $ path-connected $ \iff $ $ f(B) $ is too as $ f $ is continuous. (Using the path definition of path connectedness, i.e. suppose that you $ t_1, t_2 $ and that $ P:[0,1] \longrightarrow \mathbb{R}^3 $ is continuous with $ P(0) = t_1 $ and $ P(1) = t_2 $.)
+
+
+
+
+\subsection{PRDS}
+
+Note PRDSness between (the modified clusters) doesn't hold in 1D as e.g. conditional of having 3 clusters, as 1 gets really big and encompasses one of the edges the other two must lie to the side of it. Which means that the total size of the middle cluster will have to be getting smaller and smaller so in particular they can't be PRDS. True in 2D too since if one cluster gets really big then while there can be lots of clusters on the edges for a given number their size will be limited by each other!? Perhaps...
+
+
+\section{Cluster extent}
+
+\subsection{1D}
+
+From theorem 6.8.1, (if $u$ is a maximum) we asymptotically have a parabola of the form: $u - \frac{u}{2}(t - \tau)^2 \lambda$ note this is random since there is randomness in $u$. But we can proceed conditional on $ u $. Suppose that we observe the cluster above a cluster forming threshold of $ v $, then to find the edges of the cluster we compute:
+
+\begin{equation*}
+u - \frac{u}{2}(t - \tau)^2 \lambda = v \implies 1 - \frac{1}{2}(t - \tau)^2 \lambda = \frac{v}{u} \implies (t - \tau)^2 = \frac{2(1 - v/u)}{\lambda} \implies t - \tau = \pm \sqrt{\frac{2(1 - v/u)}{\lambda}}.
+\end{equation*}
+So the parabola meets $ v $ at $ t = \tau \pm \sqrt{\frac{2(1 - v/u)}{\lambda}} $ so the cluster extent is $ 2\sqrt{\frac{2(1 - v/u)}{\lambda}}. $
+
+
+\subsection{Cau 1999}
+\subsubsection{theorem 3.4}
+to calculate main$_1 $, note that for the second and third term the $ R$s have $ T $s in them so they go to zero as $ T $ tends to infinity which just leaves the $ X^2 $ term which is $ X^2 =  \frac{SR^2}{1+R^2} \conv S $ as $  T \conv \infty $.
+
+
+\subsubsection{$ \chi^2 $}
+$ U(\textbf{t}/\sqrt{u}) - u = - \textbf{t}\Lambda\textbf{t} + o(1) \implies U(\textbf{t}) = U - U^2\textbf{t}\Lambda\textbf{t} + o(1)$
+
+and the cluster (at a CFT of $ v $)is:
+
+\begin{equation*}
+B_v = \left\lbrace \textbf{t}: U(\textbf{t}) \geq v \right\rbrace = \left\lbrace \textbf{t}: U - U^2 \textbf{t}^T \Lambda \textbf{t} + o(1) \geq v \right\rbrace
+\end{equation*}
+
+\subsubsection{Theorem 4.2}
+
+Theorem 3.4 implies that $ T^{-1}T(\textbf{t}/T) \convu \sqrt{\frac{mA}{mA +  \textbf{t}^TB\textbf{t}}}$ so $ T^{-2}T(\textbf{t}/T)^2 \convu \frac{mA}{mA +  \textbf{t}^TB\textbf{t}} \implies T^{-2}T(\textbf{t}/T)^2 = \frac{mA}{mA +  \textbf{t}^TB\textbf{t}} + o(1) \implies T(\textbf{t}/T)^2 = \frac{mA}{mA +  \textbf{t}^TB\textbf{t}} + o(T^2) \implies T(\textbf{t})^2 = \frac{mA}{mA +  T^2\textbf{t}^TB\textbf{t}} + o(t^2)$.
+
+Where we note that $ T = T(0) $ so $ \frac{1}{t} \leq \frac{1}{T} $. In particular $ \frac{f(t)}{T^2} \conv 0 \implies \frac{f(t)}{t^2} $ so $ o(T^2) = o(t^2) $.
+
+We have that 
+\begin{align*}
+\frac{mAT^2}{ma + T^2 \textbf{t}^TB\textbf{t}} + o(t^2) \geq \textbf{t}^2 &\iff mAT^2 + o(t^2)mA = o(t^2)T^2\textbf{t}^TB\textbf{t} \geq t^2(mA + T^2\textbf{t}^TB\textbf{t})\\
+&\iff mA(T^2 - t^2) + o(t^2)mA + o(t^2)T^2\textbf{t}^TB\textbf{t} \geq t^2 T^2 \textbf{t}^TB\textbf{t} \\
+&\iff mA\frac{T^2-t^2}{T^2} + \frac{ o(t^2)mA + o(t^2)T^2\textbf{t}^TB\textbf{t}}{T^2} \geq t^2 \textbf{t}^TB\textbf{t}
+\end{align*}
+Now, the middle term is $ o(1) $ since $ T = T(0) > t $ as it is the value of the field at the maximum. thus as $  t \longrightarrow \infty $
+\begin{equation*}
+\frac{o(t^2)mA}{T^2} \leq \frac{o(t^2)mA}{t^2} = o(1)mA  \quad \textrm{ and } \frac{o(t^2)T^2\textbf{t}^TB\textbf{t}}{T^2} = o(t^2)\textbf{t}^TB\textbf{t} = o(1)
+\end{equation*}\footnote{mA is random so we probably need to be more careful here than Cau was, possibly we need $ o_P(1) $? also need to check the second o(1) but this should be obvious!}
+
+\subsection{Conditional Distribution}
+\subsection{Proof of the stationary case (Cau's Lemma 3.5.2)}
+
+supposing that we have constant variance 1 random fields (we will derive the general case from this case as a corollary)
+
+In $ N $ dimensions we have
+
+\begin{equation*}
+\pmatrix{X(t); X(0); (\nabla X(0))^T} \sim N\left( 0, \pmatrix{1. r(t). -\nabla r(t); r(t). 1. 0; -(\nabla r(t))^T. 0 .\Lambda } \right)
+\end{equation*}
+
+Let $ Z = \mathbb{V}(\nabla^2 X(0)) + \mathbb{V}(\Lambda)X(0) $. Then by stationarity, $ Z $ is independent of $ \nabla X(0)$. And (using $ i,j $ to denote elements of $ \mathbb{V} $ (and also therefore of $ Z $ (maybe make this precise in the definition of $ \mathbb{V} $))).
+\begin{align*}
+\cov\left(  Z_{ij}, X(t) \right) &= \cov\left( (\nabla^2 X(0))_{ij} + \lambda_{ij}X(0), X(t)\right) \\
+&= \cov\left( \frac{\partial^2X(s)}{\partial s_i \partial s_j}|_0 +  \lambda_{ij}X(0), X(t)\right)=\frac{\partial^2 r(s)}{\partial s_i \partial s_j}|_t + \lambda_{ij}r(t).
+\end{align*}
+Thus 
+\begin{equation*}
+\cov\left( Z, X(t) \right) = \mathbb{V}(\nabla^2 r(t)) + \mathbb{V}(\Lambda)r(t).
+\end{equation*}
+In particular note that $ \lambda_{ij} = - \frac{\partial^2 r(s)}{\partial s_i \partial s_j}|_0 $ and $ r(0) = 1 $ and so 
+\begin{equation*}
+\cov\left( Z, X(0)\right) = \mathbf{0}_{D(D-1)/2}.
+\end{equation*}
+It follows then that 
+\begin{equation*}
+\pmatrix{X(t); X(0); (\nabla X(0))^T; Z} \sim N\left( 0, \pmatrix{1. r(t). -\nabla r(t). \mathbb{V}(\nabla^2 r(t))^T + r(t)\mathbb{V}(\Lambda)^T; r(t). 1. 0.\mathbf{0}_{D(D-1)/2}^T; -(\nabla r(t))^T. 0 .\Lambda. \mathbf{0}_{D, D(D-1)/2};\mathbb{V}(\nabla^2 r(t)) + r(t)\mathbb{V}(\Lambda). \mathbf{0}_{D,D(D-1)/2}. \mathbf{0}_{D(D-1)/2, D}. M} \right)
+\end{equation*}
+where $ M = \cov(Z) $. In order to calculate the conditional distribution we will need the following lemma.
+
+\begin{lem}
+	\begin{equation*}
+	(\mathbb{V}(\nabla^2 r(t))^T + r(t)\mathbb{V}(\Lambda)^T)M^{-1}Z = \frac{1}{2}t^T\nabla^2 X(0) t + \frac{1}{2}X(0)t^T\Lambda t.
+	\end{equation*}
+\end{lem}
+
+\begin{proof}	
+We can write 
+\begin{equation}\label{eq:rexpansion}
+r(t) = 1 - \frac{1}{2}t^T\Lambda t + \sum_{a_1, \dots, a_D:\sum a_i = 4} \mu_{a_1, \dots, a_D}\prod t_i^{a_i} + o(t^4)
+\end{equation} 
+for some constants $ \mu_{a_1, \dots, a_D} $. It follows that 
+\begin{equation*}
+\overset{..}{r}_{ij}(t) = -\lambda_{ij} + \sum_{k\geq l} a_{kl}t_kt_l
+\end{equation*}
+as each $ t_k,t_l $ pair of $ \overset{..}{r}_{ij}(t) $ has a corresponding $ t_i,t_j,t_k,t_l $ pair of $ r(t). $  Differentiating at zero it follows that $ a_{kl} = r_{ijkl}^{(4)}(0) $ for $ k \not= l $ and $ a_{kl} = \frac{1}{2}r_{ijkl}^{(4)}(0) $ for $ k = l $. Let $ T $ be the $ D$x$D $ matrix such that for each $ k,l$
+\begin{equation*}
+ T_{kl} = t_kt_l \text{ for } k = l \text{ and } = 2t_kt_l \text{ for } k \not = l
+\end{equation*}
+then for any $ D$x$D $ matrix symmetric $ A $, $ t^T A t = \mathbb{V}(T)^T\mathbb{V}(A) $ since $ t^T A t  = \sum_{k,l} A_{kl}t_kt_l. $ So it follows that
+\begin{equation*}
+\overset{..}{r}_{ij}(t) =  -\lambda_{ij} +\frac{1}{2}\sum_{k,l} r_{ijkl}^{(4)}(0)t_kt_l =  -\lambda_{ij} + \frac{1}{2}\mathbb{V}(T)^T \mathbb{V}(\nabla^2 \overset{..}{r}_{ij}(0)) + o(t^2)
+\end{equation*}
+and so
+\begin{equation*}
+\overset{..}{r}_{ij}(t) + \lambda_{ij}r(t) = \frac{1}{2}\mathbb{V}(T)^T \mathbb{V}(\nabla^2 r) - \frac{\lambda_{ij}}{2}t^T\Lambda t + o(t^2) = \frac{1}{2}\mathbb{V}(T)^T(\mathbb{V}(\nabla^2 \overset{..}{r}_{ij}(0)) - \lambda_{ij}\mathbb{V}(\Lambda)) + o(t)^2.
+\end{equation*}
+The column of $ M $ corresponding to the $ ij $th entry of $ Z $ is 
+\begin{equation*}
+\mathbb{V}(\nabla^2 \overset{..}{r}_{ij}(0)) - \lambda_{ij}\mathbb{V}(\Lambda)
+\end{equation*}
+since (using $ \cov\left( Z, X(0)\right) = \mathbf{0}_{D(D-1)/2} $)
+\begin{align*}
+\cov(Z_{ij}, Z_{kl}) &= \cov(Z_{ij}, (\nabla^2 X(0))_{kl}) = \cov((\nabla^2 X(0))_{ij}, (\nabla^2 X(0))_{kl}) + \lambda_{ij}\cov(X(0), (\nabla^2 X(0))_{kl}))\\
+&= r^{(4)}_{ijkl}(0) - \lambda_{ij}\lambda_{kl}.
+\end{align*}
+Note that 
+\begin{equation*}
+(\dots V(T)^T)(M_{ij} \dots) = V(T)^T M 
+\end{equation*}
+As such it follows that 
+\begin{align*}
+(\mathbb{V}(\nabla^2 r(t))^T + r(t)\mathbb{V}(\Lambda)^T)M^{-1}Z &= \frac{1}{2}\mathbb{V}(T)^T M M^{-1}Z =  \frac{1}{2}\mathbb{V}(T)^T(\mathbb{V}(\nabla^2 X(0)) +\mathbb{V}(\Lambda) X(0))\\
+&= \frac{1}{2}t^T\nabla^2 X(0) t + \frac{1}{2}X(0)t^T\Lambda t.
+\end{align*}
+\end{proof}
+\noindent From equation \ref{eq:rexpansion}, it also follows that 
+\begin{equation*}
+ \nabla r(t) = -\Lambda t + o(t^2).
+\end{equation*}
+Now,
+\begin{equation*}
+X(t) | X(0), \nabla X(0), Z 
+\end{equation*}
+is normal with mean:
+\begin{equation*}
+\pmatrix{r(t); -\nabla^T r(t); \mathbb{V}(\nabla^2 r(t)) + r(t)\mathbb{V}(\Lambda)}^T\pmatrix{1. 0.\mathbf{0}_{D(D-1)/2}^T; 0 .\Lambda. \mathbf{0}_{D, D(D-1)/2};\mathbf{0}_{D,D(D-1)/2}. \mathbf{0}_{D(D-1)/2, D}. M}\pmatrix{X(0); \nabla X(0); Z}
+\end{equation*}
+which equals
+\begin{align*}
+&(r(t), -\nabla r(t) \Lambda^{-1}, (\mathbb{V}(\nabla^2 r(t))^T + r(t)\mathbb{V}(\Lambda)^T)M^{-1})\pmatrix{X(0);(\nabla X(0))^T; Z}\\ &\quad= r(t)X(0) -\nabla r(t) \Lambda^{-1} (\nabla X(0))^T + (\mathbb{V}(\nabla^2 r(t))^T + r(t)\mathbb{V}(\Lambda)^T)M^{-1} Z.\\ 
+&\quad= X(0) -\frac{X(0)}{2}t^T\Lambda t + t^T\Lambda^{-1}\Lambda( \nabla X(0))^T + \frac{1}{2}t^T\nabla^2 X(0) t +\frac{X(0)}{2}t^T\Lambda t + o(t^2)\\
+&\quad= X(0) + \nabla X(0) t +\frac{1}{2} t^T\nabla^2 X(0) t + o(t^2).
+\end{align*}
+need to do the variance term still.
+\subsection{Non-Stationary constant variance case}
+Note that $ \nabla_t r(0,t)|_{t = 0} = 0 $ as we're assuming that the variance is constant (see RFT theory argument)
+
+We have
+\begin{equation*}
+\pmatrix{X(t); X(0); (\nabla X(0))^T} \sim N\left( 0, \pmatrix{1. r(t,0). \nabla_s r(t, s)|_{s = 0}; r(t). 1. 0; (\nabla_s r(t, s)|_{s = 0})^T. 0 . \Lambda(t) } \right)
+\end{equation*}
+
+assume that $ X$ has variance 1, (if constant but $ \sigma^2 $ need to divide $ \pi_{ij} $ by it, or possibly by $ \sigma $).
+Let $ Y = \Lambda(0)^{-1}\left( \nabla X(0) \right)^T $ and $ \pi_{ij} = \cov((\nabla^2 X(0))_{ij}, X(0))) = \nabla_{ij(s)}^2|_{s = 0} r(s,0)$
+\begin{equation*}
+Z_{ij}' = (\nabla^2 X(0))_{ij} - \pi_{ij}X(0) - \sum_{r = 1}^D \cov(\nabla^2 X(0))_{ij}, Y_r)Y_r.
+\end{equation*}
+Expanding the covariance function $ r(s,t) $ about $ t = 0 $, we have
+\begin{equation*}
+r(s,t) = r(s,0) + \nabla_t r(s,t)|_{t = 0}t + \frac{1}{2}t^2 \nabla_t^2r(s,t)|_{t = 0 }t + o(t^2).
+\end{equation*}
+In order to evaluate $ \cov(Z_{ij}', X(t)) $ we compute the individual covariance terms:
+\begin{align*}
+\cov\left( (\nabla^2 X(0))_{ij}, X(t) \right) &= \nabla_{ij(s)}^2 r(s,t)\\
+&= \nabla_{ij(s)}^2|_{s = 0} r(s,0) + \nabla_{ij(s)}^2|_{s = 0}\nabla_t|_{t= 0} r(s,t) t + \frac{1}{2}t^T  \nabla_{ij(s)}^2|_{s = 0} \nabla^2_t|_{t= 0}  r(s,t) t
+\end{align*}
+
+Now,
+\begin{align*}
+\cov(\pi_{ij}X(0), X(t)) &=  \nabla_{ij(s)}^2|_{s = 0}r(s,0) r(0,t)\\
+&=  \nabla_{ij(s)}^2|_{s = 0}r(s,0)\left(r(0,0) + \nabla_t r(0,t)|_{t = 0}t + \frac{1}{2}t^T \nabla_t^2r(0,t)|_{t = 0 }t + o(t^2) \right)\\
+&=  \nabla_{ij(s)}^2|_{s = 0}r(s,0)\left( 1+ \frac{1}{2}t^T \nabla_t^2 r(0,t)|_{t = 0 }t\right) + o(t^2).
+\end{align*}
+Finally,
+\begin{equation*}
+\sum_{r = 1}^D \cov((\nabla^2 X(0))_{ij}, Y_r)Y_r = \cov((\nabla^2 X(0))_{ij}, Y^T)Y = \cov((\nabla^2 X(0))_{ij}, \nabla X(0))\Lambda(0)^{-1}(\nabla X(0))^T
+\end{equation*}
+and
+\begin{align*}
+\cov\left( \cov((\nabla^2 X(0))_{ij}, \right.&\left.\nabla X(0))\Lambda^{-1}\nabla X(0), X(t) \right)\\
+&= \cov(\nabla^2 X(0))_{ij}, \nabla X(0))\Lambda(0)^{-1}r(\nabla X(0), X(t)) \\
+&= \cov((\nabla^2 X(0))_{ij}, \nabla X(0))(t + \frac{1}{2}\Lambda(0)^{-1} \nabla_s t^T\nabla^2_t  r(s,t)|_{s = t= 0}t) + o(t^2)
+\end{align*}
+%where we can also write 
+%\begin{equation*}
+% \cov((\nabla^2 X(0))_{ij}, \nabla X(0))\left( \frac{1}{2}\Lambda(0)^{-1} t^T\nabla^2_t \nabla_s r(s,t)|_{s = t= 0}t \right) = \frac{1}{2}\mathbb{V}(T)^T\nabla^2_t \nabla_s r(s,t)|_{s = t= 0}\Lambda(0)^{-1} \cov((\nabla^2 X(0))_{ij}, (\nabla X(0))^T )
+%\end{equation*}
+since
+\begin{align*}
+r(\nabla X(0), X(t)) &= \nabla_s|_{s = 0} r(s,t)\\
+&= \nabla_{s}|_{s = 0} r(s,0) + \nabla_s\nabla_t|_{s = t = 0} r(s,t) t + \frac{1}{2}\nabla_s t^T\nabla^2_t  r(s,t)|_{s = t= 0}t + o(t^2)\\
+&= \Lambda(0)t + \frac{1}{2}\nabla_s t^T\nabla^2_t  r(s,t)|_{s = t= 0}t + o(t^2).
+\end{align*}
+As such we have some cancellation and we have
+\begin{align*}
+\cov(Z_{ij}', X(t)) &= \frac{1}{2}t^T  \nabla_{ij(s)}^2|_{s = 0} \nabla^2_t|_{t= 0}  r(s,t) t - \nabla_{ij(s)}^2|_{s = 0}r(s,0)(\frac{1}{2}t^T \nabla_t^2r(0,t)|_{t = 0 }t) \\
+&\quad\quad- \frac{1}{2}\cov((\nabla^2 X(0))_{ij}, \nabla X(0))(\Lambda(0)^{-1} \nabla_s|_{s = 0} t^T\nabla^2_t  r(s,t)|_{ t= 0}t)
+\end{align*}
+Let $ v =  \cov((\nabla^2 X(0))_ {ij}, \nabla X(0))\Lambda(0)^{-1}$, then the third term in the sum above can be written as
+\begin{align*}
+\frac{1}{2}v\nabla_s|_{s = 0} &t^T\nabla^2_t  r(s,t)|_{ t= 0}t = \frac{1}{2}\sum_{m,p,q} v_m t_pt_q\frac{\partial}{\partial s_m}|_{s = 0} \frac{\partial^2 r(s,t)}{\partial t_p \partial t_q}|_{t = 0} = \frac{1}{2}\sum_{m,p,q}  v_m t_pt_q \frac{\partial^3 r(s,t)}{\partial s_m \partial t_p \partial t_q}\\
+&= \frac{1}{2}t^T\left( \sum_{m} v_m \nabla^2_t \nabla_{s_m} r(s,t) |_{s = t = 0} \right)t = \frac{1}{2}t^T \nabla^2_t\left( \sum_{m} v_m  \nabla_{s_m} r(s,t) |_{s = t = 0} \right)t\\
+&= \frac{1}{2}t^T \nabla^2_t|_{t = 0}v\nabla_{s}|_{s = 0} r(s,t) t.
+\end{align*}
+So we can write 
+\begin{align*}
+\cov(Z_{ij}', X(t)) = \frac{1}{2}\mathbb{V}(T)^T \mathbb{V}(\nabla_{ij(s)}^2|_{s = 0} \nabla^2_t|_{t= 0}  r(s,t) &+  \nabla_{ij(s)}^2|_{s = 0} \nabla^2_t|_{t= 0}  r(s,t)\\
+& \quad+ \nabla^2_t|_{t = 0}v\nabla_{s}|_{s = 0} r(s,t) )
+\end{align*}
+Now given pairs $ ij $ and $ kl $, 
+\begin{align*}
+\cov(Z'_{ij}, Z'_{kl}) &= \cov(Z_{ij} + \cov(\nabla^2 X(0), Y)Y, Z'_{kl} ) = \cov(Z_{ij}, Z'_{kl})\\
+&= \cov(Z_{ij}, Z_{kl}) - \cov(Z_{ij}, \cov((\nabla^2 X(0))_{kl}, \nabla X(0))\Lambda(0)^{-1}\nabla X(0))\\
+&= \cov(Z_{ij}, Z_{kl}) - \cov((\nabla^2 X(0))_{ij}, \nabla X(0))\Lambda(0)^{-1}\cov((\nabla^2 X(0))_{kl}, \nabla X(0))\\
+&= \cov(Z_{ij}, Z_{kl}) - \cov((\nabla^2 X(0))_{ij}, \nabla X(0))\Lambda(0)^{-1}\nabla^2_{kl(t)}\nabla_s|_{t = s = 0} r(s,t)
+\end{align*}
+Now
+\begin{align*}
+	\cov(Z_{ij}, Z_{kl}) &= \cov((\nabla^2 X(0))_{ij} - \pi_{ij}X(0), (\nabla^2 X(0))_{kl} - \pi_{kl}X(0))\\
+	&= \nabla_{ij(s)} \nabla_{kl(t)}|_{s = t = 0}r(s,t) - \pi_{kl}\nabla_{ij(s)}|_{s = 0} r(s,0)\\
+	&= \nabla_{ij(s)} \nabla_{kl(t)}|_{s = t = 0}r(s,t) - \nabla_{kl(s)}|_{t = 0}r(0,t)\nabla_{ij(s)}|_{s = 0} r(s,0)
+\end{align*}
+
+\subsection{Lemma Dep}
+So we can write 
+\begin{equation*}
+\overset{..}{r}_{ij}(t) = -\lambda_{ij}
+\end{equation*}
+
+and so 
+\begin{equation*}
+\overset{..}{r}_{11}(t) =  -\lambda_{11} + \frac{1}{2}(t_1^2, 2t_1t_2, t_2^2)(r_{1111}^{(4)}(0), r_{1112}^{(4)}(0), r_{1122}^{(4)}(0))^T
+\end{equation*}
+as required!!
+We can write 
+
+\begin{equation*}
+r(t) = 1 - \frac{1}{2}t^T\Lambda t + \sum_{a,b:a+b = 0}^4 \mu_{a,b}t_1^a t_2^b + o(t^4)
+\end{equation*}
+
+from which we can conclude that
+
+\begin{equation*}
+\overset{..}{r}_{11}(t) = -\lambda_{11} + a_{11}t_1^2 + a_{12}t_1t_2 + a_{22}t_2^2 + o(t^2)
+\end{equation*}
+
+and so 
+\begin{equation*}
+\overset{..}{r}_{11}(t) =  -\lambda_{11} + \frac{1}{2}(t_1^2, 2t_1t_2, t_2^2)(r_{1111}^{(4)}(0), r_{1112}^{(4)}(0), r_{1122}^{(4)}(0))^T
+\end{equation*}
+as required!!
+
+Now 
+\begin{equation*}
+\lambda_{11}r(t) =  \lambda_{11} + o(t^2)
+\end{equation*}
+
+\subsection{Gaussian Cluster Extent Distribution}
+
+\begin{defn}
+	Let
+	\begin{equation*}
+	\mathcal{M}_{u} =  \left\lbrace \tau \text{ is a local maximum of } X \text{ of height } u \right\rbrace
+	\end{equation*}
+\end{defn}
+Then we have for all $ \epsilon > 0 $
+\begin{equation*}
+\mathbb{P}\left( \sup_{t \in T} \left| X(t/\sqrt{u}) - u + \frac{1}{2}t^T\Lambda t  \right| > \epsilon \, \LARGE|\middle| \mathcal{M}_{u} \right) \conv 0 
+\end{equation*}
+as $ u \rightarrow \infty $. 
+\begin{prop}
+	Let
+\begin{equation*}
+\mathcal{M}^{v} =  \left\lbrace \tau \text{ is a local maximum of } X \text{ of height } > v\right\rbrace
+\end{equation*}
+then
+ for all $ \epsilon > 0 $
+\begin{equation*}
+\mathbb{P}\left( \sup_{t \in T} \left| X(t/\sqrt{X(0)}) - X(0) + \frac{1}{2}t^T\Lambda t  \right| > \epsilon \, \LARGE|\middle| \mathcal{M} \right) \conv 0 
+\end{equation*}
+as $ v \rightarrow \infty $. 
+\end{prop}
+\begin{proof}
+	Given $ \epsilon > 0 $, let
+	\begin{equation*}
+	 K(u) = \sup_{t \in T} \left| X(t/\sqrt{u}) - u + \frac{1}{2}t^T\Lambda t  \right| > \epsilon.
+	\end{equation*}
+	and given $ \delta > 0 $, choose $ U $ such that for all $ u \geq U $, 
+	\begin{equation*}
+	\mathbb{P}\left( K(u) \right) > \delta.
+	\end{equation*}
+	Then for all $ v \geq U $,
+	\begin{equation*}
+	\mathbb{P}\left( K(X(0)) || \mathcal{M}^{v} \right) = \int_{v}^{\infty} \mathbb{P}\left( K(u) || \mathcal{M}_u \right)\mathbb{P}\left( \mathcal{M}_u || \mathcal{M}^v \right) \,du < \delta \int_v^{\infty} \mathbb{P}\left( \mathcal{M}_u || \mathcal{M}^v \right) \,du = \delta
+	\end{equation*}
+\end{proof}
+
+
+could make the $ B_{\epsilon} $ sets lie in some ball around $ 0 $ since in the limit it won't matter! (If you wanted to allow for multiple cluster potentially!)
+\begin{defn}
+	For $\epsilon> 0$, let 
+	\begin{equation*}
+	B_{\epsilon}^+(u,v) = \left\lbrace t \in S: \epsilon \geq v - u + \frac{1}{2}t^T\Lambda t \right\rbrace \text{ and } B_{\epsilon}^-(u,v) = \left\lbrace t \in S: -\epsilon \geq v - u + \frac{1}{2}t^T\Lambda t \right\rbrace.
+	\end{equation*}
+\end{defn}
+
+\begin{prop}
+	For $ v > 0 $, let
+	\begin{equation*}
+	C_{u,v} = \left\lbrace t \in T: X(t/\sqrt{u}) \geq v \right\rbrace
+	\end{equation*}
+	Then for all $ \epsilon > 0 $ and $ u > v $ as $ v \rightarrow \infty $,
+	\begin{equation*}
+	\mathbb{P}\left( B_{\epsilon}^-(u,v) \subset C_{u,v} \subset B_{\epsilon}^+(u,v) || \, \mathcal{M}_{u}\right) \conv 1.
+	\end{equation*}
+\end{prop}
+\begin{proof}
+	Given $ \epsilon, \delta > 0 $, choose $ U \in \mathbb{R} $ such that for all $ u \geq U $, 
+	\begin{equation*}
+	\mathbb{P}\left( \sup_{t \in T} \left| X(t/\sqrt{u}) - u + \frac{1}{2}t^T\Lambda t  \right| > \epsilon \, || \mathcal{M}_{u} \right) < \delta.
+	\end{equation*}
+	Then $ t \in C_{u,v} \implies $
+	\begin{equation*}
+	X(t/\sqrt{u}) - u + \frac{1}{2}t^T\Lambda t \geq v - u +  \frac{1}{2}t^T\Lambda t
+	\end{equation*}
+	so with probability $ 1- \delta $,
+	\begin{equation*}
+	\epsilon \geq v - u +  \frac{1}{2}t^T\Lambda t
+	\end{equation*}
+	and so $ t \in B_{\epsilon}^+(u,v) $.
+	Similarly, given $ t \in  B_{\epsilon}^-(u,v)$ we have
+	\begin{equation*}
+	-\epsilon \geq v -u + \frac{1}{2}t^T\Lambda t
+	\end{equation*}
+	so with probability $ 1 - \delta $,
+	\begin{equation*}
+	X(t/\sqrt{u}) - u + \frac{1}{2}t^T\Lambda t \geq v - u +  \frac{1}{2}t^T\Lambda t
+	\end{equation*} 
+	i.e $ X(t/\sqrt{u}) \geq v \implies t \in C_{u,v}$.
+\end{proof}
+(MAYbE couLD Change the above to be on the event of probability 1-$ \delta $)
+
+
+Can either condition on 
+
+Need to figure out what the right thing to condition on actually is!!
+
+This means that the base of the ellipse follows the equation:
+\begin{equation*}
+u - \frac{1}{2} t^T\Lambda t= v.
+\end{equation*}
+Suppose that $ \Lambda = KEK^T $ where $ E $ is diagonal with diagonal values the eigenvalues of $ \Lambda: \lambda_1, \dots, \lambda_D$. Let $ s = K^Tt $ then we have
+\begin{equation*}
+u - \frac{1}{2} s^TEs= v \implies u - \frac{1}{2} \sum_{d = 1}^D \lambda_d s_d^2 = 2(u-v)
+\end{equation*}
+which is the equation of an ellipse. In particular it has volume: XXX.
+
+In 1D the roots are 
+\begin{equation*}
+\pm \sqrt{2(u-v)/\lambda_1}
+\end{equation*}
+
+so the cluster has an extent of 
+\begin{equation*}
+2\sqrt{2(u-v)/\lambda_1}.
+\end{equation*}
+
+
+\subsection{Gaussian Cluster Extent Distribution - OLD}
+
+\begin{defn}
+	Let
+	\begin{equation*}
+		\mathcal{M}_{u} =  \left\lbrace 0 \text{ is a local maximum of } X \text{ of height } u \right\rbrace
+	\end{equation*}
+\end{defn}
+Then we have for all $ \epsilon > 0 $
+\begin{equation*}
+\mathbb{P}\left( \sup_{t \in T} \left| X(t/\sqrt{u}) - u + \frac{1}{2}t^T\Lambda t  \right| > \epsilon \, \LARGE|\middle| \mathcal{M}_{u} \right) \conv 0 
+\end{equation*}
+as $ u \rightarrow \infty $. 
+
+\begin{defn}
+	For $\epsilon> 0$, let 
+	\begin{equation*}
+	B_{\epsilon}^+(u,v) = \left\lbrace t \in S: \epsilon \geq v - u + \frac{1}{2}t^T\Lambda t \right\rbrace \text{ and } B_{\epsilon}^-(u,v) = \left\lbrace t \in S: -\epsilon \geq v - u + \frac{1}{2}t^T\Lambda t \right\rbrace.
+	\end{equation*}
+\end{defn}
+
+\begin{prop}
+	For $ v > 0 $, let
+	\begin{equation*}
+	C_{u,v} = \left\lbrace t \in T: X(t/\sqrt{u}) \geq v \right\rbrace
+	\end{equation*}
+	Then for all $ \epsilon > 0 $ and $ u > v $ as $ v \rightarrow \infty $,
+	\begin{equation*}
+		\mathbb{P}\left( B_{\epsilon}^-(u,v) \subset C_{u,v} \subset B_{\epsilon}^+(u,v) || \, \mathcal{M}_{u}\right) \conv 1.
+	\end{equation*}
+\end{prop}
+\begin{proof}
+	Given $ \epsilon, \delta > 0 $, choose $ U \in \mathbb{R} $ such that for all $ u \geq U $, 
+	\begin{equation*}
+	\mathbb{P}\left( \sup_{t \in T} \left| X(t/\sqrt{u}) - u + \frac{1}{2}t^T\Lambda t  \right| > \epsilon \, || \mathcal{M}_{u} \right) < \delta.
+	\end{equation*}
+	Then $ t \in C_{u,v} \implies $
+	\begin{equation*}
+	X(t/\sqrt{u}) - u + \frac{1}{2}t^T\Lambda t \geq v - u +  \frac{1}{2}t^T\Lambda t
+	\end{equation*}
+	so with probability $ 1- \delta $,
+	\begin{equation*}
+	\epsilon \geq v - u +  \frac{1}{2}t^T\Lambda t
+	\end{equation*}
+	and so $ t \in B_{\epsilon}^+(u,v) $.
+	Similarly, given $ t \in  B_{\epsilon}^-(u,v)$ we have
+	\begin{equation*}
+		-\epsilon \geq v -u + \frac{1}{2}t^T\Lambda t
+	\end{equation*}
+	so with probability $ 1 - \delta $,
+	\begin{equation*}
+	X(t/\sqrt{u}) - u + \frac{1}{2}t^T\Lambda t \geq v - u +  \frac{1}{2}t^T\Lambda t
+	\end{equation*} 
+	i.e $ X(t/\sqrt{u}) \geq v \implies t \in A$.
+\end{proof}
+(MAYbE couLD Change the above to be on the event of probability 1-$ \delta $)
+
+
+Can either condition on 
+
+Need to figure out what the right thing to condition on actually is!!
+
+
+%	and let 
+%\begin{equation*}
+%\mathcal{M}_{u,v} =  \left\lbrace 0 \text{ is a local maximum of } X \text{ of height } u > v \right\rbrace
+%\end{equation*}
+\section{HW convergence}
+\subsection{HW convergence in law and in probability}
+Given a sequence of random variables $ A_n \rightarrow A $ we say that $ A_n $ converges hw in law/distribution to $ A $ and write 
+\begin{equation*}
+A_n \underset{hw}{\overset{d}{\longrightarrow}} A
+\end{equation*}
+if for all $ x $ (conditions)
+\begin{equation*}
+\mathbb{P}\left( A_n \leq x \right) \overset{hw}{\longrightarrow} \mathbb{P}(A \leq x).
+\end{equation*}
+We say that 
+$ A_n $ converges hw in probability to $ A $ and write 
+\begin{equation*}
+A_n \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} A
+\end{equation*}
+if for all $ \epsilon > 0 $, 
+\begin{equation*}
+\mathbb{P}\left( \left| A_n -A\right| > \epsilon \right) \overset{hw}{\longrightarrow}  0 \text{ as } n \rightarrow \infty.
+\end{equation*}
+
+\subsection{Convergence of the 2nd derivative at a peak}
+Under stationarity,
+
+\begin{equation*}
+\pmatrix{X;\nabla X; \mathbb{V}(\nabla^2 X)} \sim \pmatrix{\sigma^2. 0. -\mathbb{V}(\Lambda)^T;0.\Lambda.0;-\mathbb{V}(\Lambda).0.\Omega}
+\end{equation*}
+and as such 
+\begin{equation*}
+\mathbb{V}(\nabla^2 X(\tau)) | X(\tau) = u, \nabla X(\tau) = 0 \sim N\left( -\mathbb{V}(\Lambda)u/\sigma^2, \Omega -\mathbb{V}(\Lambda)\mathbb{V}(\Lambda)^T/\sigma^2 \right)
+\end{equation*}
+using the formula for the conditional normal with 
+\begin{equation*}
+\Sigma_{A,B} = (-\mathbb{V}(\Lambda),0) \text{ and } \Sigma_{B,B} = \pmatrix{\sigma^2. 0;0.\Lambda }
+\end{equation*}
+and so 
+\begin{equation*}
+\Sigma_{A,B}\Sigma_{B,B}^{-1}\pmatrix{u;0_{D}} =  (-\mathbb{V}(\Lambda),0_{D(D-1)/2 \times D})\pmatrix{\sigma^{-2}. 0;0.\Lambda^{-1} }\pmatrix{u;0_{D}}  = -u\mathbb{V}(\Lambda)/\sigma^2
+\end{equation*}
+and
+\begin{equation*}
+\Sigma_{A,A}- \Sigma_{A,B}\Sigma_{B,B}^{-1}\Sigma_{A,B}^T = 
+\end{equation*}
+
+so basically the idea is that as $ u $ goes to infinity,
+\begin{equation*}
+\mathbb{V}(\nabla^2 X(0))/u \conv \mathbb{V}(\Lambda)/\sigma^2.
+\end{equation*}
+
+In the non-stat constant variance case, let $ \Gamma =  $ and $ \Delta =  $ (COULD DEFINE THESE EARLIER), then 
+\begin{equation*}
+\pmatrix{X;\nabla X; \mathbb{V}(\nabla^2 X)} \sim \pmatrix{\sigma^2. 0. -\mathbb{V}(\Lambda)^T; 0.\Lambda.\Delta^T;-\mathbb{V}(\Lambda).\Delta.\Omega}
+\end{equation*}
+and so 
+\begin{equation*}
+\Sigma_{A,B}\Sigma_{B,B}^{-1}\pmatrix{u;0_{D}} =  (-\mathbb{V}(\Lambda),\Delta)\pmatrix{\sigma^{-2}. 0;0.\Lambda^{-1} }\pmatrix{u;0_{D}}  = -u\mathbb{V}(\Lambda)/\sigma^2
+\end{equation*}
+
+However we need to show this using 0 probability distributia.
+
+\begin{thm}
+	Suppose that $ \sigma^2(t) = \sigma^2$ for all $ t \in S $. Then HW-conditional on $ \tau \in S $ being a local maximum of $ X $ of height $ u $, as $ u \rightarrow \infty$, 
+	\begin{equation*}
+	\nabla^2 X(\tau)/u \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} -\Lambda(\tau)/\sigma^2.
+	\end{equation*}
+\end{thm}
+
+\begin{align*}
+\frac{1}{h^2}\mathbb{P}&\left( \left| \frac{\nabla^2 X(0)}{u} + \frac{\Lambda}{\sigma^2} \right| > \epsilon, X(0) \in (u \pm h), \nabla X(0) \in (-h, +h), \nabla^2 X(0) \in D\right) \\
+&=\frac{1}{h^2}\int_{u-h}^{u+h} \int_{-h}^{h} \int_{D} 1\left[ \left| \frac{\nabla^2 X(0)}{u} +\frac{\Lambda}{\sigma^2} \right| >\epsilon\right] \,dp(\nabla X(0) | X(0), \nabla X(0))
+\end{align*}
+sending $ h $ to 0 and applying Lebesgue's continuity theorem, this converges to 
+\begin{align*}
+\int_D 1\left[ \left| \frac{\nabla^2 X(0)}{u} +\frac{\Lambda}{\sigma^2} \right| > \epsilon\right]\,dp(\nabla^2 X(0)| u,0)\\
+= \int_{N - u\Lambda/\sigma^2 \in D} 1\left[ \left\lVert N/u  \right\rVert >\epsilon\right]\,dp(N| u,0) \leq \mathbb{P}\left( \left\lVert N \right\rVert >u\epsilon\right) \conv 0 \text{ as } u \conv \infty
+\end{align*}
+by tightness. Now,
+\begin{align*}
+\frac{1}{h^2}\mathbb{P}&\left(X(0) \in (u \pm h), \nabla X(0) \in (-h, +h), \nabla^2 X(0) \in D\right)\\
+&=\frac{1}{h^2}\int_{u-h}^{u+h} \int_{-h}^{h} \int_{D}  d\,p(\nabla X(0) | X(0), \nabla X(0))
+\end{align*}
+sending $ h $ to 0 and applying Lebesgue's continuity theorem, this converges to
+\begin{equation*}
+\int_D \,dp(\nabla^2 X(0)| u,0) = \int_{N - u\Lambda/\sigma^2 \in D}\,dp(N) = \mathbb{P}\left( N - u\Lambda/\sigma^2   \in D  \right) =  \mathbb{P}\left( N/u - \Lambda/\sigma^2   \in D  \right)
+\end{equation*}
+since $ u > 0 $. Let $ \lambda_{\min} $ be the smallest eigenvalue of $ \Lambda/\sigma^2 $, then for $ x \in \mathbb{R}^{d(d-1)/2)}: \left\lVert x \right\rVert = 1 $,
+\begin{equation*}
+x^T(N/u - \Lambda/\sigma^2)x = x^TNx/u - x^T\Lambda x/\sigma^2.
+\end{equation*}
+Now, $ \left|  x^T\Lambda x/\sigma^2  \right| \geq \lambda_{\min}$ as such
+\begin{align*}
+\mathbb{P}\left( N/u - \Lambda/\sigma^2   \in D  \right) &\geq \mathbb{P}\left( \left| x^TNx \right| < u\lambda_{\min} \right)\\
+& \geq \mathbb{P}\left( \sqrt{d(d-1)/2}\left| \max_{i,j} N_{i,j} \right| < u\lambda_{\min}\right) \conv 1
+\end{align*}
+as $ u \conv \infty $ by tightness and measurability of the maximum. In particular 
+\begin{equation*}
+\int_D \,dp(\nabla^2 X(0)| u,0) \conv 1\text{ as } u \conv \infty.
+\end{equation*}
+It follows that 
+
+Arguing as in the above result, but removing the constraint that $ X $ must have constant variance it is possible to show that 
+
+\begin{equation*}
+\nabla^2 X(\tau)/u \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} \Sigma_{A,B}\Sigma_{B,B}^{-1}\pmatrix{u;0_{D}} =  
+(-\mathbb{V}(\Lambda),\Delta)\pmatrix{\sigma^{2}. \Gamma;\Gamma^T.\Lambda}^{-1}\pmatrix{u;0_{D}}
+\end{equation*}
+
+We can in fact derive the more general result from the previous result to give.
+\begin{cor}
+	HW-conditional on $ \tau \in S $ being a local maximum of $ X $ of height $ u $,
+	\begin{equation*}
+	\nabla^2 X(\tau)/u \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} 
+	\end{equation*}
+	as $ u \rightarrow \infty. $
+\end{cor}
+\begin{proof}
+	\begin{equation*}
+	\nabla\left( Y/\sigma \right) = \frac{\nabla Y}{\sqrt{\sigma^2}} - \frac{Y\nabla\sigma^2}{2(\sigma^2)^{3/2}}
+	\end{equation*}
+	and so (applying the vector product rule for derivatives from useful analysis results), 
+	\begin{equation*}
+	\nabla^2\left( \frac{Y}{\sigma} \right) = (\nabla Y)^T\left( \frac{-\nabla \sigma^2}{2(\sigma^2)^{3/2}}\right) + \frac{\nabla^2 Y}{\sqrt{\sigma^2}}  - \frac{1}{2}(\nabla \sigma^2)^T(\nabla\left( \frac{Y}{(\sigma^2)^{3/2}} \right)) - \frac{Y\nabla^2 \sigma^2}{2(\sigma^2)^{3/2}}.
+	\end{equation*}
+\end{proof}
+
+\section{title}
+
+\section{Non-stationary extension using Gadrich 1993}
+From theorem 2 from Gadrich 1993, we have that the conditional random field asymptotically looks like $ uD_t $ note need to check that as in the stationary case the dependence of $ V $ on $ u $ is not important, see \cite{Adler1981} chapter 6 for more details on this point.
+
+Now,$  D(t) $ is a just a constant times $ r(t,0) $ so in particular we can expand this (instead of $ r(t) $ from the stationary case). Thus (taking $ f(h) = r(0, 0+h) $) and applying Taylor (and assuming that we're in a constant variance random field, see below)
+\begin{equation*}
+r(0,h) = r(0,0) + h^2/2 f''(h)
+\end{equation*}
+
+and assuming that these results generalize to 2D (and hopefully beyond!) we get:
+\begin{equation*}
+r(0,h) = r(0,0) + \frac{1}{2}\textbf{h}^T( \nabla^2 f)\textbf{h}
+\end{equation*}
+so we get an elliptic paraboloid here!!
+
+Note that in a constant variance field by CS we have: $ r(t,s) = \cov(f(t), f(s)) \leq \sqrt{\var(f(t))\var(f(s))} = \var(f(t))$. Since the LHS takes a maximum at $ s = t $ it follows that $ \left.\frac{\partial }{\partial s_j}\right|_{s = 0}r(0, s) = 0  $ as required.
+
+\section{Conditional Kac-Rice}
+\subsection{Conditioning}
+\subsubsection{Relation to indicators}
+\begin{equation*}
+\mathbb{E}\left[ \mu 1[A] \right] = \mathbb{E}\left[ \mu | A \right]\mathbb{P}(A)
+\end{equation*}
+so
+\begin{equation*}
+\frac{\mathbb{E}\left[ \mu 1[A\cap B] \right]}{\mathbb{E}\left[ \mu 1[A] \right]}= \frac{\mathbb{E}\left[ \mu| A\cap B \right]\mathbb{P}(A\cap B)}{\mathbb{E}\left[ \mu| A\right]\mathbb{P}(A)}
+\end{equation*}
+
+??
+May be able to expand:
+\begin{equation*}
+\mathbb{E}\left[ \mu | A  \right] = \mathbb{E}\left[\left|  \det \nabla^2 X(t) \right|1[\nabla^2 X(t) \in D] \middle|\nabla X(t) = 0, A\right]p_{\nabla X(t)|A}(0, A)\,dt
+\end{equation*}
+??
+
+\subsection{Conditions}
+\subsubsection{Moments}
+\begin{equation*}
+\mathbb{E}\left[ f_j^i | A \right] = \frac{\mathbb{E}\left[ f_j^i 1[A] \right]}{\mathbb{P}(A)} \leq \frac{\mathbb{E}\left[ f_j^i \right]}{\mathbb{P}(A)}
+\end{equation*}
+which is bounded if $ \mathbb{E}\left[ f_j^i \right] $ is bounded since sending $A$ to $ \Omega $, $ \mathbb{P}(A) \conv 1 $. 
+
+\section{Multiple Peaks}
+
+\subsection{Product Kac-Rice}
+
+\subsubsection{theorem 11.2.6 ext}
+For $\epsilon > 0 $, let 
+\begin{equation*}
+N^{\epsilon} = \int_{T_1} \delta_{\epsilon}(f_1(t)) 1_{B_1}(g_1(t))\left| \det \nabla f_1(t) \right|\,dt
+\end{equation*}
+and
+\begin{equation*}
+M^{\epsilon} = \int_{T_2} \delta_{\epsilon}(f_2(t)) 1_{B_2}(g_2(t))\left| \det \nabla f_2(t) \right|\,dt.
+\end{equation*}
+Note that all of the conditions of Theorem 11.2.3 need to hold!
+
+Note that for Gaussian r.fs need $ T_1, T_2 $ to be disjoint so that we can guarantee that the densities are continuous (figure out which ones!)
+\begin{thm}
+	\begin{align*}
+	\mathbb{E}\left[ N_u M_u \right] &\leq \int_{T_1}\int_{T_2}\,dt_1 \,dt_2 \int_{B_1} \int_{B_2} \,dv_1 \,dv_2 \int \left| \det \nabla y_1 \right|\left| \det \nabla y_2 \right| p_{t_1, t_2}(\nabla y_1, \nabla y_2, v_1, v_2) \,d\nabla y_1 \,d\nabla y_2 \\
+	&= \int_{T_1\times T_2}\,dt \int_{B_1 \times B_2} \,dv \int \left| \det \nabla y_1 \right|\left| \det \nabla y_2 \right| p_{t}(\nabla y_1, \nabla y_2, v) \,d\nabla y_1 \,d\nabla y_2 
+	\end{align*}
+	where $ t = (t_1, t_2)^T $ and $ v = (v_1, v_2)^T. $
+\end{thm}
+\begin{proof}
+	Then, following Adler's proof, by fubini (since everything is positive)
+	\begin{align*}
+	\mathbb{E}&\left[ N^{\epsilon}M^{\epsilon} \right]\\
+	&=\int_{T_1\times T_2}\,dt \int_{B_1 \times B_2} \,dv \int \delta_{\epsilon}(x_1) \delta_{\epsilon}(x_2)\left| \det \nabla y_1 \right|\left| \det \nabla y_2 \right| p_{t}(\nabla y_1, \nabla y_2, v) \,d\nabla y_1 \,d\nabla y_2
+	\end{align*}
+	Following the proof of theorem 11.2.6, using the fact that $ p_t(x_1, x_2|\nabla y_1, \nabla y_2, v) $ is continuous at 0, and applying the multivariate Lebesgue continuity theorem (since we assume that )we see that:
+	\begin{equation*}
+	\int_{\mathbb{R}^N \times \mathbb{R}^N} \delta_{\epsilon}(x_1) \delta_{\epsilon}(x_2) p_t(x_1, x_2|\nabla y_1, \nabla y_2, v) \,dx_1 \,dx_2 \conv p_t(0,0| \nabla y_1, \nabla y_2, v)
+	\end{equation*}
+	\begin{equation*}
+	\mathbb{E}\left[ \left| \det \nabla y_1 \right|\left| \det \nabla y_2 \right| \right] 
+	\end{equation*}
+	is bounded by assumption (and using Lemma 11.2.5, note that we need higher moments to be bounded because each term has 2N terms) so can apply dominated convergence theorem.
+\end{proof}
+
+\subsubsection{Extending Theorem 11.2.7}
+Let 
+\begin{equation*}
+N^n = \sum_{t \in \mathbb{Z}_n} I_{nt} X \text{ and } M^n = \sum_{t \in \mathbb{Z}_n} J_{nt}
+\end{equation*}
+then 
+\begin{equation*}
+\mathbb{E}\left[ N_0 M_0  \right] = \lim_{n \conv \infty} \mathbb{E}\left[ N^n M^n \right] = \mathbb{E}\left[ \sum_{t_1, t_2} I_{nt_1}J_{nt_2} \right]  \geq \lim_{n \conv \infty} \sum_{t_1, t_2} \mathbb{P}\left( N_0(\Delta_n(t_1)) > 0, M_0(\Delta_n(t_2)) > 0 \right)
+\end{equation*}
+where the sum is over all $ t_1, t_2 \in \mathbb{Z}_n $ for which $ \Delta_n(t_1), \Delta_n(t_2) \subset T. $ 
+
+Now 
+\begin{equation*}
+G^1_{\delta K } \cap \left\lbrace t_1^* \in \Delta_n^{\epsilon}(t_1)\right\rbrace \cap \left\lbrace \omega_1^*(n) < \eta \right\rbrace \implies N_0(\Delta_n(t_1) > 0
+\end{equation*}
+and
+\begin{equation*}
+G^2_{\delta K } \cap \left\lbrace t_2^* \in \Delta_n^{\epsilon}(t_2)\right\rbrace \cap \left\lbrace \omega_2^*(n) < \eta \right\rbrace \implies M_0(\Delta_n(t_2) > 0
+\end{equation*}
+it follows that 
+\begin{align*}
+\mathbb{P}&\left( N_0(\Delta_n(t_1) > 0, M_0(\Delta_n(t_2) > 0 \right)\\ &\geq \mathbb{P}\left( G^1_{\delta K } \cap \left\lbrace t_1^* \in \Delta_n^{\epsilon}(t_1)\right\rbrace \cap \left\lbrace \omega_1^*(n) < \eta \right\rbrace \cap G^2_{\delta K } \cap \left\lbrace t_2^* \in \Delta_n^{\epsilon}(t_2)\right\rbrace \cap \left\lbrace \omega_2^*(n) < \eta \right\rbrace \right)\\
+&\geq \mathbb{P}\left(   G^1_{\delta K } \cap \left\lbrace t_1^* \in \Delta_n^{\epsilon}(t_1)\right\rbrace  \cap G^2_{\delta K } \cap \left\lbrace t_2^* \in \Delta_n^{\epsilon}(t_2)\right\rbrace \right) - \mathbb{P}\left( \left\lbrace \omega_1^*(n) < \eta \cap \omega_2^*(n) < \eta \right\rbrace^C \right).
+\end{align*}
+
+Now 
+\begin{align*}
+\mathbb{P}\left( \left\lbrace \omega_1^*(n) < \eta \cap \omega_2^*(n) < \eta \right\rbrace^C \right) &= \mathbb{P}\left( \left\lbrace \omega_1^*(n) \geq \eta\right\rbrace \cup  \left\lbrace\omega_2^*(n) \geq \eta \right\rbrace \right)\\
+ &\leq \mathbb{P}\left(  \omega_1^*(n) \geq \eta \right) + \mathbb{P}\left( \omega_2^*(n) \geq \eta \right) = o(2^{-nN}).
+\end{align*}
+
+so as before it follows that:
+
+\begin{equation*}
+\mathbb{P}\left( N_0(\Delta_n(t_1) > 0, M_0(\Delta_n(t_2) > 0 \right) = 
+\end{equation*}
+
+
+\subsection{Bounding}
+\begin{equation*}
+\mathbb{E}\left[ \mu_N^1(t_0, \epsilon) \mu_N^2(t_0, \epsilon) \right] = \sum_{i,j \geq 1 } ij p_{ij}
+\end{equation*}
+where $ p_{ij} = \mathbb{P}\left( \mu_N^1 = i, \mu_N^2 = j \right) $ and
+\begin{equation*}
+\mathbb{P}(\mu_N^1 \geq 1, \mu_N^2 \geq 1) =  \sum_{i,j \geq 1}p_{ij}.
+\end{equation*}
+
+so the difference between the two is:
+
+\begin{equation*}
+\sum_{i, j \geq 1} (ij - 1)p_{ij}.
+\end{equation*}
+Now
+\begin{equation*}
+ij - 1 = (i-1)(j-1) + j-1 + i-1
+\end{equation*}
+and so 
+\begin{align*}
+	\sum_{i,j \geq 1 } (ij - 1)p_{ij} &= \sum_{i,j \geq 1 }(i-1)(j-1)p_{ij} + \sum_{i,j \geq 1 }(j-1)p_{ij} + \sum_{i,j \geq 1 }(i-1)p_{ij}\\
+	&\leq \sum_{i,j \geq 0 }ij(i-1)(j-1)p_{ij} + \sum_{i\geq  1,j \geq 0 }(i-1)p_{ij}+ \sum_{i\geq 0,j \geq 1 }(j-1)p_{ij} \\
+	&\leq \sum_{i,j \geq 0 }ij(i-1)(j-1)p_{ij} + \sum_{i \geq 0 }i(i-1)p^1_{i} + \sum_{j \geq 0 }j(j-1)p^2_{j} \\
+	&= \mathbb{E}\left[ \mu_N^1(\mu_N^1 - 1)\mu_N^2(\mu_N^2 - 1) \right] + \mathbb{E}\left[\mu_N^1(\mu_N^1 - 1)  \right] + \mathbb{E}\left[\mu_N^2(\mu_N^2 - 1)  \right]
+\end{align*}
+where $ p^1_i = \mathbb{P}\left( \mu_N^1 = i \right)  $ and $ p^2_j = \mathbb{P}\left( \mu_N^2 = j \right) $ for $ i,j \geq 0. $ These terms can be bounded by product Kac-Rice for factorial moments.
+
+\subsubsection{Multiple Peak case}
+\begin{align*}
+	\prod (i_1 - 1)(\cdots)(i_n-1) &= \sum_{k = 1}^N (-1)^{N-k}\sum_{\left\lbrace j_1, \dots, j_k \right\rbrace \in A_k} i_{j_1}\dots,i_{j_k} + (-1)^N\\
+	&= \sum_{k = 1}^N (-1)^{N-k}\sum_{\left\lbrace j_1, \dots, j_k \right\rbrace \in A_k} (i_{j_1}\dots,i_{j_k} - 1)
+\end{align*}
+since
+\begin{equation*}
+0 = (1-1)^N = \sum_{k = 0}^N \binom{N}{k} (-1)^{N-k}
+\end{equation*}
+and so
+\begin{equation*}
+\sum_{k = 1}^N (-1)^{N-k} \binom{N}{k} (-1) = -\sum_{k = 1}^N (-1)^{N-k} \binom{N}{k} = -\sum_{k = 0}^N (-1)^{N-k} \binom{N}{k} + (-1)^N
+\end{equation*}
+%i_1\dots i_n- \sum_{ \binom{N}{1}}i_{j_1}\dots i_{j_{N-1}} + - \sum_{ \binom{N}{2}}i_{j_1}\dots i_{j_{N-2}} + \dots 
+
+\subsubsection{Other!}
+
+We can assume that $ ij > 1 $ and so we can bound this by;
+
+\begin{equation*}
+\sum_{i,j\geq 1} \frac{ij}{2}(ij-1)p_{ij} = \frac{1}{2}\mathbb{E}\left[ \mu_N^1\mu_N^2(\mu_N^1\mu_N^2 - 1) \right].
+\end{equation*}
+
+No peak outside:
+\begin{equation*}
+\mathbb{E}\left[ \mu_N^1(t_0, \epsilon) \mu_N^2(t_0, \epsilon)1[M = 0] \right] = \sum_{i,j \geq 1 } ij p_{ij0}
+\end{equation*}
+
+and
+\begin{equation*}
+\mathbb{P}(\mu_N^1 \geq 1, \mu_N^2 \geq 1, M = 0) =  \sum_{i,j \geq 1}p_{ij0}.
+\end{equation*}
+$ p_{ijl} = \mathbb{P}\left( \mu_N^1 = i, \mu_N^2 = j, M = l \right) $ where $ M $ is the number of maxima outside of the balls around the peaks. So the difference is bounded by
+\begin{equation*}
+\sum_{i,j\geq 1} \frac{ij}{2}(ij-1)p_{ij0} = \frac{1}{2}\mathbb{E}\left[ \mu_N^1\mu_N^2(\mu_N^1\mu_N^2 - 1) 1[M = 0] \right] \leq\frac{1}{2}\mathbb{E}\left[ \mu_N^1\mu_N^2(\mu_N^1\mu_N^2 - 1)\right]
+\end{equation*}
+which can be bounded as before.
+
+\subsection{Peak Height Distribution}
+for some event $ A $ (need to say $ A $ is in the right sigma algebra corresponding to the field etc)
+\begin{align*}
+\mathbb{P}\left( A \middle|  \text{ peaks at }t_1, \dots, t_2\right) 
+&= \lim_{\epsilon \conv 0}\frac{\mathbb{E}\left[ A, \mu_N(t_1,\epsilon) \geq 1, \mu_N(t_2,\epsilon) \geq 1 \right]}{\mathbb{P}\left( \mu_N(t_1,\epsilon) \geq 1, \mu_N(t_2,\epsilon) \geq 1 \right)}\\
+ &= \lim_{\epsilon \conv 0} \frac{\mathbb{E}\left[ \mu_N(t_1,\epsilon)\mu_N(t_2,\epsilon)1[A] \right] + o(\epsilon^{2N})}{\mathbb{E}\left[\mu_N(t_1,\epsilon)\mu_N(t_2,\epsilon) \right] + o(\epsilon^{2N})}
+\end{align*}
+
+Now,
+\begin{align*}
+\lim_{\epsilon \conv 0}& \frac{1}{\epsilon^{2N}}\mathbb{E}\left[ \mu_N(t_1,\epsilon)\mu_N(t_2,\epsilon)1[A] \right]\\
+&= \lim_{\epsilon \conv 0} \frac{1}{\epsilon^{2N}} \int_{U_{t_1}(\epsilon) \times U_{t_2}(\epsilon)} \mathbb{E}\left[ \left| \det \nabla^2 f_1(t_1)\det \nabla^2 f_2(t_2) \right| \right.1[A]\\
+&\hspace{1cm}\left. 1[\text{index}(\nabla^2 f_1(t_1)) =  \text{index}(\nabla^2 f_2(t_2)) = N] \middle| \nabla f(t_1) = \nabla f(t_2) = 0 \right] p_{\nabla f_1(t_1), \nabla f_2(t_2)}(0,0) \,dt\\
+& \mathbb{E}\left[\left|  \det \nabla^2 f_1(t_1^*)\det \nabla^2 f_2(t_2^*) \right| \right.1[A]\\
+&\hspace{1cm}\left. 1[\text{index}(\nabla^2 f_1(t_1^*)) =  \text{index}(\nabla^2 f_2(t_2^*)) = N] \middle| \nabla f(t_1^*) = \nabla f(t_2^*) =  0 \right] p_{\nabla f_1(t_1^*), \nabla f_2(t_2^*)}(0,0)
+\end{align*}
+
+
+for SNR estimation can just simulate a $ \chi^2 $ random variable and divide by this!!
+
+\section{Proof of Non-slepian model for non-stationary Gaussians}
+
+To evaluate the palm distribution of the field conditional on a maximum with value $ u $ at $ t_0 $ we need it's finite dimensional distributions.
+
+For any sets of points $ t_1, \dots, t_n $ and values $ x_1, \dots, x_n $, 
+
+Need to evaluate $ \mathbb{P}\left(X(t_i) \leq x_i || t_0 \text{ is a local maximum and } X(t_0 = u)\right) $. To do so we consider palm distributions.
+
+Using the fact that $ 1 = \sum_i 1[ \mu_n(t_0, \epsilon) = i] $ and taking $ p_i = \mathbb{P}(X(t_i) \leq x_i \text{ for } i = 1, \dots, n, \mu_N(t_0, \epsilon) = i) $we have:
+\begin{align*}
+\mathbb{E}\left[ \mu_N(t_0, \epsilon)\right. &\left.1[X(t_i) \leq x_i \,\,\forall i] \right] - \mathbb{P}\left(\mu_N(t_0, \epsilon) \geq 1 , X(t_i) \leq x_i \,\,\forall i\right) = \\
+&=\mathbb{E}\left[ \sum_i i 1[X(t_i) \leq x_i \,\,\forall i, \mu_N(t_0, \epsilon) = i)] - \sum_i 1[X(t_i) \leq x_i \,\,\forall i, \mu_N(t_0, \epsilon) = i )\right]\\
+&= \sum_{i = 2}^{\infty} (i-1) p_i  \leq \sum_{i = 2}^{\infty} \frac{i(i-1)}{2}p_i = \frac{1}{2}\mathbb{E}\left[ \mu_N(t_0, \epsilon)(\mu_N(t_0, \epsilon) - 1)1[X(t_i) \leq x_i \,\,\forall i] \right]\\
+&\leq \frac{1}{2}\mathbb{E}\left[ \mu_N(t_0, \epsilon)(\mu_N(t_0, \epsilon) - 1)\right] = o(\epsilon^{2N}).
+\end{align*} 
+or alternatively another way to see the last bit is that:
+\begin{equation*}
+\sum_{i = 2}^{\infty} \frac{i(i-1)}{2}p_i \leq \sum_{i = 2}^{\infty} \frac{i(i-1)}{2}\mathbb{P}\left( \mu_N(t_0, \epsilon) = i \right) = \frac{1}{2}\mathbb{E}\left[ \mu_N(t_0, \epsilon)(\mu_N(t_0, \epsilon) - 1)\right] = o(\epsilon^{2N}).
+\end{equation*}
+
+
+The original difference is positive and so is $ o(\epsilon^{2N}) $. Similarly we find that 
+\begin{align*}
+\mathbb{E}\left[ \mu_N(t_0, \epsilon)1[X(t_i) \leq x_i \,\,\forall i,\right.&\left. X(t_0) \in (u - h, u + h)] \right] \\
+&- \mathbb{P}\left(\mu_N(t_0, \epsilon) \geq 1 , X(t_i) \leq x_i \,\,\forall i, X(t_0) \in (u - h, u + h) \right)
+\end{align*}
+is $ o(\epsilon^{2N}) $.
+
+Then 
+
+\begin{align*}
+\lim_{\epsilon \rightarrow 0} \frac{\mathbb{P}\left( X(t_i) \leq x_i  \,\,\forall i, X(t_0) \in (u - h, u+h),\mu_N(t_0, \epsilon) \geq 1 \right)}{\mathbb{P}\left( X(t_0) \in (u - h, u+h),\mu_N(t_0, \epsilon) \right)} \\ 
+= \lim_{\epsilon \rightarrow 0}\frac{\mathbb{E}\left[ \mu_N(t_0, \epsilon)1[X(t_i) \leq x_i \,\,\forall i, X(t_0) \in (u - h, u + h)] \right] + o(\epsilon^{2N})}{\mathbb{E}\left[ \mu_N(t_0, \epsilon)1[X(t_0) \in (u - h, u + h)] \right] + o(\epsilon^{2N})}
+\end{align*}
+
+Now dividing the first term of the numerator by $ \epsilon^{N} $ we get
+\begin{equation*}
+	\frac{1}{\epsilon^{N}}\int_{x_0 = u-h}^{u+h}\int_{-\infty}^{\infty}\cdots\int_{-\infty}^{\infty}\mathbb{E}\left[  \mu_N(t_0, \epsilon) \middle| X(t_i) = x_i \text{ for } i = 0, 1, \dots, n\right]p(x_0, \dots, x_n) \,dx_0\dots\,dx_n
+\end{equation*}
+applying conditional Kac rice the inner expectation equals:
+\begin{equation*}
+\int_{t \in U_{t_0}(\epsilon)}\mathbb{E}\left[ \left| \det(\nabla^2 X(t)) \right|1[\nabla^2X(t) \in D] \middle| \nabla X(t) = 0,A\right] p_{\nabla X(t)| X(t_0), \dots, X(t_n)}(0| x_0, \dots, x_n) \,dt
+\end{equation*}
+where $ A =A(x_0, \dots, x_n) =  \left\lbrace X(t_i) = x_i \text{ for } i = 0, 1, \dots, n \right\rbrace $. Now
+\begin{equation*}
+p_{\nabla^2X(t)| \nabla X(t), X(t_0), \dots, X(t_n)}p_{\nabla X(t) | X(t_0), \dots, X(t_n)}p_{X(t_0), \dots, X(t_n)} = p_{\nabla^2 X(t), \nabla X(t), X(t_0), \dots, X(t_n)} =: q_t
+\end{equation*}
+so plugging in the inner expectation it follows that the numerator equals:
+\begin{equation*}
+\frac{1}{\epsilon^{N}}\int_{t \in U_{t_0}(\epsilon)}\int_{x_0 = u-h}^{u+h}\int_{x_1 = -\infty}^{\infty}\cdots\int_{x_n = -\infty}^{\infty}\int_{x'' \in D}\left|  \det x'' \right| q_{t}(x'', 0, x_0, v) \,dx_0 \,dv\,dx''\,dt
+\end{equation*}
+where $ v = (x_1, \dots, x_n) $ and $ D $ is the set of vectorized upper halves of $ N \times N $ negative definite symmetric matrices.
+
+Sending $ \epsilon $ and $ h $ to 0 and applying Lebesgue's continuity theorem we see that the ratio of expectations converges to:
+\begin{equation*}
+\frac{\int_{x_1 = -\infty}^{\infty}\cdots\int_{x_n = -\infty}^{\infty}\int_{x'' \in D}\left|  \det x'' \right| q_{t_0}(x'', 0, u, v) \,dv\,dx''}{\int_{x'' \in D}\left|  \det x'' \right| q(x'', 0, u) \,dx''}
+\end{equation*}
+so the result holds as in the stationary setting.
+
+Note could apply conditional Kac-Rice with the conditioning being on the SNR rather than the mean, then can get a distribution of the peaks whose SNR is above a certain threshold. then noting that 
+
+\begin{align*}
+\mathbb{E}\left[ \mu_N(t_0, \epsilon)\right. &\left.1[SNR(t_0) \leq x] \right] - \mathbb{P}\left(\mu_N(t_0, \epsilon) \geq 1 ,SNR(t_0) \leq x\right) \leq \\
+&\leq \frac{1}{2}\mathbb{E}\left[ \mu_N(t_0, \epsilon)(\mu_N(t_0, \epsilon) - 1)\right] = o(\epsilon^{2N}).
+\end{align*} 
+
+i.e. you don't have to reprove a version of Lemma 4.1 which is a huge advantage!!! Just need to show that conditional Kac-Rice holds and works in this situation.
+
+\subsection{HW vs VW window on f}
+Want to formalize the fact that $ f(t) \in (u-h, u+h) $ iff $ f(t_0) \in (u-h, u_h) $ for $ t $ in a small enough ball of radius $ \epsilon $.
+
+
+For fixed $ h $ consider the two events:
+\begin{equation*}
+A_{\epsilon} = \left\lbrace \nabla  \right\rbrace
+\end{equation*}
+
+Note it seems like you could introduce the $ f(t) \in (u-h, u+h) $ as part of the condition that says that 
+
+\section{Maxima}
+For $ t_0 \in \overset{\circ}{T}$ and $ \epsilon > 0 $, let
+\begin{equation*}
+\mu(t_0, \epsilon) = \#\left\lbrace t \in U_{t_0}(\epsilon): \nabla f(t) = 0 \right\rbrace
+\end{equation*}
+and for $ h > 0 $, $ u \in \mathbb{R} $
+\begin{equation*}
+\mu_u(t_0, \epsilon, h) = \#\left\lbrace t \in U_{t_0}(\epsilon): \nabla f(t) = 0, u < f(t) < u + h \right\rbrace
+\end{equation*}
+then (generalizing the 1 dimensional expansion from section $ F $ in the introduction of \cite{Piterbarg1996a}) we have the following.
+
+Don't think you need interior below. You do however need the interior to make statements about the maxima distribution since local maxima on the boundary come about in other ways e.g. the derivative is not necessarily zero there.
+\begin{lem}
+	Let $ \left\lbrace X(t): t \in T \right\rbrace $ be a Gaussian random field with covariance function $ r $ which is $ C^4 $. Then for every $ t_0 \in \overset{\circ}{T} $, as $ \epsilon \rightarrow 0 $, 
+	\begin{equation*}
+	\mathbb{E}\left[ \mu(t_0, \epsilon)(\mu(t_0, \epsilon) - 1) \right] = o(\epsilon^{2N})
+	\end{equation*}
+	and for $ h > 0 $, $ u \in \mathbb{R} $
+	\begin{equation*}
+	\mathbb{E}\left[ \mu_u(t_0, \epsilon, h)(\mu_u(t_0, \epsilon, h) - 1) \right] = o(\epsilon^{2N}).
+	\end{equation*}
+	Moreover given $ t_1, \dots, t_n \in T $ and $ x_1, \dots, x_n \in \mathbb{R} $
+	\begin{equation*}
+	\mathbb{E}\left[ \mu(t_0, \epsilon)(\mu(t_0, \epsilon) - 1) \middle| X(t_i) = x_i \text{ for } i = 1, \dots, n\right] = o(\epsilon^{2N})
+	\end{equation*}
+	and
+	\begin{equation*}
+	\mathbb{E}\left[ \mu_u(t_0, \epsilon, h)(\mu_u(t_0, \epsilon, h) - 1) \middle| X(t_i) = x_i \text{ for } i = 1, \dots, n\right] = o(\epsilon^{2N}).
+	\end{equation*}
+\end{lem}
+\begin{proof}
+	To show the first claim, by the Kac-Rice for factorial moments (cf. Theorem 11.5.1 from \cite{Adler2007}),
+	\begin{align*}
+	&\mathbb{E}\left[ \mu(t_0, \epsilon)(\mu(t_0, \epsilon) - 1) \right] \\
+	&= \int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\mathbb{E}\left[ \left| \det\nabla^2 X(t) \right| \left| \det\nabla^2 X(s) \right| \middle| \nabla X(t) = \nabla X(s) = 0\right] p_{\nabla X(t), \nabla X(s)}(0,0) \,dt\,ds\\
+%	&\leq
+%	\frac{1}{2}\int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\mathbb{E}\left[  (\det\nabla^2 X(t))^2 + (\det\nabla^2 X(s))^2 \middle| \nabla X(t) = \nabla X(s) = 0\right] p_{\nabla X(t), \nabla X(s)}(0,0) \,dt\,ds\\
+	&\leq
+	\frac{1}{2}\int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\mathbb{E}\left[  (\det\nabla^2 X(t))^2 \middle| \nabla X(t) = \nabla X(s) = 0\right] p_{\nabla X(t), \nabla X(s)}(0,0) \,dt\,ds\\
+	&\quad +\frac{1}{2}\int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\mathbb{E}\left[  (\det\nabla^2 X(s))^2 \middle| \nabla X(t) = \nabla X(s) = 0\right] p_{\nabla X(t), \nabla X(s)}(0,0) \,dt\,ds
+	\end{align*}
+	noting here that since we are in a non-stationary random field we require two terms rather than one (as in \cite{Piterbarg1996a}). For each $ s,t \in T $
+	\begin{equation*}
+	p_{\nabla X(t), \nabla X(s)}(0,0) \leq \frac{1}{(2 \pi)^N\sqrt{\det\cov(\nabla X(t), \nabla X(s))}}.
+	\end{equation*}
+	so applying the non-degeneracy assumption it follows that   
+	\begin{equation*}
+	K = \frac{1}{2} \sup_{t,s \in T}p_{\nabla X(t), \nabla X(s)}(0,0) < \infty
+	\end{equation*}  
+	and in particular we can bound the first term by
+	\begin{align}\label{eq:cFm}
+	K\int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\mathbb{E}\left[  (\det\nabla^2 X(t))^2 \middle| \nabla X(t) = \nabla X(s) = 0\right]  \,dt\,ds\\
+	= K\int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\int_{x \in \mathbb{R}^{(N(N+1))/2)}}(\det x)^2 p_{\nabla^2 X(t)|\nabla X(t), \nabla X(s)}(x| 0, 0 ) \, dx\,dt\,ds.
+	\end{align} 
+	We have
+	\begin{equation*}
+	\nabla^2 X(t) | \nabla X(s) = 0, \nabla X(t) = 0 \sim N\left( 0, \Sigma_{s,t} \right)
+	\end{equation*}
+	where $ \Sigma_{s,t}  $ is written in terms of the covariance submatrices of $ (\mathbb{V}(\nabla^2 X(t)), \nabla X(t), \nabla X(s)) $ where $ \mathbb{V} $ denotes vectorization. Now, for some constants $  c_{ijkl} $
+	\begin{align*}
+	\cov(X_{ij}(t), X_{kl}(t)) &= \frac{d^4}{ds_ids_jdt_kdt_l}\Big|_{s = t}\mathbb{E}\left[ X(t)X(s) \right]\\
+	&= c_{ijkl}\frac{d^4}{ds_ids_jdt_kdt_l}\Big|_{s = t = t_0} r(t,s) + o( \left\lVert t-t_0 \right\rVert^{1/2} )
+	\end{align*}
+	(Is it $ o( \left\lVert t-t_0 \right\rVert^{1/2} ) $ or $ o( \left\lVert t-t_0 \right\rVert )??? $)
+	and we get similar expansions of $ \cov(X_{i}(t), X_{kl}(t)) $ and $ \cov(X_{i}(s), X_{kl}(t)) $ and $ \cov(X_{i}(t), X_{j}(s)) $ in terms of the third and second order derivatives of $ r. $ It follows that we can write
+	\begin{equation*}
+	\Sigma_{t,s} = C + E_{t,s}
+	\end{equation*}
+	where $ C $ is a constant matrix and $ E $ is a matrix whose elements are $ o( \left\lVert t-t_0 \right\rVert^{1/2} ) = o(\epsilon^{N/2}). $ As such making the substitution $ x = \Sigma_{t,s}^{1/2}y $ in equation \ref{eq:cFm} we have (using $ M $ to denote the inverse of the vectorization process of a symmetric matrix)
+	\begin{align*}
+	&K\int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\int_{x \in \mathbb{R}^{(N(N+1))/2)}}(\det M[x])^2 p_{\nabla^2 X(t)|\nabla X(t), \nabla X(s)}(x| 0, 0 ) \, dx\,dt\,ds \\
+	&\quad = K\int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\int_{x \in \mathbb{R}^{(N(N+1))/2)}}(\det M[x])^2 dN(x, 0, \Sigma_{t,s})\, dx\,dt\,ds\\
+	&\quad = 
+	K\int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\int_{x \in \mathbb{R}^{(N(N+1))/2)}}(\det(M[\Sigma_{t,s}^{1/2}y]))^2 dN(y, 0, I)\, dx\,dt\,ds \\
+	&\quad = 
+	K\int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\int_{y \in \mathbb{R}^{(N(N+1))/2)}}(\det M[(C+E_{s,t})y])^2 dN(y, 0, I)\, dx\,dt\,ds
+	\end{align*}
+	where $ dN $ denotes the density of a multivariate normal. 
+	$ \det M[(C+E_{s,t})y])^2 $ is a degree 2 multinomial in the elements of $ y $ with the coefficient of each term being a constant multiplied by
+	\begin{equation*}
+	\Pi_{\text{relevant indices } i, j} C_{ij} + (E_{t,s})_{ij}
+	\end{equation*}
+	since all moments of a the multivariate normal exist (by non-degeneracy) it follows that for some constant $ C_3 $
+	\begin{align*}
+	&K\int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)}\int_{y \in \mathbb{R}^{(N(N+1))/2)}}(\det M[(C+E_{s,t})y])^2 dN(y, 0, I)\, dx\,dt\,ds\\
+	&\quad = K \int_{U_{t_0}(\epsilon)}\int_{U_{t_0}(\epsilon)} C_3 + o(\epsilon^N) \,dt\,ds  = o(\epsilon^{2N}).
+	\end{align*}
+	Applying the same argument for the second integral yields the result. The second claim easily follows by noting that 
+	$ 0 \leq \mu_u(t_0, \epsilon, h) \leq  \mu(t_0, \epsilon) $ and so 
+	\begin{equation*}
+	0 \leq \mathbb{E}\left[ \mu_u(t_0, \epsilon, h)(\mu_u(t_0, \epsilon, h) - 1) \right] = o(\epsilon^{2N}) \leq 	\mathbb{E}\left[ \mu(t_0, \epsilon)(\mu(t_0, \epsilon) - 1) \right] 
+	\end{equation*}
+	where the first equality holds as $ \mu_u(t_0, \epsilon, h) \in \mathbb{Z} $  
+%	where $ \Sigma = \var(\mathbb{V}(\nabla^2 X(t))) - \cov(\mathbb{V}(\nabla^2 X(t)), (\nabla X(t), \nabla f(s)) \var(\nabla X(t), \nabla f(s))\cov(\mathbb{V}(\nabla^2 X(t)), (\nabla X(t), \nabla f(s))^T$
+%	where $ \Sigma = \var(\mathbb{V}(\nabla^2 X(t))) - \cov( \mathbb{V}(\nabla^2 X(t)), \mathbb{V}(\nabla X(t), \nabla f(s))) \var(\mathbb{V}(\nabla X(t), \nabla f(s)))\mathbb{V}(\nabla X(t), \nabla f(s)))^T$
+\end{proof}
+
+\begin{rmk}
+	Note this is a stronger version of the result in \cite{Cheng2015}. Actually their proof can be altered to show the above result (by noting as above that $ \det\text{Cov}(\nabla f(t), \nabla f(s)) $ is bounded from below), however the proof above is considerably simpler.
+\end{rmk}
+
+Note that we need the interior of $ T $ above so that balls around $ t_0 $ are well defined.
+
+ISSUE: In Piterbarg's proof he has an extra $ t $ for some reason, not sure why??
+
+\begin{lem}
+	Let $ \left\lbrace V(t): t \in T \right\rbrace $ be a $ \chi^2 $ random field such that ..(add condition on r).. Then for every $ t_0 \in \overset{\circ}{T} $, as $ \epsilon \rightarrow 0 $, 
+	\begin{equation*}
+	\mathbb{E}\left[ \mu(t_0, \epsilon)(\mu(t_0, \epsilon) - 1) \right] = o(\epsilon^{2N})
+	\end{equation*}
+	and for $ h > 0 $, $ u \in \mathbb{R} $
+	\begin{equation*}
+	\mathbb{E}\left[ \mu_u(t_0, \epsilon, h)(\mu_u(t_0, \epsilon, h) - 1) \right] = o(\epsilon^{2N}).
+	\end{equation*}
+\end{lem}
+\begin{proof}
+	Following the same logic as the previous Lemma we obtain equation $ (\ref{eq:cFm}) $. Thus we need to bound \begin{equation*}
+	\mathbb{E}\left[  (\det\nabla^2 V(t))^2 \middle| \nabla X(t) = \nabla X(s) = 0\right]
+	\end{equation*}
+	for $ t, s $ within the ball $ U_{t_0}(\epsilon) $. Expanding the determinant you get a finite sum of terms of the form
+	\begin{equation}\label{eq:detexp}
+	\prod_{(jk) \in B} \left( \nabla^2 V(t) \right)_{jk}
+	\end{equation}
+	for some set of indices $ B $ (which may repeat). 
+	
+	Given real random variables $ ,Z $
+	\begin{equation*}\label{eq:binexp}
+	\mathbb{E}\left[ |Z+W|^n \right] = \mathbb{E}\left[ \sum_{k = 0}^n \pmatrix{n; k}\left| Z \right|^{n-k}\left|W\right|^{k} \right] \leq \sum_{k = 0}^n \pmatrix{n; k} \mathbb{E}\left[ \left| Z \right|^n \right]^{\frac{n-k}{n}}\mathbb{E}\left[ \left|W\right|^n \right]^{k/n}
+	\end{equation*}
+	by applying \cite{Adler2007} Lemma 11.5.1. Using this Lemma and applying it to equation (\ref{eq:detexp}), we see that 
+	
+	\begin{equation*}
+\mathbb{E}\left[ \prod_{(ij) \in B} \left( \nabla^2 V(t) \right)_{ij} | A \right] \leq \prod_{(ij) \in B} \mathbb{E}\left[ \left| \nabla^2 V(t)_{jk} \right|^{\left| B \right|} | A \right]^{1/\left| B \right|}
+\end{equation*}
+	
+	We have
+	\begin{equation*}
+	\left( \nabla^2 V \right)_{jk} = 2\sum_{i = 1}^n \left( (\nabla X_i)^T \nabla X_i \right)_{jk} + 2 \sum_{i = 1}^n \left( X_i \nabla^2 X_i \right)_{jk}.
+	\end{equation*}
+	so (by equation \ref{eq:binexp} above and again applying Adler's Lemma 11.5.1 ) all we need to do is to show that moments of $ X_i, \nabla X_i, \nabla^2 X_i$ conditional on $ A $ have some upper bound that dependends on the covariance of the $ X_i. $
+	
+	\begin{equation*}
+	\nabla X_1 | X_1, \dots, X_n, A \sim N\left( L(X), \Sigma \right)
+	\end{equation*}
+	where $ L $ is linear in $ X $.
+	
+	\begin{equation*}
+	p(\nabla X_1 | A) = \frac{p(\nabla X_1, A)}{p(A)}
+	\end{equation*}
+	
+	\begin{equation*}
+	p(\nabla X_1 |A, X) \sim N(L(X), \Sigma_1)
+	\end{equation*}
+	\begin{equation*}
+	p(A|X) \sim N(L'(X), \Sigma_2)
+	\end{equation*}
+	\begin{equation*}
+	p(X) \sim N(0, \Sigma_3 )
+	\end{equation*}
+	
+	\begin{equation*}
+	p(\nabla X, X | A) =  \frac{p(\nabla X| A, X)p(A|X)p(X)}{p(A)}
+	\end{equation*}
+	
+	Given $ n \in \mathbb{N} $,
+	\begin{align*}
+	\mathbb{E}\left[ \left| \nabla X_1 \right|^n \right] = \int \left| y \right|^n &\exp\left( -\frac{1}{2}(y - L(x))^T\Sigma_1^{-1}(y - L(x)) \right)\\
+	&\quad \times\exp\left( -\frac{1}{2}(z - L'(x))^T\Sigma_2^{-1}(z - L'(x)) \right)\exp\left( -\frac{1}{2}x^T \Sigma_3 x \right) \,d x \, d z \, dy
+	\end{align*}
+	
+	Note that $ A = \left\lbrace \nabla V(s) = 0 = \nabla V(t) \right\rbrace $
+	
+	substituting $ w = y - L(x), v = z - L'(x) $ and expanding $ \left| y \right|^n $ things reduce to the moments of a joint normal distribution which are finite and bounded!
+	
+	
+	
+\end{proof}
+
+
+\section{Notes}
+
+In factorial moments proof, 	(NOTE the constant is not 24, because e.g. in 2D taylor expansion the second order term is $ h^TAh $ in particular then the $ ij$th derivative will be the coefficient of $ h_i h_j $ so there will be no constants in front. The coefficient of $ \frac{d^4}{d^4t_i} $ will be 24.
+
+\section{Joint distributia}
+
+\subsection{$ X, \nabla X $}
+\begin{equation*}
+\cov\left( X(t), \frac{\partial X(s)}{\partial s_i} \right) = \frac{\partial}{\partial s_i} r(t,s) = \frac{\partial}{\partial s_i} r(t-s) = -\frac{\partial r}{\partial x_i}|_{t-s}
+\end{equation*}
+
+note that if $ r(t-s) = r(s-t) $, then differentiating with respect to $ s_i $ we see that 
+\begin{equation*}
+-\frac{\partial r}{\partial x_i}|_{t-s} = \frac{\partial r}{\partial x_i}|_{s-t}.
+\end{equation*}
+
+Note that it's not true that (under constant variance) taking $ t = s $ implies that $ r(t-s) = $ constant and so $ \frac{\partial}{\partial s_i} r(t-s) = 0$ since you need to differentiate first and then evaluate. 
+
+\subsection{$ \nabla X, \nabla X $}
+\begin{equation*}
+\cov\left( \frac{\partial X(t)}{\partial t_i},  \frac{\partial X(s)}{\partial s_j}  \right)= \frac{\partial^2}{\partial t_i \partial s_j} r(t,s) = \frac{\partial^2}{\partial t_i \partial s_j}r(t-s) = - \frac{\partial^2 r}{\partial x_i \partial x_j}|_{t-s}
+\end{equation*}
+Taking $ t = s $ the LHS equals $ \Lambda_{ij} $ so in particular
+\begin{equation*}
+ \Lambda_{ij} = - \frac{\partial^2 r}{\partial x_i \partial x_j}|_{0}
+\end{equation*}
+and so $ \Lambda = - \nabla|_0^2 r $. Or
+\begin{equation*}
+\Lambda(t) = \cov(\nabla X(t), \nabla X(t)) = \nabla|_t\nabla|_{s = t} r(t,s)
+\end{equation*}
+in the non-stationary case.
+
+thus under stationarity, $ r(t,s) = r(t-s) $ and so 
+\begin{equation*}
+\cov\left( \frac{\partial X(t)}{\partial t_i},  \frac{\partial X(t)}{\partial t_j}  \right)
+\end{equation*} 
+is constant. In particular differentiating (see e.g. 10.4), we see that $ \nabla X $ and $ \nabla^2 X $ are independent. Note that this requires stationarity and not just constant variance unlike the case of $ X, \nabla X. $
+
+\subsection{$ X, \nabla^2 X $}
+(Note under stationarity!)
+\begin{equation*}
+\cov\left( X(t), \frac{\partial^2 X(s)}{\partial s_i \partial s_j} \right) = \frac{\partial^2}{\partial s_i \partial s_j} r(t,s) = \frac{\partial^2}{\partial s_i \partial s_j} r(t-s) =  \frac{\partial^2 r}{\partial x_i \partial x_j}|_{t-s}
+\end{equation*}
+so at $ t = s $ this equals $\frac{\partial^2 r}{\partial x_i \partial x_j}|_{0} = -\Lambda_{ij} $. This implies that (applying the formula for the conditional mean)
+
+\begin{equation*}
+\mathbb{E}\left[ \frac{\partial^2 X(t)}{\partial t_i \partial t_j} \middle| X(t) = x \right] = -\frac{\lambda_{ij}x}{\sigma^2}.
+\end{equation*}
+
+Further,
+
+\begin{equation*}
+\pmatrix{\frac{\partial^2 X(t)}{\partial t_i \partial t_j};; \frac{\partial^2 X(t)}{\partial t_k \partial t_l};; X(t)} \sim N\left( 0, \pmatrix{\sigma_A^2. \sigma_{AB}. -\lambda_{ij}; \,\sigma_{AB}. \sigma_B^2. -\lambda_{kl}; -\lambda_{ij}. - \lambda_{kl}. \sigma^2} \right)
+\end{equation*}
+where $ \sigma_{AB} = \cov\left( \frac{\partial^2 X(t)}{\partial t_i \partial t_j}, \frac{\partial^2 X(t)}{\partial t_i \partial t_j}\right) = \frac{\partial^4 r}{\partial x_i \partial x_j \partial x_k \partial x_l}|_{t}$ by stationarity. Thus it follows that
+
+\begin{align*}
+\cov\left( \left( \frac{\partial^2 X(t)}{\partial t_i \partial t_j}, \frac{\partial^2 X(t)}{\partial t_i \partial t_j} \right)^T \middle| X(t) = x\right) 
+&= \pmatrix{\sigma_A^2. \sigma_{AB}; \,\sigma_{AB}. \sigma_B^2} - \frac{1}{\sigma^2}\pmatrix{-\lambda_{ij}; -\lambda_{kl}}(-\lambda_{ij}, -\lambda_{kl})\\
+&= \pmatrix{\sigma_A^2. \sigma_{AB}; \,\sigma_{AB}. \sigma_B^2} - \frac{1}{\sigma^2}\pmatrix{\lambda_{ij}^2. \lambda_{ij}\lambda_{kl}; \lambda_{ij}\lambda_{kl}. \lambda_{kl}}.
+\end{align*}
+in particular
+\begin{equation*}
+\cov\left( \frac{\partial^2 X(t)}{\partial t_i \partial t_j}, \frac{\partial^2 X(t)}{\partial t_i \partial t_j} \middle| X(t) = x\right) = \sigma_{AB} - \frac{\lambda_{ij}\lambda_{kl}}{\sigma^2}.
+\end{equation*}
+If $ \Lambda $ is diagonal this equals $ \sigma_{AB} - \frac{\delta_{ij}\delta_{kl}\lambda_{ij}\lambda_{kl}}{\sigma^2} $ as in Adler. Note that so long as $ r $ is $ C^4 $, $  \sigma_{AB} = \frac{\partial^4 r}{\partial x_i \partial x_j \partial x_k \partial x_l}|_{t} $ is symmetric in $ i,j,k,l. $
+
+\subsection{$ \nabla X, \nabla^2 X $}
+\begin{equation*}
+\cov\left( \frac{\partial X(t)}{\partial t_i},\frac{\partial^2 X(s)}{\partial s_k \partial s_l} \right) = \frac{\partial^3 }{\partial t_i\partial s_k \partial s_l}r(s,t) = \frac{\partial^3}{\partial t_i\partial s_k \partial s_l}r(t-s) = 
+\frac{\partial^3}{\partial t_i\partial s_k \partial s_l}r|_{t-s}.
+\end{equation*}
+
+\subsection{ $ \nabla^2 X $, $ \nabla^2 X $}
+
+\begin{equation*}
+	\cov\left( \frac{\partial^2 X(t)}{\partial t_i\partial t_j}, \frac{\partial^2 X(s)}{\partial s_k \partial s_l} \right) = \frac{\partial^2}{\partial t_it_j}\frac{\partial^2}{\partial s_ks_l} r(s,t)= \frac{\partial^2}{\partial t_i \partial t_j}\frac{\partial^2}{\partial s_k \partial s_l} r(s-t) = \frac{\partial^4}{\partial x_i \partial x_j \partial x_k \partial x_l}r|_{s-t}.
+\end{equation*}
+
+\subsection{Stat independence}
+\subsubsection{1D}
+Given $ \sigma > 0 $ and suppose that 
+\begin{equation*}
+	\mathbb{E}\left[ X(t)^2 \right] = \sigma^2
+\end{equation*}
+which implies that 
+\begin{equation*}
+\mathbb{E}\left[ 2X(t)X'(t) \right] = 0,
+\end{equation*}
+which implies that 
+\begin{equation*}
+\mathbb{E}\left[ X(t)X''(t) + X'(t)^2 \right] = 0 
+\end{equation*}
+i.e.
+\begin{equation*}
+\mathbb{E}\left[ X(t) X''(t) \right] = - \mathbb{E}\left[ X'(t)^2 \right].
+\end{equation*}
+
+\subsubsection{ND}
+Given $ \sigma > 0 $ and suppose that 
+\begin{equation*}
+\mathbb{E}\left[ X(t)^2 \right] = \sigma^2
+\end{equation*}
+for all $ t $. This implies that 
+\begin{equation*}
+\mathbb{E}\left[ 2X(t)\nabla X(t) h \right] = 0,
+\end{equation*}
+for all $ h \in \mathbb{R}^D$, which implies that 
+\begin{equation*}
+\mathbb{E}\left[ X(t)h^T\nabla^2 X(t) k + h^T(\nabla X(t))^T\nabla X(t) k\right] = 0 
+\end{equation*}
+for all $ k \in \mathbb{R}^D$, i.e.
+\begin{equation*}
+\mathbb{E}\left[ X(t) \nabla^2X(t) \right] = -\mathbb{E}\left[ (\nabla X(t))^T\nabla X(t) \right].
+\end{equation*}
+So if $ X $ is mean zero and constant variance then the above logic implies that
+\begin{equation*}
+ \mathbb{E}\left[ X(t) \nabla^2X(t) \right] = -\cov(\nabla^T X(t)).
+\end{equation*}
+
+
+\section{Extra}
+\begin{clm}
+	If $ f $ is a multilinear form then $ f(h,\dots, h) $ is a degree $ n $ polynomial. 
+\end{clm}
+\begin{proof}
+	Extend the 2D case. See wikipedia page for bilinear forms.
+\end{proof}
+
+\section{Local Maxima distributia for general fields}
+IDEA:
+Similar to the theory book, given a random field $ f = F(y) $ for some vector Gaussian field $ y $ and function $ F $ (probably subject to some conditions, check through Chapter 15!),
+
+so what we want is:
+
+\begin{align*}
+\mathbb{E}\left[ \mu_N(t_0, \epsilon) \right] &= \mathbb{E}\left[ \#\left\lbrace f(t) \text{ is a local max in } U_{t_0}(\epsilon)\right\rbrace \right]\\
+&=\mathbb{E}\left[ \#\left\lbrace t \in U_{t_0}(\epsilon): \nabla f(t) = 0, \nabla^2 f \in D \right\rbrace \right]
+\end{align*}
+where $ D$ is the set of negative definite matrices. Now $ f = F(y) = F\circ y $ and so
+\begin{equation*}
+\nabla  f = \nabla F|_y \circ \nabla y \text{ and } \nabla^2 f = \nabla^2 F|_y \circ \nabla^2 y ???
+\end{equation*}
+Not sure about the second one. Anyways, that means that 
+\begin{equation*}
+\left\lbrace t \in U_{t_0}(\epsilon): \nabla f(t) = 0, \nabla^2 f \in D \right\rbrace = \left\lbrace t \in U_{t_0}(\epsilon): \nabla y(t) \in  (\nabla F)^{-1}(0), \nabla^2 y(t) \in (\nabla^2 F)^{-1}(D) \right\rbrace??
+\end{equation*}
+so if you generalize Kac-Rice so that instead of dealing with sets such that $ f = u $ it's instead $ f \in $ SOME SET, then you should be able to calculate the above type expressions, and hopefully prove finiteness of the second moment etcetera!!
+
+\section{IKR inequality}
+
+Note that for the IKR assumptions basically need to include $ Z $ in the continuity and density stuff!
+
+\begin{lem}
+	Given a random variable $ Z \in \mathbb{R}^k$, some $ k \in \mathbb{N} $ and let $ A \subset \mathbb{R}^k $, then under the IKR assumptions (see Supplementary material),
+	\begin{equation*}
+	\mathbb{E}\left[ N_u 1[Z \in A] \right] \leq  \int_T\int_B\int_A\int_{\mathbb{R}^{N(N+1)/2}}\left|  \det(\nabla y) \right|p_t(u, \nabla y, v, z)\,d\nabla y \,dz\,dv \,dt
+	\end{equation*}
+	This can also be written as:
+	\begin{equation*}
+	\mathbb{E}\left[ N_u 1[Z \in A] \right] \leq  \int_T \mathbb{E}\left[ \left| \det(\nabla f(t)) \right|1_B(g(t))1_A(Z)\middle| f(t) = u \right] p_t(u)\,dt
+	\end{equation*}
+\end{lem}
+\begin{proof}
+	The proof is similar to Theorem 11.2.6 from \cite{Adler2007}.
+	Wlog $ u = 0 $. For $ \epsilon >  0 $, let
+	\begin{equation*}
+	N^{\epsilon} = \int_T \delta_{\epsilon}(f(t))1_{B}(g(t))\left| \det \nabla f(t) \right| \,dt
+	\end{equation*}
+	then 
+	\begin{equation*}
+	N^{\epsilon}1_A(Z) = \int_T \delta_{\epsilon}(f(t))1_{B}(g(t))1_A(Z)\left| \det \nabla f(t) \right| \,dt.
+	\end{equation*}
+	Because we have the same moment assumptions as Adler and the indicator ($ 1[Z \in A] $) is bounded (as less than 1) we can evaluate $ \mathbb{E}\left[ N^{\epsilon} \right] $ by taking the expectation inside the integral. This gives:
+	
+	\begin{align*}
+	\mathbb{E}\left[ N^{\epsilon} \right] &= \int_T \,dt \int_{\mathbb{R}^N \times \mathbb{R}^{N(N+1)/2}} \times B \times A \delta_{\epsilon}(x) \left| \det \nabla ys \right|p_t(x, \nabla y, v, z) \,dx\,d\nabla y \,dv \,dz \\
+	&= \int_T \,dt \int_{\mathbb{R}^{N(N+1)/2} \times B \times A}\left| \det \nabla ys \right|p_t(\nabla y, v, z) \,d\nabla y \,dv \,dz \int_{\mathbb{R}^N} \delta_{\epsilon}(x) p_t(x| \nabla y, v, z) \,dx.
+	\end{align*}
+	Since all the densities are assumed to be continuous we can apply Lebesgue's continuity theorem to show that the inner integral converges to  
+	\begin{equation*}
+	p_t(0| \nabla y, v, z).
+	\end{equation*}
+	as $ \epsilon $ tends to 0. Note that a sufficient condition for LCT to be applied here is that $ p_t(x| \nabla y, v, z) $ is continuous. 
+	
+	NEED TO FINISH this proof writeup. (Do in the evening!)
+\end{proof}
+
+\section{}
+\begin{align*}
+\mathbb{E}&\left[  \int_T \delta_{\epsilon}(\nabla X(t))1_{K}(\nabla^2 X(t))\left| \det \nabla^2 X(t) \right|1[A]\,dt\right] \\
+&\leq \mathbb{E}\left[  \int_T \delta_{\epsilon}(\nabla X(t))\left| \det \nabla^2 X(t) \right|1[A]\,dt\right]
+\end{align*}
+
+since $ 1_K \leq 1 $ and
+\begin{align*}
+\det(\nabla^2 X(t)) &= \left| \sum_{\sigma\in S_n}\epsilon(\sigma) \prod_{i = 1}^n (\nabla^2 X(t))_{i\sigma(i)} \right| \leq \sum_{\sigma \in S_n} \prod_{i = 1}^n \left|( \nabla^2 X(t))_{i\sigma(i)} \right| \\
+&= \sum_{\sigma \in S_n} \left( \prod_{i = 1}^n \left| (\nabla^2X(t_0))_{i\sigma(i)} \right| + \left| L_{i\sigma(i)} \right|\left\lVert t - t_0 \right\rVert \right)
+\end{align*}
+
+\section{Things to think about}
+\begin{itemize}
+	\item Why is $ C $ negative definite? Would be great to be able to prove that this is always true for convolution fields. Need to investigate the negative semi-definiteness of this. Need to investigate this empirically. Especially would be interesting to consider convolution random fields based on a small number of points to see if you can use them to prove stuff about the negative definiteness since C for convolution fields is the sum of a number of terms which I THINK can be derived individually for different random fields. In particular would be keen to try and break semi-positive definiteness by taking large $ s $, i.e large differences between the lattice points?
+	\item Different proofs for the fact the theorem using the lipshitzness to allow approximation by $ t_0. $
+	One idea is expressed above. 
+	\item The other is to write 
+\begin{equation*}
+	\mathbb{P}\left( \mu_N \geq 1, f(t_0) > u \right) \approx \mathbb{P}\left( \#\left\lbrace \text{local maxima in the ball such that } f(t) > u + \delta  \right\rbrace \geq 1, L < M\right)
+\end{equation*}
+where $ L $ is the Lipshitz constant for $ f $. $ M $is a constant that can be taken to infinity by taking $ \epsilon $ (i.e the size of the ball $ U_{t_0}(\epsilon)) $ to be sufficiently small. and can ensure that the event $ \left\lbrace L \geq M \right\rbrace $ has very small probability.
+
+	and to do something similar for $ \nabla^2 f(t_0) $. using the fact that $ f(t_0) $ is not in the relevant integral so we only need to worry about $ \nabla^2 f(t_0) $ when considering $ \left\lbrace \nabla^2 f(t_0)/u > \Lambda f(t_0) \right\rbrace $or whatever the relevant bit is.
+\end{itemize}
+
+\section{evaluating $ C $}
+
+\subsubsection{Covariance of a variance 1 field}
+
+Let $ X $ be a random field, let $\sigma^2 = \var(X) $ (not assumed to be constant) and let $ Y =\frac{X}{\sigma}$. Then (working in 1D for now),
+\begin{equation*}
+Y' = \frac{X'}{\sigma} - \frac{X\sigma'}{\sigma^2}
+\end{equation*}
+and so
+\begin{align*}
+Y'' = \frac{X''}{\sigma} - \frac{2 X'\sigma'}{\sigma^2} + \frac{2X (\sigma')^2}{\sigma^3} - \frac{X\sigma''}{\sigma^2}
+=\frac{X''}{\sigma} - \frac{2\sigma'}{\sigma}\left( \frac{X'}{\sigma} - \frac{X\sigma'}{\sigma^2} \right)  - \frac{X\sigma''}{\sigma^2}
+\end{align*}
+in particular
+\begin{equation*}
+\cov(Y, Y'') = \cov\left( \frac{X}{\sigma},\frac{X''}{\sigma} \right) + \frac{2\sigma'\cov(Y,Y')}{\sigma} - \frac{1}{\sigma^3}\cov(X, X)\sigma'' = \frac{\cov(X, X'')}{\sigma^2} -\frac{\sigma''}{\sigma}
+\end{equation*}
+since $ \cov(Y,Y') = 0 $ as $ Y $ has constant variance.
+
+
+\subsubsection{Convolution Fields}
+\begin{equation*}
+\sigma^2 = \sum_{l \in L}\sum_{l'\in L} K(t-l)K(t-l') \mathbb{E}\left[ X(l)X(l') \right]
+\end{equation*}
+so
+\begin{align*}
+2\sigma\sigma' &= \sum_{l,l'} \left( K'(t-l)K(t-l) + K(t-l)K'(t-l') \right)\mathbb{E}\left[ X(l)X(l') \right] 
+\\&= 2\sum_{l,l'}( K'(t-l)K(t-l))\mathbb{E}\left[ X(l)X(l') \right].
+\end{align*}
+Dividing by 2 and differentiating again, 
+\begin{equation*}
+\sigma\sigma'' + (\sigma')^2 = \sum_{l,l'} (K(t-l)K''(t-l') + K'(t-l)K'(t-l'))\mathbb{E}\left[ X(l)X(l') \right]
+\end{equation*}
+
+Now
+\begin{align*}
+(\sigma\sigma')^2 &= \left( \sum_{l,l'} K(t-l)K'(t-l)\mathbb{E}\left[ X(l)X(l') \right]  \right)^2 
+\\ &= \sum_{ijkl} K(t-i)K'(t-j)K(t-k)K'(t-l) \mathbb{E}\left[ X(i)X(j) \right]\mathbb{E}\left[ X(k)X(l) \right]
+\end{align*}
+and
+\begin{equation*}
+\sigma^2(\sigma\sigma'' + (\sigma')^2) = \sum_{ijkl}( K(t-i)K''(t-j) + K'(t-i)K'(t-j))(K(t-k)K(t-l))\mathbb{E}\left[ X(i)X(j) \right]\left[ X(k)X(l) \right]
+\end{equation*}
+
+
+Assumes a mean zero random field for now, should update this.
+\begin{prop}
+	Let $ Y $ be a 1D convolution field and let $ Z = \frac{Y}{\sqrt{\text{var}(Y)}} $ be the scaled field. Then
+	\begin{equation*}
+	\cov\left( Z(t), Z''(t) \right) < 0
+	\end{equation*}
+	for all $ t \in S $.
+\end{prop}
+\begin{proof}
+	\begin{equation*}
+	\sigma^3 \sigma'' = \sigma^2(\sigma\sigma'' + (\sigma')^2) - (\sigma\sigma')^2
+	\end{equation*}
+	and so this equals:
+\begin{align*}
+\sum_{ijkl} \Big( (K(t-i)K''(t-j)+ &K'(t-i)K'(t-j))(K(t-k)K(t-l)) \\
+&-K(t-i)K'(t-j)K(t-k)K'(t-l) \Big)\mathbb{E}\left[ X(i)X(j) \right]\left[ X(k)X(l) \right]
+\end{align*}
+Now,
+\begin{equation*}
+\sigma^2 \cov(Y(t), Y''(t)) = \sum_{ijkl} K(t-i)K''(t-j)K(t-k)K(t-l)\mathbb{E}\left[ X(i)X(j) \right]\left[ X(k)X(l) \right]
+\end{equation*}
+So subtracting results in a cancellation and allows us to compute $ \sigma^2 \cov(Y(t), Y''(t)) - \sigma^3 \sigma'' $ to be:
+\begin{align*}
+&\sum_{ijkl} \Big(K(t-i)K'(t-j)K(t-k)K'(t-l)  \\
+&\hspace{3cm}-K'(t-i)K'(t-j)(K(t-k)K(t-l)) \Big)\mathbb{E}\left[ X(i)X(j) \right]\left[ X(k)X(l) \right]\\
+&=\sum_{ijkl}K(t-i)K'(t-j)K(t-k)K'(t-l)\mathbb{E}\left[ X(i)X(j) \right]\left[ X(k)X(l) \right]\\
+&\hspace{3cm} -K'(t-i)K'(t-j)(K(t-k)K(t-l))\mathbb{E}\left[ X(i)X(j) \right]\left[ X(k)X(l) \right]\\
+& = \cov(X(t),X'(t))^2  - \cov(X'(t), X'(t))\cov(X(t),X(t)) < 0.
+\end{align*}
+
+\end{proof}
+
+\section{Convergence of the second derivative}
+Let 
+\begin{equation*}
+\mu(U) = \#\left\lbrace t \in U\right\rbrace
+\end{equation*}
+\begin{equation*}
+\mu^u(U) = \#\left\lbrace t \in U: f(t) > u \right\rbrace.
+\end{equation*}
+
+Given a Lipshitz constant $ L $ such that $ L < M $ for some $ M \in \mathbb{R} $, then if $ \left| t - t_0 \right| < \epsilon,  $
+
+\begin{equation*}
+\left| f(t) - f(t_0) \right| \leq L\left| t - t_0 \right| < M\epsilon. 
+\end{equation*}
+
+
+As such
+\begin{equation*}
+\mu^{u + M\epsilon}(U_{t_0}(\epsilon)) \geq 1 \implies \mu^u(U_{t_0}(\epsilon)) \geq 1, f(t_0) \geq u
+\end{equation*}
+and 
+\begin{equation*}
+\mu^u(U_{t_0}(\epsilon)) \geq 1, f(t_0) \geq u \implies \mu^{u-M\epsilon} \geq 1.
+\end{equation*}
+
+Thus if $ L $ is fixed,
+\begin{equation*}
+\mathbb{P}\left( \mu^{u - L\epsilon} \geq 1 \right) \leq \mathbb{P}\left( \mu^{u}, f(t_0) > u\right) \leq \mathbb{P}\left( \mu^{u + L\epsilon} \right).
+\end{equation*}
+
+If $ L $ is random, then for all $ M > 0, $
+\begin{equation*}
+\mathbb{P}\left(  \mu \geq 1, f(t_0) > u\right) = \mathbb{P}\left( \mu \geq 1, f(t_0), L < M \right) + 
+\mathbb{P}\left( \mu_N \geq 1, f(t_0) > u | L > M\right)\mathbb{P}\left( L > M \right)
+\end{equation*}
+
+Note that $ \mathbb{P}\left( L > M \right) $ tends to zero as $ M $ tends to infinity since $ \mathbb{E}\left[ L \right] < \infty $ (or some power) since if not then for all $ M $ there exists some $ \epsilon> 0  $ and an event $ A $ s.t. $ \mathbb{P}\left( A \right) > \epsilon $ on which $ L > M $ for each $ M $ and so $ \mathbb{E}\left[ L \right] > M\epsilon $ for all $ M $ and so is infinite (CHECK this!). Same reasoning as showing that the number of critical points is finite from Kac-Rice (though of course that argument is a little circular).
+
+$ \mathbb{P}\left( \mu_N \geq 1, f(t_0) > u | L > M\right) < 1 $
+So taking large enough $ M  $ we can ensure that for all $ \delta > 0, $
+
+\begin{equation*}
+\mathbb{P}\left( \mu_N \geq 1, f(t_0) > u | L > M\right)\mathbb{P}\left( L > M \right) < \delta.
+\end{equation*}
+
+thus,
+
+\begin{align*}
+\mathbb{P}\left(  \mu_N \geq 1, f(t_0) > u\right)  
+&\leq \mathbb{P}\left( \mu_N \geq 1, f(t_0), L < M \right) + \delta 
+\leq \mathbb{P}\left( \mu_N \geq 1, f(t_0)\right) + \delta\\
+&\leq 
+\mathbb{P}\left( \mu_N^{u + M\epsilon} \geq 1 \right) + \delta.
+\end{align*}
+So the strategy here will be to take $ M $ large so that $ \delta $ is small and then take $ \epsilon $ small to get rid of the $ M $.
+
+Then 
+\begin{align*}
+\mathbb{E}\left[ \mu^{u + M\epsilon} \right] &= \int_{U_{t_0}(\epsilon)}\mathbb{E}\left[ \left| \det(\nabla^2 f(t)) \right| 1\left[ f(t) > u + M\epsilon \right]1[f(t) \in K]\middle| \nabla f(t) = 0  \right]p_{\nabla f(t)}(0) \, dt\\
+& =\int_{U_{t_0}(\epsilon)}\mathbb{E}\left[ \left| \det(\nabla^2 f(t)) \right| 1\left[ f(t) > u\right]1[f(t) \in K]\middle| \nabla f(t) = 0  \right]p_{\nabla f(t)}(0) \, dt\ \\
+&\quad-\int_{U_{t_0}(\epsilon)}\mathbb{E}\left[ \left| \det(\nabla^2 f(t)) \right| 1\left[ u + M\epsilon > f(t) > u\right]1[f(t) \in K]\middle| \nabla f(t) = 0  \right]p_{\nabla f(t)}(0) \, dt\
+\end{align*}
+
+Dividing by $ \epsilon^D$, and given $ n \in \mathbb{N} $, take $ \epsilon < \frac{1}{Mn} $ then 
+\begin{align*}
+\frac{1}{\epsilon^D}&\int_{U_{t_0}(\epsilon)}\mathbb{E}\left[ \left| \det(\nabla^2 f(t)) \right| 1\left[ u + M\epsilon > f(t) > u\right]1[f(t) \in K]\middle| \nabla f(t) = 0  \right]p_{\nabla f(t)}(0) \, dt\ \\
+&\leq \int_{U_{t_0}(\epsilon)}\mathbb{E}\left[ \left| \det(\nabla^2 f(t)) \right| 1\left[ u + \frac{1}{n} > f(t) > u\right]1[f(t) \in K]\middle| \nabla f(t) = 0  \right]p_{\nabla f(t)}(0) \, dt\
+\end{align*}
+
+this converges to 
+
+\begin{equation*}
+\mathbb{E}\left[ \left| \det\left( \nabla^2 f(t_0) \right)\right|1\left[ u + \frac{1}{n} > f(t_0) > u\right]1[f(t_0) \in K]\middle| \nabla f(t_0) = 0 \right]
+\end{equation*}
+this converges to 0 by the dominated convergence theorem (need a dominating function here, can use the same one as Dan does), see notes on Armin's papers. (Need to write this bit out more rigorously!)
+
+Now, let $ A = \left\lbrace \left| \frac{\nabla^2 X(\tau)}{X(\tau)} + \frac{\Lambda(\tau)}{\sigma^2} \right| > \epsilon \right\rbrace $, then 
+\begin{align*}
+\mathbb{P}\left( A || \mathcal{M}^v(\tau)\right) 
+&= \frac{\mathbb{P}\left( A \cap \mathcal{M}^v(B_{\epsilon}(\tau)) \right)}{\mathbb{P}\left( \mathcal{M}^v(B_{\epsilon}(\tau)) \right)} = \frac{\mathbb{P}\left( A \cap \left\lbrace \mu_{\epsilon}^v(\tau) \geq 1 \right\rbrace \right)}{\mathbb{P}\left( \mu_{\epsilon}^v(\tau) \geq 1 \right)}\\
+&=\frac{\mathbb{E}\left[ \mu_{\epsilon}^v(\tau)1[A] \right] + o(\epsilon^D)}{\mathbb{E}\left[ \mu_{\epsilon}^v(\tau)\right] + o(\epsilon^D)} = \lim_{\epsilon \rightarrow 0} \frac{\frac{1}{\epsilon^D}\mathbb{E}\left[ \mu_{\epsilon}^v(\tau)1[A] \right]}{\frac{1}{\epsilon^D}\mathbb{E}\left[ \mu_{\epsilon}^v(\tau) \right]}
+\end{align*}
+
+\subsection{Bounding the Lipshitz constant}
+We have \begin{equation*}
+L \leq L_k \sum_{l} \left| X(l) \right|
+\end{equation*}
+and so
+\begin{equation*}
+\mathbb{P}\left( L > M \right) \leq \mathbb{P}\left( L_K \left| V \right| \max _l \left| X(l) \right| > M\right)
+\end{equation*}
+where $ L_K $ is the lipshitz constant of the Kernel. As such could use the extreme value distribution of the max to get a form for this (under dependence of course!) allowing you to bound it by $ \delta/\epsilon^N. $ LOL perhaps!
+
+\subsection{Better Lipshitz Proof}
+Let 
+\begin{equation*}
+\mu(U) = \#\left\lbrace t \in U\right\rbrace
+\end{equation*}
+\begin{equation*}
+\mu^u(U) = \#\left\lbrace t \in U: f(t) > u \right\rbrace.
+\end{equation*}
+Given a Lipshitz constant $ L $ then,
+\begin{equation*}
+\left| f(t) - f(t_0) \right| \leq L \left\lVert t - t_0  \right\rVert < L\epsilon.
+\end{equation*}
+As such
+\begin{equation*}
+\mu^{u + L\epsilon}(U_{t_0}(\epsilon)) \geq 1 \implies \mu^u(U_{t_0}(\epsilon)) \geq 1, f(t_0) \geq u
+\end{equation*}
+and 
+\begin{equation*}
+\mu^u(U_{t_0}(\epsilon)) \geq 1, f(t_0) \geq u \implies \mu^{u-L\epsilon} \geq 1.
+\end{equation*}
+
+\section{t-fields}
+For every t-field is there a Gaussian field that can be used to bound it?
+
+\section{Cluster Idea which failed}
+\begin{equation*}
+\sup_{t \in B(h)} \left| X(t/\sqrt(X(0))) - X(0) - \frac{1}{2}t^T \frac{\nabla^2 X}{X(0)}t \right| \leq \sup_{t \in B(h)} \left| X(t/\sqrt(v)) - X(0) - \frac{1}{2}t^T \frac{\nabla^2 X}{v}t \right| 
+\end{equation*}
+since $ X(0) \geq v $. And so 
+\begin{equation*}
+\mathbb{P}\left( \sup_{t \in B(h)} \left| X(t/\sqrt(X(0))) - X(0) - \frac{1}{2}t^T \frac{\nabla^2 X}{X(0)}t \right| > \epsilon \right) \leq \mathbb{P}\left(  \sup_{t \in B(h)} \left| X(t/\sqrt(v)) - X(0) - \frac{1}{2}t^T \frac{\nabla^2 X}{v}t \right|  > \epsilon \right)
+\end{equation*}
+
+Now, $ \sup_{t \in B(h)} \left| f \right| $ is continuous and for all $ v $,
+\begin{equation*}
+X(t/\sqrt{v}) - X(0) - \frac{1}{2}t^T \frac{\nabla^2 X(0)}{v}t  
+\end{equation*}
+
+\section{Proving the main result in the cluster extent paper}
+for the main issue in theorem 3.1, need to show that (for each $ t $) the density of $ X = \nabla Y(t) $ given $ Z = \sup_{t} \nabla^3 Y(t) $. 
+
+Now, for fixed $ z, $
+
+\begin{equation*}
+p_{X|Z}(x|z) = \frac{p_{Z|X}(z|x)p_X(x)}{p_Y(y)}
+\end{equation*}
+$ p_Y(y) $ is a constant and  $ p_X(x) $ is continuous in $ x $ (as $ X$ is a Gaussian). So it is equivalent to show that $ p_{Z|X}(z|x) $ is continuous in $ x $ for fixed $ z. $
+
+To do so note that for any $s \in S$
+\begin{equation*}
+\nabla^3Y(s_1) \Big| \nabla Y(t) \sim N\left( \Sigma_1^{*}\nabla Y(t), \Sigma_2^*(s) \right)
+\end{equation*}
+so we can write 
+\begin{equation*}
+\nabla^3 Y = \Sigma_1^*(s) \nabla Y(t) + Z(s)
+\end{equation*}
+where $ Z $ is a GRF which is independent of $ \nabla Y(t). $
+(need to argue about the joint conditional distribution in order to formalize this).
+
+So it should be sufficient to consider a GRF $ z(t) = \mu(t)x + \epsilon(t) $ and $ x \in \mathbb{R}^D $ (check dimensions of x!) and show that $ p_Z(t)(x) $ is continuous in $ x. $
+
+then can take advantage of the fact that $ \nabla Y $ is bounded by $ \epsilon $ on the desired events!!
+
+Need to understand the arguments in THE DENSITY OF THE DISTRIBUTION OF THE MAXIMUM
+OF A GAUSSIAN PROCESS
+V. . TSIREL’SON and hopefully apply them in this case to sort this out!
+
+
+\section{Proving an empirical distribution version of the result}
+Consider a set of events $ (A_t)_{t \in S} $. E.g. the idea is to take $ A_t = \left\lbrace \lambda(c_{t}) > u^*\right\rbrace $ where $ \lambda(c_{t}) $ is the volume of the connected component of the field which contains $ t. $
+
+Given $ n $ independent realisations of the fields for $ D \subset S $, let $ $ define the empirical event distribution as 
+\begin{equation*}
+\frac{\sum_{i = 1}^n \# \left\lbrace t \in  \right\rbrace}{}
+\end{equation*}
+
+
+\bibliography{../../../../Citations/RFT}
+\bibliographystyle{plainnat}
+
+\end{document}
+

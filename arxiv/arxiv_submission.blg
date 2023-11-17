@@ -10,47 +10,47 @@ Reallocating 'name_of_file' (item size: 1) to 23 items.
 Reallocating 'name_of_file' (item size: 1) to 17 items.
 Reallocating 'name_of_file' (item size: 1) to 18 items.
 Database file #1: ../bibfiles/RFT.bib
-Repeated entry---line 1999 of file ../bibfiles/RFT.bib
+Repeated entry---line 1998 of file ../bibfiles/RFT.bib
  : @article{Worsley1992
  :                     ,
 I'm skipping whatever remains of this entry
-Repeated entry---line 2322 of file ../bibfiles/RFT.bib
+Repeated entry---line 2321 of file ../bibfiles/RFT.bib
  : @article{Worsley1996
  :                     ,
 I'm skipping whatever remains of this entry
 Database file #2: ../bibfiles/MHT.bib
 Database file #3: ../bibfiles/Statistics.bib
-Repeated entry---line 368 of file ../bibfiles/Statistics.bib
+Repeated entry---line 388 of file ../bibfiles/Statistics.bib
  : @misc{Nosko1969
  :                ,
 I'm skipping whatever remains of this entry
-Repeated entry---line 3187 of file ../bibfiles/Statistics.bib
+Repeated entry---line 3207 of file ../bibfiles/Statistics.bib
  : @article{Worsley1992
  :                     ,
 I'm skipping whatever remains of this entry
 Database file #4: ../bibfiles/TomsPapers.bib
 Database file #5: ../bibfiles/fMRI.bib
-Repeated entry---line 691 of file ../bibfiles/fMRI.bib
+Repeated entry---line 698 of file ../bibfiles/fMRI.bib
  : @book{Adler1981
  :                ,
 I'm skipping whatever remains of this entry
-Repeated entry---line 744 of file ../bibfiles/fMRI.bib
+Repeated entry---line 751 of file ../bibfiles/fMRI.bib
  : @article{Eklund2016
  :                    ,
 I'm skipping whatever remains of this entry
-Repeated entry---line 1429 of file ../bibfiles/fMRI.bib
+Repeated entry---line 1436 of file ../bibfiles/fMRI.bib
  : @article{Cheng2015
  :                   ,
 I'm skipping whatever remains of this entry
-Repeated entry---line 2406 of file ../bibfiles/fMRI.bib
+Repeated entry---line 2413 of file ../bibfiles/fMRI.bib
  : @article{Worsley1999b
  :                      ,
 I'm skipping whatever remains of this entry
-Repeated entry---line 2562 of file ../bibfiles/fMRI.bib
+Repeated entry---line 2569 of file ../bibfiles/fMRI.bib
  : @article{Hayakaka2004
  :                      ,
 I'm skipping whatever remains of this entry
-Repeated entry---line 2877 of file ../bibfiles/fMRI.bib
+Repeated entry---line 2884 of file ../bibfiles/fMRI.bib
  : @article{Friston1994
  :                     ,
 I'm skipping whatever remains of this entry

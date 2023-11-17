@@ -477,7 +477,7 @@ So taking large enough $ U $ and $ h $, we can ensure that this conditional prob
 \begin{equation}\label{eq:contprob}
 \mathbb{P}\left( F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \subset E(h/2) || \mathcal{M}_u(0)\right) > 1 - \delta_h(\epsilon)
 \end{equation}
-for all $ u > U $, where $ \delta_h(\epsilon) = 2 - (e^{-\epsilon} + e^{-h/2 + \epsilon}- \epsilon) $. Here we have used the fact that $ u(Y(0) - u) + \epsilon < h/2 $ implies that $ F_{u}^{+}(\epsilon, E(h)) \subset E(h/2) $. On the inner event in the probability in \eqref{eq:contprob}, $ c^*_u(E(h)) \subset E(h/2)$ and so the connected component of 
+for all $ u > U $, where $ \delta_h(\epsilon) = 2 - (e^{-\epsilon} + e^{-h/2 + \epsilon}- \epsilon) $\sdcom{Why is this, provide more detailed explanation for these parts}. Here we have used the fact that $ u(Y(0) - u) + \epsilon < h/2 $ implies that $ F_{u}^{+}(\epsilon, E(h)) \subset E(h/2) $. On the inner event in the probability in \eqref{eq:contprob}, $ c^*_u(E(h)) \subset E(h/2)$ and so the connected component of 
 \begin{equation*}
 \left\lbrace t \in \mathbb{R}^D: tu^{-1} \in S, Y(t/u) > u \right\rbrace,
 \end{equation*}
@@ -489,7 +489,7 @@ As such,
 \begin{equation}\label{eq:finprob}
 \lim_{u \rightarrow \infty} \mathbb{P}\left( \lambda(F_{u}^{-}(\epsilon, E(h))) \subset \lambda(c_u)u^D \subset \lambda(F_{u}^{+}(\epsilon, E(h))) || \mathcal{M}_u(0)\right) \geq 1 - \delta_h(\epsilon).
 \end{equation}
-The volumes of $ F^{\pm}_u(\epsilon, E(h)) $ can be obtained as a function of $ u(Y(0) - u) $ which has an asymptotic exponential HW distribution. This leads to the following theorem.
+The volumes of $ F^{\pm}_u(\epsilon, E(h)) $ can \nt{thus} be obtained as a function of $ u(Y(0) - u) $ which has an asymptotic exponential HW distribution. This leads to the following theorem.
 
 %TODO INCLUDE A IMAGE OF BOUNDS THE excursion set by the paraboloids. 1 in 1D and 1 in 2D.
 
@@ -522,7 +522,7 @@ The volumes of $ F^{\pm}_u(\epsilon, E(h)) $ can be obtained as a function of $ 
 	&\hspace{1.5cm}\leq \mathbb{P}\left( \left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \right)^{2/D} \geq x^{2/D}, A_{\epsilon} \,||\, \mathcal{M}_u(t_0) \right) +\delta_{\epsilon^{-1}}(\epsilon)\\
 	&\hspace{1.5cm}\leq \mathbb{P}\left( u(Y(0)-u) \geq x^{2/D} - \epsilon\,||\, \mathcal{M}_u(t_0) \right) + \delta_{\epsilon^{-1}}(\epsilon) \conv e^{\epsilon - x^{2/D}}  +\delta_{\epsilon^{-1}}(\epsilon)
 	\end{align*}
-	as $ u \rightarrow \infty $ by Theorem \ref{lem:expdist}. Arguing similarly to obtain a lower bound and taking the limit as $ \epsilon $ tends to zero yields the result.
+	as $ u \rightarrow \infty $ by Theorem \ref{lem:expdist}. Arguing similarly it is possible to obtain a corresponding lower bound. As $ \epsilon $, $ \delta_{\epsilon^{-1}}(\epsilon) = $ which converges to 0. As such taking the limit as $ \epsilon $ tends to zero yields the result.
 	
 	%	Maybe need to worry about whether its the whole excursion set or just the largest near the origin as per the applied book. Shouldn't make a difference but the former may be more difficult to show!
 \end{proof}
@@ -874,15 +874,23 @@ and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$
 	\begin{equation}\label{eqint}
 	\sum_{i,j,k = 1}^D\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3}{6u^2} \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt.
 	\end{equation}
-	For each $ 1 \leq i,j,k \leq D, $ we have $ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla Y(t) + a_{s,t}\nabla Y(t) $ and so 
+	For each $ 1 \leq i,j,k \leq D, $ we have $ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla^T Y(t) -b_s Y(0) + a_{s,t}\nabla^T Y(t) + b_s Y(0) $ and so 
 	\begin{equation*}
-		 \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| \leq \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t) \right| + A\left\lVert \nabla Y(t)\right\rVert
+		 \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| \leq \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t) \right| + A\left\lVert \nabla Y(t)\right\rVert + B |Y(0)|
 	\end{equation*}
-	where $ a_{t,s} = \cov(\nabla^3_{ijk} Y(s), \nabla Y(t))\cov( \nabla Y(t))^{-1} $ and $ A = \sup_{s \in S} ||a_{t,s}||. $ Letting $ U(t) = \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t) \right| $, we can bound the $ ijk $th integral in \eqref{eqint} by 
+	where $ a_{t,s} = \cov(\nabla^3_{ijk} Y(s), \nabla Y(t))\cov( \nabla Y(t))^{-1} $ and $ A = \sup_{s \in S} ||a_{t,s}||. $ and $ B = \sup_{s \in S} b_s. $ Letting $ U(t) = \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(0) \right| $, we can bound the $ ijk $th integral in \eqref{eqint} by 
 	\begin{align*}
 		\int_{U_r(0)} \mathbb{E}&\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt\\
-		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3A\left\lVert \nabla Y(t)\right\rVert}{u^2} > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt
+		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3A\left\lVert \nabla Y(t)\right\rVert}{u^2} > \frac{\eta}{2D^3}, Y(0) > u \right]  \right] \,dt\\
+		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3B|Y(0)|}{u^2} > \frac{\eta}{2D^3}, Y(0) > u \right]  \right] \,dt
 	\end{align*}
+	
+	Let $ L_t = \mathbb{E}\left( Y(0)\nabla Y(t) \right) $, then $ V(t) = \nabla^2 Y(t) -  Y(0)L_t$ is independent of $ Y(0) $ for all $ t. $ As such 
+	\begin{equation*}
+		\det\left( \nabla^2 Y(t) + L_t Y(0) \Lambda(t_0)\right) = (-1)^D\det(\Lambda(t_0))\det\left( y - \Lambda(t_0)^{-1}v\right).
+	\end{equation*}
+	
+	
 	\begin{equation*}
 		|\det(\nabla^2 Y(t))| = \left|\sum_{p \in P_D} s(p) \prod_{i =1}^D (\nabla^2 Y(t))_{ip(i)} \right| \leq \sum_{p \in P_D} \prod_{i = 1}^D  |(\nabla^2 Y(t))_{ip(i)} - a_{ip(i)}| + 
 	\end{equation*}
