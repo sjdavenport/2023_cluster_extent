@@ -400,7 +400,7 @@ In this section we will derive the asymptotic HW distribution of the size of a c
 	\begin{align}
 	\mathbb{P}&\left.\left( \sup_{t \in E} \left|  u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t  \right| >\eta\,  \Big|\Big| \mathcal{M}_{u}(0) \right)\right. \label{al:1}\\
 	&\leq \mathbb{P}\left.\left( \sup_{t \in E} \left|  u(Y(t/u) - Y(0)) -t^T\nabla Y(0) -  \frac{t^T\nabla^2Y(0)t}{2u}   \right| > \frac{\eta}{3} \, \Big|\Big| \mathcal{M}_{u}(0) \right)\right.\label{eq:firstterm}\\
-	&\hspace{0.1cm}+\mathbb{P}\left.\left( \sup_{t \in E}\left| \nabla Y(0)t\right| > \frac{\eta}{3}  \Big|\Big| \mathcal{M}_{u}(0) \right)\right. + \mathbb{P}\left( \sup_{t \in E}\left| \frac{1}{2}t^T \Lambda(0) t + \frac{1}{2}\frac{t^T\nabla^2 Y(0)t}{u} \right| > \frac{\eta}{3} \Big|\Big| \mathcal{M}_{u}(0)  \right).
+	&\hspace{0.1cm}+\mathbb{P}\left.\left( \sup_{t \in E}\left| \nabla Y(0)t\right| > \frac{\eta}{3}  \Big|\Big| \mathcal{M}_{u}(0) \right)\right. + \mathbb{P}\left( \sup_{t \in E}\left| \frac{1}{2}t^T \Lambda(0) t + \frac{1}{2}\frac{t^T\nabla^2 Y(0)t}{u} \right| > \frac{\eta}{3} \Big|\Big| \mathcal{M}_{u}(0)  \right).\label{eq:secondterms}
 	\end{align}
 	Our proof will show that each of these terms tends to zero as $ u \rightarrow \infty$. In each of the last two probabilities we can get rid of the supremum over $ E $  as it is less than or equal to the value attained at some $ t \in \mybar{B}_{\text{diam}(E)}(0)  $. For instance, taking $ h = \text{diam}(E) $,
 	\begin{equation}
@@ -533,7 +533,7 @@ This result generalizes Theorem 6.5.1 of \cite{Adler2010} to non-stationary Gaus
 
 In this work we have derived the asymptotic HW distribution for the size of a cluster above a high threshold in a unit-variance Gaussian convolution field. We hope that this will form the basis for future work on cluster size inference in Gaussian random fields and its application in neuroimaging, however, this requires considerable further work. Clustersize inference using RFT is much faster than the main alternative: permutation testing and because it makes parametric assumptions it has the potential to be more powerful when the assumptions that it makes holds. In light of the large sample sizes which are increasingly being used in practice (resulting in very large computation time when performing permutation testing to control false positive rates), with the rise of Biobank level data \citep{Alfaro2018}, developing a clustersize inference framework that solves the problems of \cite{Eklund2016} is of great interest. Our recent work, \cite{Davenport2021conv}, extended the voxelwise RFT inference framework of \cite{Worsley1992}, \cite{Worsley1996} so that it accurately controlled the FWER in fMRI. If it is possible (there are a number of challenges involved as clustersize inference makes a number of additional assumptions relative to voxelwise inference) the next step is to combine these results in order to provide valid clustersize inference.
 
-Future work could extend these results by removing the unit-variance assumption and considering more general forms of Gaussian and other types of random fields (such as $ \chi^2, T$ and $ F $) that are useful in performing inference. Many of the clustersize results that we have proved can likely be extended to these settings, following arguments in \cite{Cau1999}. The primary difficulty lies in extending the peak height distribution (derived in \cite{Cheng2015} for non-stationary Gaussian random fields) to these other types of fields.
+Future work could extend these results by removing the unit-variance assumption and considering more general forms of Gaussian and other types of random fields (such as $ \chi^2, T$ and $ F $) that are useful in performing inference. Many of the clustersize results that we have proved can likely be extended to these settings, following arguments in \cite{Cau1999}. One of the primary difficulties lies in extending the peak height distribution (derived in \cite{Cheng2015} for non-stationary Gaussian random fields) to these other types of fields.
 
 %Note that applying the Gform theorem it doesn't matter whether the peak $ t_0 $ has $ Y(t) > u $ or whether $ Y(t_0) > u $ because for small enough $ \epsilon $, on $ B_\epsilon(t_0) $,
 %\begin{equation*}
@@ -825,7 +825,7 @@ and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$
 
 \subsection{Proof of Theorem \ref{thm:flim}}\label{proof:flim}
 \begin{proof}
-	We can expand the first term \eqref{eq:firstterm} as
+	We can expand \eqref{eq:firstterm} as
 	\begin{equation}\label{eq:main1}
 	\lim_{r \rightarrow 0} \frac{\mathbb{P}\left( \sup_{t \in E} \left|u(Y(t/u) - Y(0))  - t^T\nabla Y(0) -  \frac{t^T\nabla^2Y(0)t}{2u} \right| > \frac{\eta}{3}, \mathcal{M}_u(U_r(0)), Y(0) > u \right)}{\mathbb{P}\left( \mathcal{M}(U_r(0)), Y(0) > u\right)}.
 	\end{equation}
@@ -885,8 +885,7 @@ and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$
 		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3A\left\lVert \nabla Y(t)\right\rVert}{u^2} > \frac{\eta}{2D^3}, Y(0) > u \right]  \right] \,dt\\
 		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3B|Y(0)|}{u^2} > \frac{\eta}{2D^3}, Y(0) > u \right]  \right] \,dt
 	\end{align*}
-	
-	Let $ L_t = \mathbb{E}\left( Y(0)\nabla Y(t) \right) $, then $ V(t) = \nabla^2 Y(t) -  Y(0)L_t$ is independent of $ Y(0) $ for all $ t. $ Moreover,
+	The middle term above converges to 0 as $ \epsilon $ tends to zero. The third term can be seen to be $ O(u^{D-1}e^{-u^4/2\sigma^2}) $ by arguing as in the proof of Proposition XXX. For the first term, let $ L_t = \mathbb{E}\left( Y(0)\nabla Y(t) \right) $, then $ V(t) = \nabla^2 Y(t) -  Y(0)L_t$ is independent of $ Y(0) $ for all $ t. $ Moreover,
 	\begin{equation*}
 		\det\left( \nabla^2 Y(t)\right) =\det\left( V(t) + Y(0)L_t \Lambda(t_0)\right) = (-1)^D\det(L_t)\det\left( Y(0) + L_t^{-1}V(t)\right) = 
 	\end{equation*}
@@ -916,9 +915,9 @@ and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$
 	where for each $ t, $ $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $ The final convergence step follows by Lemma XXX. Thus, from XXX, it follows that $ \mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right] $ is bounded above by
 	\begin{align*}
 		\int_{U_r(0)}\mathbb{P}\left(\frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}\right)& \mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
-		\int_{U_r(0)} \mathbb{E}\left[ \left|p_t(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(t) = 0 \right] \,dt.
+		\int_{U_r(0)} \mathbb{E}\left[ \left|p_t(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
 	\end{align*}
-	It follows, applying Lebesgue's continuity theorem, that we can bound $ \lim_{r \rightarrow 0} r^{-D}\mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right]  $ by
+	plus lower order terms.	It follows, applying Lebesgue's continuity theorem, that we can bound $ \lim_{r \rightarrow 0} r^{-D}\mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right]  $ by
 	\begin{align*}
 		\mathbb{P}\left(\frac{U(0)h^3}{u^2} > \frac{\eta}{D^3}\right) &\mathbb{E}\left[|Y(0)^D \det(\Lambda(0))| 1\left[ Y(0) > u \right]  \middle| \nabla Y(0) = 0 \right]\\
 		&+ \mathbb{E}\left[ \left|p_0(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(0) = 0 \right]
@@ -931,7 +930,7 @@ and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$
 	\begin{equation*}
 		\det(\Lambda(0))\mathbb{P}\left(\frac{U(0)h^3}{u^2} > \frac{\eta}{D^3}\right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{k-1}e^{-u^2/2\sigma^2}.
 	\end{equation*}
-	The highest order term in the denominator of  \eqref{eq:rat} is of order $ u^{k-1}e^{-u^2/2\sigma^2} $. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty. $ Moreover the ratio goes to zero because $ \mathbb{P}\left(\frac{U(0)h^3}{u^2} > \frac{\eta}{D^3}\right) \rightarrow 0 $ as $ u \rightarrow \infty. $ It follows that the first term, i.e. \eqref{eq:main1}, converges to 0. Combining this with the results for the second and the third term yields the overall result.
+	The highest order term in the denominator of  \eqref{eq:rat} is of order $ u^{k-1}e^{-u^2/2\sigma^2} $. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty. $ Moreover the ratio goes to zero because $ \mathbb{P}\left(\frac{U(0)h^3}{u^2} > \frac{\eta}{D^3}\right) \rightarrow 0 $ as $ u \rightarrow \infty. $ It follows that \eqref{eq:main1} converges to 0 and so in particular \eqref{eq:firstterm} converges to zero. Combining this with the results for the second and the third term in \eqref{eq:secondterms} yields the overall result.
 	
 	
 	\begin{equation*}
