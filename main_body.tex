@@ -283,7 +283,7 @@ At high thresholds the (scaled) distribution of the excess height of an excursio
 	The proof is essentially the same as that of \cite{Cheng2015}'s Corollary 2.4, see Section \ref{app:Chenggen} for the details.
 \end{proof}
 Using this proposition we can prove the following theorem.
-\begin{theorem}\label{lem:expdist}
+\begin{proposition}\label{lem:expdist}
 	Suppose that $ Y $ satisfies Assumption \ref{ass:tame}a and is mean zero and has unit-variance. Then given $ t_0 \in \text{int}(S) $ and $ x \geq 0$, as $ u \rightarrow \infty $,
 	\begin{equation*}
 	\mathbb{P}\left( u(Y(t_0)-u) > x || \mathcal{M}_u(t_0) \right) \conv e^{-x}.
@@ -292,7 +292,7 @@ Using this proposition we can prove the following theorem.
 	\begin{equation*}
 	\frac{Y(t_0)}{u} \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} 1.
 	\end{equation*}
-\end{theorem}
+\end{proposition}
 \begin{proof}
 	By Proposition \ref{prop:Chenggen}, as $ u \rightarrow \infty $,
 	\begin{align*}
@@ -353,7 +353,7 @@ We need to show this holds $ HW $-conditional on $ t_0 $ being a maximum. To thi
 	&\hspace{4cm}= \lim_{r \rightarrow 0}\frac{\mathbb{P}\left( \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)}{\mathbb{P}\left( \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)}\\
 	&\hspace{4cm}= \lim_{r \rightarrow 0} \frac{\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u(t_0)\right]\right]+ o(r^D)}{\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right] + o(r^D)},
 	\end{align*}
-	where we have applied Lemma \ref{lem:order} twice. The proof proceeds by bounding the numerator using \cite{Adler2007}'s Theorem 11.2.3. See Section \ref{AA:lemderiv2proof} for the full details. Note that the second result follows immediately from the first result by applying Theorem \ref{lem:expdist}.
+	where we have applied Lemma \ref{lem:order} twice. The proof proceeds by bounding the numerator using \cite{Adler2007}'s Theorem 11.2.3. See Section \ref{AA:lemderiv2proof} for the full details. Note that the second result follows immediately from the first result by applying Proposition \ref{lem:expdist}.
 \end{proof}
 
 
@@ -462,14 +462,14 @@ and let $ c_u $ be the connected component of $ C_u $ that contains the origin. 
 	\begin{equation*}
 	\mathbb{P}\left( F_{u}^{-}(\epsilon, E) \subseteq C^*_{u}(E) \subseteq F_{u}^{+}(\epsilon, E)  || \, \mathcal{M}_{u}(0)\right)
 	\end{equation*}
-	is as close to 1 as we like. Since $ F_{u}^{-}(\epsilon,E) $ is connected, on the inner event, $ F_{u}^{-}(\epsilon, E) \subseteq  c^*_{u}(E) $ if $ F_{u}^{-}(\epsilon, E) $ contains the origin which happens if and only if $ u(Y(0) - u) > \epsilon $. So the second result follows by taking the limit as $ u \rightarrow \infty$ and applying Theorem \ref{lem:expdist}.
+	is as close to 1 as we like. Since $ F_{u}^{-}(\epsilon,E) $ is connected, on the inner event, $ F_{u}^{-}(\epsilon, E) \subseteq  c^*_{u}(E) $ if $ F_{u}^{-}(\epsilon, E) $ contains the origin which happens if and only if $ u(Y(0) - u) > \epsilon $. So the second result follows by taking the limit as $ u \rightarrow \infty$ and applying Proposition \ref{lem:expdist}.
 	%	The last bit follows using the result from the set probability section of the probability notes. I.e. given $ \delta > 0 $, there exists some $ V $ such that for all $ v \geq V $ we have \mathbb{P}\left( A_u || \mathcal{M}_v(0) \right) \geq 1 - \delta and that \mathbb{P}\left( v(Y(0) - v) > \epsilon || \mathcal{M}_v(0) \right) \geq 1 - e^{-\epsilon} - \delta so the probability of the intersection is greater than e^{-\epsilon} + 2\delta which 
 \end{proof}
 
 %\begin{cor}
 %	For all $ \delta > 0 $, there exists $ V \in \mathbb{R} $ and $ H > 0 $ such that for all $ v \geq V $ and $ h \geq 0 $
 %\end{cor}
-Given $ h > 0 $, define $ E(h) = \left\lbrace t \in \mathbb{R}^D: h \geq t^T\Lambda(0)t/2 \right\rbrace $ to be a series of compact ellipsoids centred at the origin. Given $ u \in \mathbb{R} $ and $ \epsilon > 0 $, applying Theorem \ref{lem:expdist} it follows that, as $ u \rightarrow \infty $,
+Given $ h > 0 $, define $ E(h) = \left\lbrace t \in \mathbb{R}^D: h \geq t^T\Lambda(0)t/2 \right\rbrace $ to be a series of compact ellipsoids centred at the origin. Given $ u \in \mathbb{R} $ and $ \epsilon > 0 $, applying Proposition \ref{lem:expdist} it follows that, as $ u \rightarrow \infty $,
 \begin{align*}
 \mathbb{P}\left( u(Y(0) - u) + \epsilon \geq h/2 || \mathcal{M}_u(0) \right) &= \mathbb{P}\left(  u(Y(0) - u) \geq h/2 - \epsilon || \mathcal{M}_u(0) \right) \rightarrow e^{-h/2 + \epsilon}.
 \end{align*}
@@ -522,7 +522,7 @@ The volumes of $ F^{\pm}_u(\epsilon, E(h)) $ can \nt{thus} be obtained as a func
 	&\hspace{1.5cm}\leq \mathbb{P}\left( \left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \right)^{2/D} \geq x^{2/D}, A_{\epsilon} \,||\, \mathcal{M}_u(t_0) \right) +\delta_{\epsilon^{-1}}(\epsilon)\\
 	&\hspace{1.5cm}\leq \mathbb{P}\left( u(Y(0)-u) \geq x^{2/D} - \epsilon\,||\, \mathcal{M}_u(t_0) \right) + \delta_{\epsilon^{-1}}(\epsilon) \conv e^{\epsilon - x^{2/D}}  +\delta_{\epsilon^{-1}}(\epsilon)
 	\end{align*}
-	as $ u \rightarrow \infty $ by Theorem \ref{lem:expdist}. Arguing similarly it is possible to obtain a corresponding lower bound. As $ \epsilon $, $ \delta_{\epsilon^{-1}}(\epsilon) = $ which converges to 0. As such taking the limit as $ \epsilon $ tends to zero yields the result.
+	as $ u \rightarrow \infty $ by Proposition \ref{lem:expdist}. Arguing similarly it is possible to obtain a corresponding lower bound. As $ \epsilon $, $ \delta_{\epsilon^{-1}}(\epsilon) = $ which converges to 0. As such taking the limit as $ \epsilon $ tends to zero yields the result.
 	
 	%	Maybe need to worry about whether its the whole excursion set or just the largest near the origin as per the applied book. Shouldn't make a difference but the former may be more difficult to show!
 \end{proof}
@@ -727,14 +727,15 @@ Let $ V = \nabla^2 Y(t_0) + \Lambda(t_0)Y(t_0) $, then the distribution of $ V $
 &\leq \mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0  \right)\left| b_D \right|\int_u^{\infty} y^D\phi(y)  \,dy \\
 &\hspace{3cm} + \sum_{k = 0}^{D-1} \int_{\mathbb{R}^{D(D+1)/2}} \left| b_k(v) \right|p'_V(v) \,dv \int_u^{\infty} y^k \phi(y)  \,dy
 \end{align*}
-where we have expanded the determinant in terms of some polynomials $ b_k, k = 0, 1\dots, D $. The last inequality holds because $ y \geq u $ implies that $ 1\left[ \left\lVert v \right\rVert > y \eta \right] \leq 1\left[ \left\lVert v \right\rVert > u \eta \right]$ and uses the fact that $ b_D = (-1)^D\det(\Lambda(t_0))$ is a constant and doesn't depend on $ v$ as
+since $ Y(t_0) $ is independent of $ \nabla Y(T_0) $. Here we have expanded the determinant in terms of some polynomials $ b_k, k = 0, 1\dots, D $. The last inequality holds because $ y \geq u $ implies that $ 1\left[ \left\lVert v \right\rVert > y \eta \right] \leq 1\left[ \left\lVert v \right\rVert > u \eta \right]$ and uses the fact that $ b_D = (-1)^D\det(\Lambda(t_0))$ is a constant and doesn't depend on $ v$ as
 \begin{equation*}
 \det\left( v - y \Lambda(t_0)\right) = (-1)^D\det(\Lambda(t_0))\det\left( y - \Lambda(t_0)^{-1}v\right).
 \end{equation*}
 Arguing as in the proof of \cite{Adler1981} Theorem 6.3.1, we can expand the bound as
 \begin{equation}\label{eq:numexp}
-\det(\Lambda(t_0))\mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0 \right)u^{D-1}e^{-u^2/2} + O\left( u^{-1} \right) u^{D-1}e^{-u^2/2}.
+\det(\Lambda(t_0))\mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0 \right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{D-1}e^{-u^2/2} + O\left( u^{-1} \right) u^{D-1}e^{-u^2/2}.
 \end{equation}
+% See RFT notes Section 6.3 for the integration! useful results
 % TODO Dan seems to say it should be O(u^-2) using some argument that the expection of the u^{-1} term cancels out. Need to check this.
 %V integrates out as the moments of V are finite wrt p_V'
 Once more arguing as in the proof of \cite{Adler1981} Theorem 6.3.1, we can write  
@@ -885,10 +886,52 @@ and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$
 		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3B|Y(0)|}{u^2} > \frac{\eta}{2D^3}, Y(0) > u \right]  \right] \,dt
 	\end{align*}
 	
-	Let $ L_t = \mathbb{E}\left( Y(0)\nabla Y(t) \right) $, then $ V(t) = \nabla^2 Y(t) -  Y(0)L_t$ is independent of $ Y(0) $ for all $ t. $ As such 
+	Let $ L_t = \mathbb{E}\left( Y(0)\nabla Y(t) \right) $, then $ V(t) = \nabla^2 Y(t) -  Y(0)L_t$ is independent of $ Y(0) $ for all $ t. $ Moreover,
 	\begin{equation*}
-		\det\left( \nabla^2 Y(t) + L_t Y(0) \Lambda(t_0)\right) = (-1)^D\det(\Lambda(t_0))\det\left( y - \Lambda(t_0)^{-1}v\right).
+		\det\left( \nabla^2 Y(t)\right) =\det\left( V(t) + Y(0)L_t \Lambda(t_0)\right) = (-1)^D\det(L_t)\det\left( Y(0) + L_t^{-1}V(t)\right) = 
 	\end{equation*}
+	
+	As such we can write 
+	\begin{align*}
+		\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt = \\
+		\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|\det(L_t)\det\left( Y(0) + L_t^{-1}V(t)\right) \right|1\left[ \frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt
+ 	\end{align*}
+ 	The leading term of this is
+ 	\begin{align*}
+ 	\int_{U_r(0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ \frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt\\
+ 	&=\int_{U_r(0)} \mathbb{P}\left(\frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}\right)\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \right] \,dt
+ 	\end{align*}
+ 	By Lemma XXX, as $ \epsilon \rightarrow 0, $
+ 	$$\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \right] \rightarrow \mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle| \nabla Y(t) = 0 \right] $$. As such by the Dominated Convergence Theorem, the leading term converges to 
+ 	\begin{equation*}
+ 		\int_{U_r(0)} \mathbb{P}\left(\frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}\right)\mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle| \nabla Y(t) = 0 \right]  \,dt
+ 	\end{equation*}
+ 	as $ \epsilon $ tends to 0. We can write the lower order terms as 
+ 	\begin{align*}
+ 		\int_{U_r(0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(0)) \right|1\left[ \frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt\\
+ 		&\leq\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(0)) \right|1\left[ Y(0) > u \right]  \right] \,dt\\
+ 		& \underset{\epsilon \rightarrow 0}{\longrightarrow}
+ 		\int_{U_r(0)} \mathbb{E}\left[ \left|p_t(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(t) = 0 \right] \,dt
+ 	\end{align*}
+	where for each $ t, $ $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $ The final convergence step follows by Lemma XXX. Thus, from XXX, it follows that $ \mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right] $ is bounded above by
+	\begin{align*}
+		\int_{U_r(0)}\mathbb{P}\left(\frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}\right)& \mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
+		\int_{U_r(0)} \mathbb{E}\left[ \left|p_t(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(t) = 0 \right] \,dt.
+	\end{align*}
+	It follows, applying Lebesgue's continuity theorem, that we can bound $ \lim_{r \rightarrow 0} r^{-D}\mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right]  $ by
+	\begin{align*}
+		\mathbb{P}\left(\frac{U(0)h^3}{u^2} > \frac{\eta}{D^3}\right) &\mathbb{E}\left[|Y(0)^D \det(\Lambda(0))| 1\left[ Y(0) > u \right]  \middle| \nabla Y(0) = 0 \right]\\
+		&+ \mathbb{E}\left[ \left|p_0(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(0) = 0 \right]
+	\end{align*}
+	since $ L_0 = \mathbb{E}\left(Y(0)\nabla Y(0)\right) = -\Lambda(0) $. Arguing as in the proof of XXX, the second term bounded above by a polynomial in $u$ of degree $ D-2$. As such the first term dominates. Now, since $ Y(0) $ is independent of $ \nabla Y(0), $ it follows that
+	\begin{equation*}
+		\mathbb{E}\left[|Y(0)^D | 1\left[ Y(0) > u \right]  \middle| \nabla Y(0) = 0 \right] = 	\mathbb{E}\left[|Y(0)^D | 1\left[ Y(0) > u \right] \right] \int_{u}^{\infty} y^D \phi(y) \,dy.
+	\end{equation*}
+	and so the highest order term in the numerator is
+	\begin{equation*}
+		\det(\Lambda(0))\mathbb{P}\left(\frac{U(0)h^3}{u^2} > \frac{\eta}{D^3}\right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{k-1}e^{-u^2/2\sigma^2}.
+	\end{equation*}
+	The highest order term in the denominator of  \eqref{eq:rat} is of order $ u^{k-1}e^{-u^2/2\sigma^2} $. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty. $ Moreover the ratio goes to zero because $ \mathbb{P}\left(\frac{U(0)h^3}{u^2} > \frac{\eta}{D^3}\right) \rightarrow 0 $ as $ u \rightarrow \infty. $ It follows that the first term, i.e. \eqref{eq:main1}, converges to 0. Combining this with the results for the second and the third term yields the overall result.
 	
 	
 	\begin{equation*}
@@ -949,6 +992,5 @@ and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$
 \end{proof}
 % TODO note could bound as in the proof of Prop 2.10 to get rid of the Z term. Might give a shorter proof. 
 
-
 \section{Acknowledgments}
-I am immensely grateful to Robert J. Adler, Dan Cheng, Fabian Telschow, Thomas E. Nichols, and  Armin Schwartzman for helpful discussions on Random Field Theory.
+I am immensely grateful to Dan Cheng, Armin Schwartzman, Fabian Telschow, Thomas E. Nichols, and Robert J. Adler for helpful discussions on Random Field Theory.
