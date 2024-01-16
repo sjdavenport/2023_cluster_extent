@@ -386,7 +386,9 @@ Because the derivative is zero at the maximum, we have the following result (not
 Propositions \ref{prop:deriv2} and \ref{prop:deriv1} are important because they allow us to understand how the field behaves HW conditional on there being a peak at a given point of a given height.
 
 \section{Asymptotic distribution of the size of a cluster above a threshold}\label{S:Gform}
-In this section we will derive the asymptotic HW distribution of the size of a cluster above a threshold in a mean-zero unit-variance Gaussian convolution field. To do so we require the following functional limit theorem which is proved using the results and ideas of the previous section.
+In this section we will establish our main results. In particular we shall derive asymptotic HW distributions for the extent and volume of a cluster above a threshold in a mean-zero unit-variance Gaussian convolution field.
+\subsection{Functional limit theorem for the exceedance}
+In order to proceed we require the following functional limit theorem which is established by using the approach of Section XXX and leveraging Theorems XXX and XXX.
 % TODO mention the model field here and its use in other papers!
 % TODO check if you need both Y and Y/sigma to satisfy Assumption 1 rather than just one of them!
 \begin{theorem}\label{thm:flim}
@@ -412,12 +414,12 @@ In this section we will derive the asymptotic HW distribution of the size of a c
 	
 	Showing that the first term converges to zero is more difficult but can be shown using similar arguments. In this case, unlike for the second two terms, it is not possible to remove the supremum from the integral as easily. Instead we Taylor expand the kernel, allowing us to taking the supremum of the kernel. See Section \ref{proof:flim} for details.
 \end{proof}
-We are now is a position to prove our main results. To do so, let us first define the excursion set
+\subsection{Asymptotic cluster extent distribution}
+Let us define the excursion set
 \begin{equation*}
 C_u = \left\lbrace t \in S: Y(t) > u  \right\rbrace,
 \end{equation*}
-and let $ c_u $ be the connected component of $ C_u $ that contains the origin. We will show that $ \lambda(c_u) $ is asymptotically exponential in nature, where $ \lambda $ is the Lebesgue measure on $ \mathbb{R}^D $. To do so we will use the results of the previous section to bound $ c_u $ with an inner and an outer elliptic paraboloid whose volumes are a function of the scaled height above the threshold. This idea was used in \cite{Wilson1988} and \cite{Cau1999} to obtain clustersize distributions under stationarity. Scaling space, we obtain the following.
-
+and let $ c_u $ be the connected component of $ C_u $ that contains the origin. In this section we will show that $ \lambda(c_u) $ is asymptotically exponential in nature, where $ \lambda $ is the Lebesgue measure on $ \mathbb{R}^D $. To do so we will use the results of the previous section to bound $ c_u $ with an inner and an outer elliptic paraboloid whose volumes are a function of the scaled height above the threshold. Under the assumption of stationarity, this bounding approach was used in \cite{Wilson1988} and \cite{Cau1999} to obtain their results on cluster size distributions. Scaling space, we obtain the following.
 \begin{theorem}\label{thm:Cvbound}
 	Let $ (Y, X, \mathcal{V}, K) $ be a unit-variance Gaussian convolution field on $ S \subset \mathbb{R}^D $ with $ C^3 $ kernel $ K $ that satisfies Assumption \ref{ass:tame}, and assume (without loss of generality, shifting $ S $ if necessary) that $ 0 \in \text{int}(S) $.  Given $ \epsilon > 0 $, and bounded $ E \subset \mathbb{R}^D $ which contains the origin. For $ u \in \mathbb{R} $, define the sets
 	\begin{equation*}
@@ -487,9 +489,9 @@ that contains the origin, lies within $ E(h/2) $ and so completely within $ E(h)
 \end{equation*}
 As such,
 \begin{equation}\label{eq:finprob}
-\lim_{u \rightarrow \infty} \mathbb{P}\left( \lambda(F_{u}^{-}(\epsilon, E(h))) \subset \lambda(c_u)u^D \subset \lambda(F_{u}^{+}(\epsilon, E(h))) || \mathcal{M}_u(0)\right) \geq 1 - \delta_h(\epsilon).
+\lim_{u \rightarrow \infty} \mathbb{P}\left( \lambda(F_{u}^{-}(\epsilon, E(h))) \leq \lambda(c_u)u^D \leq \lambda(F_{u}^{+}(\epsilon, E(h))) || \mathcal{M}_u(0)\right) \geq 1 - \delta_h(\epsilon).
 \end{equation}
-The volumes of $ F^{\pm}_u(\epsilon, E(h)) $ can \nt{thus} be obtained as a function of $ u(Y(0) - u) $ which has an asymptotic exponential HW distribution. This leads to the following theorem.
+It is possible to express $ \lambda(F^{\pm}_u(\epsilon, E(h))) $ as a function of $ u(Y(0) - u) $ which has an asymptotic exponential HW distribution. This leads to the following theorem.
 
 %TODO INCLUDE A IMAGE OF BOUNDS THE excursion set by the paraboloids. 1 in 1D and 1 in 2D.
 
@@ -529,11 +531,30 @@ The volumes of $ F^{\pm}_u(\epsilon, E(h)) $ can \nt{thus} be obtained as a func
 
 This result generalizes Theorem 6.5.1 of \cite{Adler2010} to non-stationary Gaussian random fields. Taking $ \Lambda $ to be constant throughout $ S $ and applying Theorem \ref{thm:33} we recover the stationary result.
 
+\subsection{Asymptotic cluster volume distribution}
+
+We can ensure with high probability that 
+
+
+
+\begin{align*}
+	\epsilon &> \left| u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t  \right| = \left| u(Y(t/u) - u) + u^2 - uY(0)) + \frac{1}{2}t^T\Lambda(0) t  \right| \\
+	&> \left| u(Y(t/u) - u\right| - \left| u(Y(0) - u) - \frac{1}{2}t^T\Lambda(0)t\right|
+\end{align*}
+This in particular implies that 
+\begin{equation*}
+	 \left| u(Y(t/u) - u)\right| < \epsilon + u|Y(0)| + \left| u(Y(0) - u) - \frac{1}{2}t^T\Lambda(0)t\right|.
+\end{equation*}
+Now,
+\begin{equation*}
+	\left|\int_{c_u(E)} u Y(t/u) \,dt \right|\leq \int_{c_u(E)}\left| u Y(t/u) \right|\,dt \leq \int_{c_u(E)}\epsilon + u|Y(0)| + \frac{1}{2}t^T\Lambda(0)t\,dt 
+\end{equation*}
+
 \section{Discussion}\label{S:discussion}
 
 In this work we have derived the asymptotic HW distribution for the size of a cluster above a high threshold in a unit-variance Gaussian convolution field. We hope that this will form the basis for future work on cluster size inference in Gaussian random fields and its application in neuroimaging, however, this requires considerable further work. Clustersize inference using RFT is much faster than the main alternative: permutation testing and because it makes parametric assumptions it has the potential to be more powerful when the assumptions that it makes holds. In light of the large sample sizes which are increasingly being used in practice (resulting in very large computation time when performing permutation testing to control false positive rates), with the rise of Biobank level data \citep{Alfaro2018}, developing a clustersize inference framework that solves the problems of \cite{Eklund2016} is of great interest. Our recent work, \cite{Davenport2021conv}, extended the voxelwise RFT inference framework of \cite{Worsley1992}, \cite{Worsley1996} so that it accurately controlled the FWER in fMRI. If it is possible (there are a number of challenges involved as clustersize inference makes a number of additional assumptions relative to voxelwise inference) the next step is to combine these results in order to provide valid clustersize inference.
 
-Future work could extend these results by removing the unit-variance assumption and considering more general forms of Gaussian and other types of random fields (such as $ \chi^2, T$ and $ F $) that are useful in performing inference. Many of the clustersize results that we have proved can likely be extended to these settings, following arguments in \cite{Cau1999}. One of the primary difficulties lies in extending the peak height distribution (derived in \cite{Cheng2015} for non-stationary Gaussian random fields) to these other types of fields.
+Future work could extend these results by removing the unit-variance assumption and considering more other types of random fields (such as $ \chi^2, T$ and $ F $). It may possible to extend our results to these settings, following arguments in \cite{Cau1999}. The primary difficulties lies in extending the peak height distribution (derived in \cite{Cheng2015} for non-stationary Gaussian random fields) to these other types of fields. Doing so is not trivial because it requires extending Lemma XXX of \cite{Cheng2015a} to non-Gaussian fields. The proof of that lemma relies strongly on the assumption of Gaussianity in order to obtain the conditional distributions. 
 
 %Note that applying the Gform theorem it doesn't matter whether the peak $ t_0 $ has $ Y(t) > u $ or whether $ Y(t_0) > u $ because for small enough $ \epsilon $, on $ B_\epsilon(t_0) $,
 %\begin{equation*}
@@ -879,7 +900,7 @@ and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$
 	\begin{equation*}
 		 \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| \leq \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t) \right| + A\left\lVert \nabla Y(t)\right\rVert + B |Y(0)|
 	\end{equation*}
-	where $ a_{t,s} = \cov(\nabla^3_{ijk} Y(s), \nabla Y(t))\cov( \nabla Y(t))^{-1} $ and $ A = \sup_{s \in S} ||a_{t,s}||. $ and $ B = \sup_{s \in S} b_s. $ Letting $ U(t) = \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(0) \right| $, we can bound the $ ijk $th integral in \eqref{eqint} by 
+	where $ a_{t,s} = \cov(\nabla^3_{ijk} Y(s), \nabla Y(t))\cov( \nabla Y(t))^{-1} $ and $ A = \sup_{s \in S} ||a_{t,s}|| $ and $ B = \sup_{s \in S} b_s. $ Letting $ U(t) = \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(0) \right| $, we can bound the $ ijk $th integral in \eqref{eqint} by 
 	\begin{align*}
 		\int_{U_r(0)} \mathbb{E}&\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt\\
 		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3A\left\lVert \nabla Y(t)\right\rVert}{u^2} > \frac{\eta}{2D^3}, Y(0) > u \right]  \right] \,dt\\
@@ -901,7 +922,7 @@ and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$
  	&=\int_{U_r(0)} \mathbb{P}\left(\frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}\right)\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \right] \,dt
  	\end{align*}
  	By Lemma XXX, as $ \epsilon \rightarrow 0, $
- 	$$\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \right] \rightarrow \mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle| \nabla Y(t) = 0 \right] $$. As such by the Dominated Convergence Theorem, the leading term converges to 
+ 	$$\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \right] \rightarrow \mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle| \nabla Y(t) = 0 \right]. $$ As such by the Dominated Convergence Theorem, the leading term converges to 
  	\begin{equation*}
  		\int_{U_r(0)} \mathbb{P}\left(\frac{U(t)h^3}{u^2} > \frac{\eta}{D^3}\right)\mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle| \nabla Y(t) = 0 \right]  \,dt
  	\end{equation*}
@@ -930,64 +951,64 @@ and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$
 	\begin{equation*}
 		\det(\Lambda(0))\mathbb{P}\left(\frac{U(0)h^3}{u^2} > \frac{\eta}{D^3}\right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{k-1}e^{-u^2/2\sigma^2}.
 	\end{equation*}
-	The highest order term in the denominator of  \eqref{eq:rat} is of order $ u^{k-1}e^{-u^2/2\sigma^2} $. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty. $ Moreover the ratio goes to zero because $ \mathbb{P}\left(\frac{U(0)h^3}{u^2} > \frac{\eta}{D^3}\right) \rightarrow 0 $ as $ u \rightarrow \infty. $ It follows that \eqref{eq:main1} converges to 0 and so in particular \eqref{eq:firstterm} converges to zero. Combining this with the results for the second and the third term in \eqref{eq:secondterms} yields the overall result.
-	
-	
-	\begin{equation*}
-		|\det(\nabla^2 Y(t))| = \left|\sum_{p \in P_D} s(p) \prod_{i =1}^D (\nabla^2 Y(t))_{ip(i)} \right| \leq \sum_{p \in P_D} \prod_{i = 1}^D  |(\nabla^2 Y(t))_{ip(i)} - a_{ip(i)}| + 
-	\end{equation*}
-	
-	Arguing as in the proof of Proposition \ref{prop:deriv1} the second term is equal to zero for small enough $ \epsilon$ and so can be ignored. The terms inside the first integral satisfy the conditions of Lemma \ref{lem:adlerconv} and so as $ \epsilon \rightarrow 0 $ this converges to 
-	\begin{align*}
-	\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| \det(\nabla^2Y(t)) \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt
-	\end{align*}
-	Let $ V(t) =  $ 
-	
-	Letting $ d_t = \mathbb{V}^{-1}\left(\cov(\mathbb{V}(\nabla^2 Y(t)), Y(0))\right) $ then rerunning the above argument but first expanding $ \det(\nabla^2Y(t)) $ in a similar fashion to XXX we can bound \eqref{eqint} by:
-	\begin{align}\label{al1}
-		&\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| d_tY(0)^D\right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt\\
-		&\quad+
-		\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| \sum_{d = 0}^{D-1} b_{k,t}(\nabla^2 Y(t))Y(0)^{d}\right| \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt
-	\end{align}
-	
-	The terms within the conditional expectation of \eqref{al1} are independent of $ \nabla  Y(t) $ and so we can write \eqref{al1} as 
-	\begin{equation}
-		\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| d_tY(0)^D \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \right]p_{\nabla Y(t)}(0) \, dt
-	\end{equation}
-	
-	As $ t \rightarrow 0, $ 
-	\begin{align}
-		&\left| d_tY(0)^D \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \\
-		&\quad\quad\rightarrow \det(\Lambda(0))Y(0)^D 1\left[ \frac{ \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,0}\nabla Y(0) \right|h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right].
-	\end{align}
-	By the dominated convergence theorem, using $ (\sup_t d_t) Y(0)^D $ as a dominating function, it follows that the function $ t\mapsto \mathbb{E}\left[ \left| d_tY(0)^D \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \right] $ is continuous at $ t = 0. $ In the limit as $ r \rightarrow 0 $ it thus follows, by Lebesgue's continuity theorem, that
-	\begin{equation}
-		\lim_{r \rightarrow 0}r^{-D} \sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| d_tY(0)^D\right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt
-	\end{equation}
-	is equal to 
-	\begin{equation}
-		\sum_{l \in \mathcal{V}} \mathbb{E}\left[ \left| d_tY(0)^D\right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \right]p_{\nabla Y(t)}(0)
-	\end{equation}
-	
-	
-	
-	\begin{equation*}
-	\lim_{r \rightarrow 0}r^{-D}\mathbb{E}\left[ \mu(U_r(0))1[A_u']\right]
-	\end{equation*}
-	is bounded above by 
-	\begin{align*}
-	\sum_{l \in \mathcal{V}}\mathbb{E}\left[ \left| \det(\nabla^2Y(0)) \right| 1\left[ Mu^{-2}\left| X(l) \right| > \frac{\eta}{3\left| \mathcal{V} \right|}, Y(0) > u \right] \middle| \nabla Y(0) = 0 \right]p_{\nabla Y(0)}(0) \, dt.
-	\end{align*}
-	For each $ 1 \leq i,j,k \leq D $, let $ V = \nabla^2 Y(t_0) + \Lambda(t_0)Y(t_0) $ and $ W = \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s}Y(0)\right|$ where $ a_{s} =  \cov(Y(0), \nabla^3_{ijk} Y(s))$ for each $ s \in S $. $ Y(0) $ is independent of $ V $ and $ W $ and so, arguing as in the proof of Proposition \ref{prop:deriv2}, we can bound the leading term of the $ l $th expectation by 
-	\begin{align*}
-	\int_{u}^{\infty} y^D \phi(y) \int_{\mathbb{R}^{D(D+1)/2}}\left( 1\left[ M\left| w \right| > \frac{\eta u^{2}}{6\left| \mathcal{V} \right|}\right]  + 1\left[ M\left|a_l y\right| > \frac{\eta u^{2}}{6\left| \mathcal{V} \right|} \right] \right) \left| b_D \right| p'_{V, W}(v, w) \,dw\, dv\,dy
-	\end{align*}
-	where $ p'_{V, W} $ is the joint pdf of $ V $ and $ W $ conditional on $ \nabla Y(0) = 0 $. For sufficiently large $ u $ (so that $ \frac{\eta u^{2}}{6M\left| \mathcal{V} \right|\left| a_l \right|} > u $), this can be written as 
-	\begin{align*}
-	&\det(\Lambda(t_0))\mathbb{P}\left( M\left| W \right| > \frac{\eta u^{2}}{6\left| \mathcal{V} \right|}\middle| \nabla Y(t_0) = 0 \right)u^{D-1}e^{-u^2} \\
-	&\hspace{5cm}+ \det(\Lambda(t_0))\left( \frac{\eta u^2}{6\left| \mathcal{V} \right|Ma_l} \right)^{D-1}e^{\frac{-\eta^2u^4}{72\left| \mathcal{V} \right|^2M^2a_l^2}}.
-	\end{align*}
-	Expressing the denominator of \eqref{eq:rat} as in the proof of Proposition \ref{prop:deriv2} and taking the limit as $ u \rightarrow 0 $ it follows that the first term, i.e. \eqref{eq:main1}, converges to 0. Combining this with the results for the second and the third term yields the overall result.
+	The highest order term in the denominator of  \eqref{eq:rat} is of order $ u^{k-1}e^{-u^2/2\sigma^2} $. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty. $ Considering on the highest order term of the numerator then, it follows that \eqref{eq:rat} goes to zero as $ u \rightarrow \infty $ because $ \mathbb{P}\left(\frac{U(0)h^3}{u^2} > \frac{\eta}{D^3}\right) \rightarrow 0 $ converges to 0. It follows that \eqref{eq:main1} converges to 0 and so in particular \eqref{eq:firstterm} converges to zero. Combining this with the results for the second and the third term in \eqref{eq:secondterms} yields the overall result.
+%	
+%	
+%	\begin{equation*}
+%		|\det(\nabla^2 Y(t))| = \left|\sum_{p \in P_D} s(p) \prod_{i =1}^D (\nabla^2 Y(t))_{ip(i)} \right| \leq \sum_{p \in P_D} \prod_{i = 1}^D  |(\nabla^2 Y(t))_{ip(i)} - a_{ip(i)}| + 
+%	\end{equation*}
+%	
+%	Arguing as in the proof of Proposition \ref{prop:deriv1} the second term is equal to zero for small enough $ \epsilon$ and so can be ignored. The terms inside the first integral satisfy the conditions of Lemma \ref{lem:adlerconv} and so as $ \epsilon \rightarrow 0 $ this converges to 
+%	\begin{align*}
+%	\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| \det(\nabla^2Y(t)) \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt
+%	\end{align*}
+%	Let $ V(t) =  $ 
+%	
+%	Letting $ d_t = \mathbb{V}^{-1}\left(\cov(\mathbb{V}(\nabla^2 Y(t)), Y(0))\right) $ then rerunning the above argument but first expanding $ \det(\nabla^2Y(t)) $ in a similar fashion to XXX we can bound \eqref{eqint} by:
+%	\begin{align}\label{al1}
+%		&\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| d_tY(0)^D\right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt\\
+%		&\quad+
+%		\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| \sum_{d = 0}^{D-1} b_{k,t}(\nabla^2 Y(t))Y(0)^{d}\right| \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt
+%	\end{align}
+%	
+%	The terms within the conditional expectation of \eqref{al1} are independent of $ \nabla  Y(t) $ and so we can write \eqref{al1} as 
+%	\begin{equation}
+%		\sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| d_tY(0)^D \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \right]p_{\nabla Y(t)}(0) \, dt
+%	\end{equation}
+%	
+%	As $ t \rightarrow 0, $ 
+%	\begin{align}
+%		&\left| d_tY(0)^D \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \\
+%		&\quad\quad\rightarrow \det(\Lambda(0))Y(0)^D 1\left[ \frac{ \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,0}\nabla Y(0) \right|h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right].
+%	\end{align}
+%	By the dominated convergence theorem, using $ (\sup_t d_t) Y(0)^D $ as a dominating function, it follows that the function $ t\mapsto \mathbb{E}\left[ \left| d_tY(0)^D \right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \right] $ is continuous at $ t = 0. $ In the limit as $ r \rightarrow 0 $ it thus follows, by Lebesgue's continuity theorem, that
+%	\begin{equation}
+%		\lim_{r \rightarrow 0}r^{-D} \sum_{l \in \mathcal{V}}\int_{U_r(0)} \mathbb{E}\left[ \left| d_tY(0)^D\right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \, dt
+%	\end{equation}
+%	is equal to 
+%	\begin{equation}
+%		\sum_{l \in \mathcal{V}} \mathbb{E}\left[ \left| d_tY(0)^D\right| 1\left[ \frac{U(t)h^3}{u^2}  > \frac{\eta}{D^3}, Y(0) > u \right] \right]p_{\nabla Y(t)}(0)
+%	\end{equation}
+%	
+%	
+%	
+%	\begin{equation*}
+%	\lim_{r \rightarrow 0}r^{-D}\mathbb{E}\left[ \mu(U_r(0))1[A_u']\right]
+%	\end{equation*}
+%	is bounded above by 
+%	\begin{align*}
+%	\sum_{l \in \mathcal{V}}\mathbb{E}\left[ \left| \det(\nabla^2Y(0)) \right| 1\left[ Mu^{-2}\left| X(l) \right| > \frac{\eta}{3\left| \mathcal{V} \right|}, Y(0) > u \right] \middle| \nabla Y(0) = 0 \right]p_{\nabla Y(0)}(0) \, dt.
+%	\end{align*}
+%	For each $ 1 \leq i,j,k \leq D $, let $ V = \nabla^2 Y(t_0) + \Lambda(t_0)Y(t_0) $ and $ W = \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s}Y(0)\right|$ where $ a_{s} =  \cov(Y(0), \nabla^3_{ijk} Y(s))$ for each $ s \in S $. $ Y(0) $ is independent of $ V $ and $ W $ and so, arguing as in the proof of Proposition \ref{prop:deriv2}, we can bound the leading term of the $ l $th expectation by 
+%	\begin{align*}
+%	\int_{u}^{\infty} y^D \phi(y) \int_{\mathbb{R}^{D(D+1)/2}}\left( 1\left[ M\left| w \right| > \frac{\eta u^{2}}{6\left| \mathcal{V} \right|}\right]  + 1\left[ M\left|a_l y\right| > \frac{\eta u^{2}}{6\left| \mathcal{V} \right|} \right] \right) \left| b_D \right| p'_{V, W}(v, w) \,dw\, dv\,dy
+%	\end{align*}
+%	where $ p'_{V, W} $ is the joint pdf of $ V $ and $ W $ conditional on $ \nabla Y(0) = 0 $. For sufficiently large $ u $ (so that $ \frac{\eta u^{2}}{6M\left| \mathcal{V} \right|\left| a_l \right|} > u $), this can be written as 
+%	\begin{align*}
+%	&\det(\Lambda(t_0))\mathbb{P}\left( M\left| W \right| > \frac{\eta u^{2}}{6\left| \mathcal{V} \right|}\middle| \nabla Y(t_0) = 0 \right)u^{D-1}e^{-u^2} \\
+%	&\hspace{5cm}+ \det(\Lambda(t_0))\left( \frac{\eta u^2}{6\left| \mathcal{V} \right|Ma_l} \right)^{D-1}e^{\frac{-\eta^2u^4}{72\left| \mathcal{V} \right|^2M^2a_l^2}}.
+%	\end{align*}
+%	Expressing the denominator of \eqref{eq:rat} as in the proof of Proposition \ref{prop:deriv2} and taking the limit as $ u \rightarrow 0 $ it follows that the first term, i.e. \eqref{eq:main1}, converges to 0. Combining this with the results for the second and the third term yields the overall result.
 \end{proof}
 % TODO note could bound as in the proof of Prop 2.10 to get rid of the Z term. Might give a shorter proof. 
 
