@@ -12,17 +12,32 @@ Me:
 	year={2021}
 }
 
-@article{RFTtoolbox,
+@software{RFTtoolbox,
 author = {Davenport, Samuel and Telschow, Fabian},
-year = {2023},
-title = {{RFTtoolbox}},
-url = {https://github.com/sjdavenport/RFTtoolbox}
+year = {2024},
+title = {{RFTtoolbox matlab package}},
+url = {https://github.com/sjdavenport/RFTtoolbox},
+version = {0.20.2},
+}
+
+@software{StatBrainz,
+	author = {Davenport, Samuel},
+	year = {2024},
+	title = {{StatBrainz matlab toolbox}},
+	url = {https://github.com/sjdavenport/StatBrainz}
+}
+
+@software{matperm,
+	author = {Davenport, Samuel},
+	year = {2024},
+	title = {{matPerm matlab toolbox}},
+	url = {https://github.com/sjdavenport/matPerm}
 }
 
 @article{pyperm,
 author = {Davenport, Samuel},
-year = {2023},
-title = {{pyperm}},
+year = {2024},
+title = {{pyperm python package}},
 url = {https://github.com/sjdavenport/pyperm}
 }
 
@@ -64,9 +79,8 @@ url = {https://github.com/sjdavenport/pyperm}
 	author = {Davenport, Samuel and Nichols, Thomas E.},
 	title = {The expected behaviour of random fields in high dimensions: contradictions in the results of [1]},
 	year = {2022},
-	journal = {Magnetic Resonance Imaging}
+	journal = {MRI}
 }
-
 
 
 @article{Davenport2020,
@@ -159,7 +173,7 @@ Adler:
 	author = {Adler, Robert J.},
 	title = {{The Geometry of Random Fields}},
 	year = {1981},
-	publisher = {Society for Industrial and Applied Mathematics}
+	publisher = {SIAM}
 }
 
 @book{Adler2007,
@@ -456,7 +470,7 @@ Adler:
 }
 
 Chumbley:
-@article{Chumbley2009b,
+@article{Chumbley2009,
 	title={False discovery rate revisited: {FDR} and topological inference using {G}aussian random fields},
 	author={Chumbley, Justin and Friston, Karl},
 	journal={Neuroimage},
@@ -548,36 +562,6 @@ Chumbley:
 	publisher={Institute of Mathematical Statistics}
 }
 
-Eklund:
-@article{Eklund2012,
-	title={Does parametric fMRI analysis with SPM yield valid results?—An empirical study of 1484 rest datasets},
-	author={Eklund, Anders and Andersson, Mats and Josephson, Camilla and Johannesson, Magnus and Knutsson, Hans},
-	journal={NeuroImage},
-	volume={61},
-	number={3},
-	pages={565--578},
-	year={2012},
-	publisher={Elsevier}
-}
-
-@article{Eklund2015,
-	title={Can parametric statistical methods be trusted for fMRI based group studies?},
-	author={Eklund, Anders and Nichols, Thomas and Knutsson, Hans},
-	journal={arXiv preprint arXiv:1511.01863},
-	year={2015}
-}
-
-@article{Eklund2016,
-	title={Cluster failure: Why fMRI inferences for spatial extent have inflated false-positive rates},
-	author={Eklund, Anders and Nichols, Thomas E and Knutsson, Hans},
-	journal={Proceedings of the national academy of sciences},
-	volume={113},
-	number={28},
-	pages={7900--7905},
-	year={2016},
-	publisher={National Acad Sciences}
-}
-
 @article{Elizarov1985,
 	title={On the variance of the number of stationary points of a homogeneous Gaussian field},
 	author={Elizarov, AI},
@@ -621,18 +605,6 @@ Friston:
 	publisher={JSTOR}
 }
 
-Hayasaka:
-@article{Hayasaka2007,
-	title={Power and sample size calculation for neuroimaging studies by non-central random field theory},
-	author={Hayasaka, Satoru and Peiffer, Ann M and Hugenschmidt, Christina E and Laurienti, Paul J},
-	journal={NeuroImage},
-	volume={37},
-	number={3},
-	pages={721--730},
-	year={2007},
-	publisher={Elsevier}
-}
-
 @article{Kac1959,
 	title={Large excursions of Gaussian processes},
 	author={Kac, Mark and Slepian, David},
@@ -642,6 +614,17 @@ Hayasaka:
 	pages={1215--1228},
 	year={1959},
 	publisher={JSTOR}
+}
+
+@article{Kiebel1999,
+	title={Robust smoothness estimation in statistical parametric maps using standardized residuals from the general linear model},
+	author={Kiebel, Stefan J and others},
+	journal={Neuroimage},
+	volume={10},
+	number={6},
+	pages={756--766},
+	year={1999},
+	publisher={Elsevier}
 }
 
 @article{Landau1970,
@@ -689,14 +672,10 @@ Lindgren
 }
 
 @article{Lohmann2018,
-	title={LISA improves statistical analysis for fMRI},
-	author={Lohmann, Gabriele and Stelzer, Johannes and Lacosse, Eric and Kumar, Vinod J and Mueller, Karsten and Kuehn, Esther and Grodd, Wolfgang and Scheffler, Klaus},
-	journal={Nature communications},
-	volume={9},
-	number={1},
-	pages={1--9},
-	year={2018},
-	publisher={Nature Publishing Group}
+	title={{LISA} improves statistical analysis for f{MRI}},
+	author={Lohmann, Gabriele and others},
+	journal={Nature comms},
+	year={2018}
 }
 
 @article{Longuet1952,
@@ -731,8 +710,9 @@ Lindgren
 }
 
 @article{Nardi2008,
-  title={The distribution of maxima of approximately Gaussian random fields},
+  title={The distribution of maxima of approximately {G}aussian random fields},
   author={Nardi, Yuval and Siegmund, David O and Yakir, Benjamin},
+  journal={Annals of Statistics},
   year={2008}
 }
 
@@ -804,8 +784,8 @@ Lindgren
 }
 
 @article{Ostwald2021,
-	title={Random field theory-based p-values: A review of the SPM implementation},
-	author={Ostwald, Dirk and Schneider, Sebastian and Bruckner, Rasmus and Horvath, Lilla},
+	title={Random field theory-based p-values: A review of the {SPM} implementation},
+	author={Ostwald, Dirk and others},
 	journal={arXiv preprint arXiv:1808.04075},
 	year={2021}
 }
@@ -940,12 +920,8 @@ Taylor:
 @article{Taylor2006,
 	title={A {G}aussian {K}inematic {F}ormula},
 	author={Taylor, Jonathan E and others},
-	journal={The Annals of Probability},
-	volume={34},
-	number={1},
-	pages={122--158},
-	year={2006},
-	publisher={Institute of Mathematical Statistics}
+	journal={Ann. Prob},
+	year={2006}
 }
 
 @article{Taylor2007,
@@ -962,7 +938,7 @@ Taylor:
 @article{Taylor2007b,
 	title={Detecting sparse signals in random fields, with an application to brain mapping},
 	author={Taylor, Jonathan E and Worsley, Keith J},
-	journal={Journal of the American Statistical Association},
+	journal={JASA},
 	volume={102},
 	number={479},
 	pages={913--928},
@@ -991,36 +967,24 @@ Taylor:
 }
 
 @article{TelschowHPE,
-	author = {{T}elschow, Fabian and {S}chwartzman, Armin and {C}heng, Dan and
-{P}ranav, Pratyush},
-	title = "{Estimation of Expected {E}uler Characteristic Curves of Nonstationary Smooth Gaussian Random Fields}",
-	journal = {arXiv e-prints},
-	keywords = {Mathematics - Statistics Theory, 62M40},
-	year = 2019,
-	month = aug,
-	eid = {arXiv:1908.02493},
-	pages = {arXiv:1908.02493},
-	archivePrefix = {arXiv},
-	eprint = {1908.02493},
-	primaryClass = {math.ST},
-	adsurl = {https://ui.adsabs.harvard.edu/abs/2019arXiv190802493T},
-	adsnote = {Provided by the SAO/NASA Astrophysics Data System}
+	AUTHOR = {Telschow, Fabian JE, and others},
+	TITLE = {Estimation of expected {Euler} characteristic curves of nonstationary smooth random fields},
+	JOURNAL = {Ann. Statist.},
+	YEAR = {2023}
 }
-
 
 @article{TelschowSCB,
-	author = {Telschow, Fabian and Schwartzman, Armin},
-	number = {April},
-	pages = {1--27},
-	title = {{On Simultaneous Confidence Statements and Inference for Functional Data Using the Gaussian Kinematic Formula}},
-	year = {2020}
+	title={Simultaneous confidence bands for functional data using the {G}aussian kinematic formula},
+	author={Telschow, Fabian and Schwartzman, Armin},
+	journal={Journal of Statistical Planning and Inference},
+	year={2022}
 }
 
-@article{Telschow2023FWER,
-	title={{R}iding the {S}u{R}{F} to {C}ontinuous {L}and - {P}art 1: precise {FWER} control for {G}aussian {R}elated {R}andom {F}ields using {R}andom {F}ield {T}heory},
-	author={Telschow, Fabian and Davenport, Samuel},
-	journal={Preprint},
-	year={2023},
+@misc{Telschow2023FWER,
+	title={Precise {FWER} {C}ontrol for {G}aussian {R}elated {F}ields: {F}iding the {S}u{RF} to continuous land -- {P}art 1}, 
+	author={Fabian Telschow and Samuel Davenport},
+	journal={arXiv preprint arXiv:2312.13450},
+	year={2023}
 }
 
 @article{Telschow2023scope,
@@ -1030,11 +994,11 @@ Taylor:
 	year={2023},
 }
 
-@article{Telschow2020Delta,
+@article{Telschow2022Delta,
 	title={Functional Delta Residuals},
 	author={Telschow, Fabian and Davenport, Samuel and Schwartzman, Armin},
 	journal={Journal of Multivariate Analysis},
-	year={2020},
+	year={2022},
 }
 
 Weikang:
@@ -1081,14 +1045,10 @@ Worsley:
 }
 
 @article{Worsley1992,
-	title={A three-dimensional statistical analysis for CBF activation studies in human brain},
+	title={A three-dimensional statistical analysis for {CBF} activation studies in human brain},
 	author={Worsley, Keith J. and Evans, Alan C and Marrett, Sean and Neelin, P},
-	journal={Journal of Cerebral Blood Flow \& Metabolism},
-	volume={12},
-	number={6},
-	pages={900--918},
-	year={1992},
-	publisher={SAGE Publications Sage UK: London, England}
+	journal={JCBFM},
+	year={1992}
 }
 
 @article{Worsley1994,
@@ -1126,13 +1086,9 @@ Worsley:
 
 @article{Worsley1996,
 	title={A unified statistical approach for determining significant signals in images of cerebral activation},
-	author={Worsley, Keith J. and Marrett, Sean and Neelin, Peter and Vandal, Alain C and Friston, Karl J and Evans, Alan C},
-	journal={Human brain mapping},
-	volume={4},
-	number={1},
-	pages={58--73},
-	year={1996},
-	publisher={Wiley Online Library}
+	author={Worsley, Keith J. and others},
+	journal={HBM},
+	year={1996}
 }
 
 @article{Worsley1996b,
@@ -1418,20 +1374,6 @@ title = {{On normal approximation rates for certain sums of dependent random var
 volume = {55},
 year = {1994}
 }
-@article{Kiebel1999,
-abstract = {The assessment of significant activations in functional imaging using voxel-based methods often relies on results derived from the theory of Gaussian random fields. These results solve the multiple comparison problem and assume that the spatial correlation or smoothness of the data is known or can be estimated. End results (i.e., P values associated with local maxima, clusters, or sets of clusters) critically depend on this assessment, which should be as exact and as reliable as possible. In some earlier implementations of statistical parametric mapping (SPM) (SPM94, SPM95) the smoothness was assessed on Gaussianized t-fields (Gt-f) that are not generally free of physiological signal. This technique has two limitations. First, the estimation is not stable (the variance of the estimator being far from negligible) and, second, physiological signal in the Gt-f will bias the estimation. In this paper, we describe an estimation method that overcomes these drawbacks. The new approach involves estimating the smoothness of standardized residual fields which approximates the smoothness of the component fields of the associated t-field. Knowing the smoothness of these component fields is important because it allows one to compute corrected P values for statistical fields other than the t-field or the Gt-f (e.g., the F-map) and eschews bias due to deviation from the null hypothesis. We validate the method on simulated data and demonstrate it using data from a functional MRI study.},
-author = {Kiebel, Stefan J. and Poline, Jean-Baptiste and Friston, Karl J. and Holmes, Andrew P. and Worsley, Keith J.},
-doi = {10.1006/nimg.1999.0508},
-file = {:homes/davenpor/global/TomsMiniProject/Toms{\_}Relevant{\_}Papers/Random{\_}Field{\_}Theory/Smoothness/Robust Smoothness Estimation in Statistical Parametric Maps Using Standardized Residuals from the General Linear Model.pdf:pdf},
-issn = {10538119},
-journal = {NeuroImage},
-number = {6},
-pages = {756--766},
-pmid = {10600421},
-title = {{Robust Smoothness Estimation in Statistical Parametric Maps Using Standardized Residuals from the General Linear Model}},
-volume = {10},
-year = {1999}
-}
 @article{Algeri2018a,
 abstract = {The search for the particle nature of dark matter has given rise to a number of experimental, theoretical and statistical challenges. Here, we report on a number of these statistical challenges and new techniques to address them, as discussed in the DMStat workshop held Feb 26 - Mar 3 2018 at the Banff International Research Station for Mathematical Innovation and Discovery (BIRS) in Banff, Alberta.},
 archivePrefix = {arXiv},
@@ -1712,37 +1654,7 @@ title = {{Sample Properties of Random Fields II: Continuity}},
 volume = {3},
 year = {2009}
 }
-@article{Eklund2018,
-abstract = {Methodological research rarely generates a broad interest, yet our work on the validity of cluster inference methods for functional magnetic resonance imaging (fMRI) created intense discussion on both the minutia of our approach and its implications for the discipline. In the present work, we take on various critiques of our work and further explore the limitations of our original work. We address issues about the particular event-related designs we used, considering multiple event types and randomisation of events between subjects. We consider the lack of validity found with one-sample permutation (sign flipping) tests, investigating a number of approaches to improve the false positive control of this widely used procedure. We also discuss the implications of our work on the fMRI literature as a whole, estimating that at least 10{\%} of the fMRI studies have used the most problematic cluster inference method (P = 0.01 cluster defining threshold), and how individual studies can be interpreted in light of our findings. These additional results underscore our original conclusions, on the importance of data sharing and thorough evaluation of statistical methods on realistic null data.},
-archivePrefix = {arXiv},
-arxivId = {1804.03185},
-author = {Eklund, Anders and Knutsson, Hans and Nichols, Thomas E},
-doi = {10.1101/296798},
-eprint = {1804.03185},
-file = {:homes/davenpor/global/TomsMiniProject/Toms{\_}Relevant{\_}Papers/Cluster Failure/Cluster Failure Revisited$\backslash$: Impact of First Level Design.pdf:pdf},
-journal = {bioRxiv},
-keywords = {available on github 1,been evaluated for surface-based,cluster based methods have,cluster inference,false positives,fmri,greve,group analyses of cortical,now also,permutation,physiological noise,surface area and volume,thickness,using freesurfer},
-pages = {296798},
-title = {{Cluster Failure Revisited: Impact of First Level Design and Data Quality on Cluster False Positive Rates}},
-year = {2018}
-}
-@article{Cheng2016,
-abstract = {Let {\$}X = {\{}X(t), t\backslashin \backslashR{\^{}}{\{}N{\}}{\}}{\$} be a centered Gaussian random field with stationary increments and let {\$}T \backslashsubset \backslashR{\^{}}N{\$} be a compact rectangle. Under {\$}X(\backslashcdot) \backslashin C{\^{}}2(\backslashR{\^{}}N){\$} and certain additional regularity conditions, the mean {E}uler characteristic of the excursion set {\$}A{\_}u = {\{}t\backslashin T: X(t)\backslashgeq u{\}}{\$}, denoted by {\$}\backslashE{\{}\backslashvarphi(A{\_}u){\}}{\$}, is derived. By applying the Rice method, it is shown that, as {\$}u \backslashto \backslashinfty{\$}, the excursion probability {\$}\backslashP{\{}\backslashsup{\_}{\{}t\backslashin T{\}} X(t) \backslashgeq u{\}}{\$} can be approximated by {\$}\backslashE{\{}\backslashvarphi(A{\_}u){\}}{\$} such that the error is exponentially smaller than {\$}\backslashE{\{}\backslashvarphi(A{\_}u){\}}{\$}. This verifies the expected {E}uler characteristic heuristic for a large class of Gaussian random fields with stationary increments.},
-archivePrefix = {arXiv},
-arxivId = {1211.6693},
-author = {Cheng, Dan and Xiao, Yimin},
-doi = {10.1214/15-AAP1101},
-eprint = {1211.6693},
-file = {:data/fireback/davenpor/.local/share/data/Mendeley Ltd./Mendeley Desktop/Downloaded/Cheng, Xiao - 2016 - The mean {E}uler characteristic and excursion probability of Gaussian random fields with stationary increments.pdf:pdf},
-issn = {10505164},
-journal = {Annals of Applied Probability},
-keywords = {{E}uler characteristic,Excursion probability,Excursion set,Gaussian random fields with stationary increments,Super-exponentially small},
-number = {2},
-pages = {722--759},
-title = {{The mean {E}uler characteristic and excursion probability of Gaussian random fields with stationary increments}},
-volume = {26},
-year = {2016}
-}
+
 @article{Hayasaka2002,
 author = {Hayasaka, Satoru},
 file = {:homes/davenpor/global/TomsMiniProject/Toms{\_}Relevant{\_}Papers/Random{\_}Field{\_}Theory/Other/Spatial{\_}Extent/2002 Hayasaka Parametric Cluster Size.pdf:pdf},
@@ -1957,22 +1869,6 @@ volume = {28},
 year = {2005}
 }
 
-@article{Hayakaka2004,
-abstract = {Because of their increased sensitivity to spatially extended signals, cluster-size tests are widely used to detect changes and activations in brain images. However, when images are nonstationary, the cluster-size distribution varies depending on local smoothness. Clusters tend to be large in smooth regions, resulting in increased false positives, while in rough regions, clusters tend to be small, resulting in decreased sensitivity. Worsley et al. proposed a random field theory (RFT) method that adjusts cluster sizes according to local roughness of images [Worsley, K.J., 2002. Nonstationary FWHM and its effect on statistical inference of fMRI data. Presented at the 8th International Conference on Functional Mapping of the Human Brain, June 2-6, 2002, Sendai, Japan. Available on CD-ROM in NeuroImage 16 (2) 779-780; Hum. Brain Mapp. 8 (1999) 98]. In this paper, we implement this method in a permutation test framework, which requires very few assumptions, is known to be exact [J. Cereb. Blood Flow Metab. 16 (1996) 7] and is robust [NeuroImage 20 (2003) 2343]. We compared our method to stationary permutation, stationary RFT, and nonstationary RFT methods. Using simulated data, we found that our permutation test performs well under any setting examined, whereas the nonstationary RFT test performs well only for smooth images under high df. We also found that the stationary RFT test becomes anticonservative under nonstationarity, while both nonstationary RFT and permutation tests remain valid under nonstationarity. On a real PET data set we found that, though the nonstationary tests have reduced sensitivity due to smoothness estimation variability, these tests have better sensitivity for clusters in rough regions compared to stationary cluster-size tests. We include a detailed and consolidated description of Worsley nonstationary RFT cluster-size test. {\textcopyright} 2004 Elsevier Inc. All rights reserved.},
-author = {Hayasaka, Satoru and Phan, K. Luan and Liberzon, Israel and Worsley, K. J. and Nichols, Thomas E.},
-doi = {10.1016/j.neuroimage.2004.01.041},
-file = {:data/fireback/davenpor/.local/share/data/Mendeley Ltd./Mendeley Desktop/Downloaded/Hayasaka et al. - 2004 - Nonstationary cluster-size inference with random field and permutation methods.pdf:pdf},
-isbn = {1734763221},
-issn = {10538119},
-journal = {NeuroImage},
-keywords = {Cluster size inference,Permutation,Stationary},
-number = {2},
-pages = {676--687},
-pmid = {15193596},
-title = {{Nonstationary cluster-size inference with random field and permutation methods}},
-volume = {22},
-year = {2004}
-}
 @article{Pereira2017,
 abstract = {The asymptotic results that underlie applications of extreme random fields often assume that the variables are located on a regular discrete grid, identified with {\$}\backslashmathbb{\{}Z{\}}{\^{}}2{\$}, and that they satisfy stationarity and isotropy conditions. Here we extend the existing theory, concerning the asymptotic behavior of the maximum and the extremal index, to non-stationary and anisotropic random fields, defined over discrete subsets of {\$}\backslashmathbb{\{}R{\}}{\^{}}2{\$}. We show that, under a suitable coordinatewise long range dependence condition, the maximum may be regarded as the maximum of an approximately independent sequence of submaxima, although there may be high local dependence leading to clustering of high values. Under restrictions on the local path behavior of high values, criteria are given for the existence and value of the spatial extremal index which plays a key role in determining the cluster sizes and quantifying the strength of dependence between exceedances of high levelsThe general theory is applied to the class of max-stable random fields, for which the extremal index is obtained as a function of well-known tail dependence measures found in the literature, leading to a simple estimation method for this parameter. The results are illustrated with non-stationary Gaussian and 1-dependent random fields. For the latter, a simulation and estimation study is performed.},
 archivePrefix = {arXiv},
@@ -2150,8 +2046,7 @@ year = {2010}
 }
 @article{Friston1994,
 author = {Friston, Karl and Worsley, Keith J. and Frackowiak, R and Mazziotta, J and Evans, A},
-file = {:data/fireback/davenpor/.local/share/data/Mendeley Ltd./Mendeley Desktop/Downloaded/Friston et al. - 1994 - Assessing the significance of focal activations using their spatial extent.pdf:pdf},
-journal = {Human Brain Mapping},
+journal = {HBM},
 pages = {214--220},
 title = {{Assessing the significance of focal activations using their spatial extent}},
 volume = {1},
@@ -2264,24 +2159,6 @@ pages = {925--942},
 title = {{The Detection of Local Shape Changes via the Geometry of Hotelling ' s T2 Fields}},
 volume = {27},
 year = {2012}
-}
-@article{Taylor2006,
-abstract = {In this paper we consider probabilistic analogues of some classical integral geometric formulae: Weyl–Steiner tube formulae and the Chern–Federer kinematic fundamental formula. The probabilistic building blocks are smooth, real-valued random fields built up from i.i.d. copies of centered, unit-variance smooth Gaussian fields on a manifold M. Specifically, we consider random fields of the form fp=F(y1(p),{\ldots},yk(p)) for F∈C2(ℝk;ℝ) and (y1,{\ldots},yk) a vector of C2 i.i.d. centered, unit-variance Gaussian fields. The analogue of the Weyl–Steiner formula for such Gaussian-related fields involves a power series expansion for the Gaussian, rather than Lebesgue, volume of tubes: that is, power series expansions related to the marginal distribution of the field f. The formal expansions of the Gaussian volume of a tube are of independent geometric interest. As in the classical Weyl–Steiner formulae, the coefficients in these expansions show up in a kinematic formula for the expected {E}uler characteristic, $\chi$, of the excursion sets M∩f−1[u,+∞)=M∩y−1(F−1[u,+∞)) of the field f. The motivation for studying the expected {E}uler characteristic comes from the well-known approximation .},
-archivePrefix = {arXiv},
-arxivId = {arXiv:math/0602545v1},
-author = {Taylor, Jonathan E.},
-doi = {10.1214/009117905000000594},
-eprint = {0602545v1},
-file = {:data/fireback/davenpor/.local/share/data/Mendeley Ltd./Mendeley Desktop/Downloaded/Taylor - 2006 - A Gaussian kinematic formula(3).pdf:pdf},
-issn = {00911798},
-journal = {Annals of Probability},
-keywords = {{E}uler characteristic,Excursions,Gaussian processes,Manifolds,Random fields,Riemannian geometry},
-number = {1},
-pages = {122--158},
-primaryClass = {arXiv:math},
-title = {{A Gaussian kinematic formula}},
-volume = {34},
-year = {2006}
 }
 @article{Worsley2007,
 abstract = {Our problem is to find a good approximation to the P-value of the maximum of a random field of test statistics for a cone alternative at each point in a sample of Gaussian random fields. These test statistics have been proposed in the neuroscience literature for the analysis of fMRI data allowing for unknown delay in the hemodynamic response. However the null distribution of the maximum of this 3D random field of test statistics, and hence the threshold used to detect brain activation, was unsolved. To find a solution, we approximate the P-value by the expected {E}uler characteristic (EC) of the excursion set of the test statistic random field. Our main result is the required EC density, derived using the Gaussian Kinematic Formula.},

@@ -419,9 +419,9 @@ Let us define the excursion set
 \begin{equation*}
 C_u = \left\lbrace t \in S: Y(t) > u  \right\rbrace,
 \end{equation*}
-and let $ c_u $ be the connected component of $ C_u $ that contains the origin. In this section we will show that $ \lambda(c_u) $ is asymptotically exponential in nature, where $ \lambda $ is the Lebesgue measure on $ \mathbb{R}^D $. To do so we will use the results of the previous section to bound $ c_u $ with an inner and an outer elliptic paraboloid whose volumes are a function of the scaled height above the threshold. Under the assumption of stationarity, this bounding approach was used in \cite{Wilson1988} and \cite{Cau1999} to obtain their results on cluster size distributions. Scaling space, we obtain the following.
+and let $ c_u $ be the connected component of $ C_u $ that contains the origin. In this section we will show that $ \lambda(c_u) $ is asymptotically exponential in nature, where $ \lambda $ is the Lebesgue measure on $ \mathbb{R}^D $. To do so we will use the results of the previous section to bound $ c_u $ with an inner and an outer elliptic paraboloid whose volumes are a function of the scaled height above the threshold. This bounding approach was used in \cite{Wilson1988} and \cite{Cau1999} to obtain their results on cluster size distributions, which were obtained under the assumption of stationarity. Scaling space, we obtain the following.
 \begin{theorem}\label{thm:Cvbound}
-	Let $ (Y, X, \mathcal{V}, K) $ be a unit-variance Gaussian convolution field on $ S \subset \mathbb{R}^D $ with $ C^3 $ kernel $ K $ that satisfies Assumption \ref{ass:tame}, and assume (without loss of generality, shifting $ S $ if necessary) that $ 0 \in \text{int}(S) $.  Given $ \epsilon > 0 $, and bounded $ E \subset \mathbb{R}^D $ which contains the origin. For $ u \in \mathbb{R} $, define the sets
+	Let $ (Y, X, \mathcal{V}, K) $ be a unit-variance Gaussian random field on $ S \subset \mathbb{R}^D $ that satisfies Assumption \ref{ass:tame}, and assume (without loss of generality, shifting $ S $ if necessary) that $ 0 \in \text{int}(S) $. Let $ E \subset \mathbb{R}^D $ be a bounded set which contains the origin. Given $ \epsilon > 0 $, for $ u \in \mathbb{R} $, define the sets
 	\begin{equation*}
 	F_{u}^{\pm}(\epsilon, E) = \left\lbrace t \in E: u(Y(0) - u) \pm\epsilon > \frac{1}{2}t^T\Lambda(0) t \right\rbrace
 	\end{equation*}
@@ -543,12 +543,34 @@ We can ensure with high probability that
 \end{align*}
 This in particular implies that 
 \begin{equation*}
-	 \left| u(Y(t/u) - u)\right| < \epsilon + u|Y(0)| + \left| u(Y(0) - u) - \frac{1}{2}t^T\Lambda(0)t\right|.
+	 \left| u(Y(t/u) - u)\right| < \left| u(Y(0) - u) - \frac{1}{2}t^T\Lambda(0)t\right| + \epsilon.
 \end{equation*}
-Now,
-\begin{equation*}
-	\left|\int_{c_u(E)} u Y(t/u) \,dt \right|\leq \int_{c_u(E)}\left| u Y(t/u) \right|\,dt \leq \int_{c_u(E)}\epsilon + u|Y(0)| + \frac{1}{2}t^T\Lambda(0)t\,dt 
-\end{equation*}
+Since $ Y(t/u) > u $ on $ c_u(E) $ it follows that 
+\begin{align*}
+	u\int_{c_u(E)} Y(t/u) - u \,dt &\leq 	\int_{F_u^+(\epsilon, E)} u\left|Y(t/u) - u \right| \,dt \\
+	&\leq \int_{c_u(E)}\left(\left| u(Y(0) - u) - \frac{1}{2}t^T\Lambda(0)t\right| + \epsilon\right) \,dt  
+	\\
+	&=\int_{F_u^+(\epsilon, E)}\left(u(Y(0) - u) - \frac{1}{2}t^T\Lambda(0)t + \epsilon\right)\\
+	&= \frac{2^{\frac{D+2}{2}}}{D+2}\left(u(Y(0) - u)\right)^{\frac{D+2}{2}}\det(\Lambda)^{-1/2} + \epsilon\lambda(F_u^+(\epsilon, E))
+\end{align*}
+
+Now the volume of $ c_u $ is 
+\begin{align*}
+	\int_{c_u} Y(t) - u \,dt &= u^{-D}\int_{c_u(E)} Y(t/u) - u \,dt\\ &\leq \frac{2^{\frac{D+2}{2}}}{(D+2)u^{D+1}}\left(u(Y(0) - u)\right)^{\frac{D+2}{2}}\det(\Lambda)^{-1/2} + \epsilon u^{-D-1}\lambda(F_u^+(\epsilon, E))
+\end{align*}
+Need to prove the lower bound as well as establish a good chose of $ E $ and $ \epsilon $ to obtain the result.
+
+
+\begin{lemma}
+	Given an elliptic paraboloid of the form $ y - t^T\Lambda t $ the volume is above the level 0 is $ \frac{2}{D+2}y^{\frac{D+2}{2}}\omega_D\det(\Lambda)^{-1/2} $ where $ \omega_D $ is the volume of the unit ball in $ \mathbb{R}^D. $ 
+\end{lemma}
+\begin{proof}
+	From \cite{Adler2010} the base area of such a paraboloid is $ y^{D/2}\omega_D\det(\Lambda)^{-1/2} $. As such the volume is 
+	\begin{equation*}
+		\int_0^y x^{D/2}\omega_D\det(\Lambda)^{-1/2} \,dx = \frac{2}{D+2}y^{\frac{D+2}{2}}\omega_D\det(\Lambda)^{-1/2}.
+	\end{equation*}
+\end{proof}
+
 
 \section{Discussion}\label{S:discussion}
 

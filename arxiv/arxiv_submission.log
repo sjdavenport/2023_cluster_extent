@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.3) (preloaded format=pdflatex 2022.7.13)  16 JAN 2024 19:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.3) (preloaded format=pdflatex 2022.7.13)  23 JAN 2024 15:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -598,16 +598,10 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 47.
 (C:\Users\12SDa\AppData\Local\Programs\MiKTeX 2.9\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-(../abstract.tex) (../introduction.tex
-Overfull \hbox (28.17056pt too wide) in paragraph at lines 5--11
-[]\OT1/cmr/m/n/12 Existing ap-proaches to pro-vide a non-stationary clus-ter-si
-ze in-fer-ence frame-work (([]Hayasaka
- []
+(../abstract.tex) (../introduction.tex [1
 
-[1
-
-{C:/Users/12SDa/AppData/Local/MiKTeX/2.9/fonts/map/pdftex/pdftex.map}])
-(../main_body.tex [2]
+{C:/Users/12SDa/AppData/Local/MiKTeX/2.9/fonts/map/pdftex/pdftex.map}]) (../mai
+n_body.tex [2]
 
 Package natbib Warning: Citation `TelschowFWER' on page 3 undefined on input li
 ne 86.
@@ -638,60 +632,59 @@ Overfull \hbox (9.46745pt too wide) in paragraph at lines 130--132
 -degeneracy
  []
 
-[5] [6] [7] [8] [9] [10] [11] [12] [13]
+[5] [6] [7] [8] [9] [10] [11] [12] [13] [14]
 
-Package natbib Warning: Citation `Davenport2021conv' on page 14 undefined on in
-put line 555.
+Package natbib Warning: Citation `Davenport2021conv' on page 15 undefined on in
+put line 577.
 
-[14]
 
 Package natbib Warning: Citation `Cheng2015a' on page 15 undefined on input lin
-e 557.
+e 579.
 
 [15]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 568.
+(hyperref)                removing `math shift' on input line 590.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 568.
+(hyperref)                removing `math shift' on input line 590.
 
 
-Overfull \hbox (15.43701pt too wide) detected at line 600
+Overfull \hbox (15.43701pt too wide) detected at line 622
 [][] \OMS/cmsy/m/n/12 ^^T [][] [] [] \OML/cmm/m/it/12 L[] [][][] [][][]:
  []
 
 [16]
-Overfull \hbox (10.22658pt too wide) in paragraph at lines 618--620
+Overfull \hbox (10.22658pt too wide) in paragraph at lines 640--642
 []\OT1/cmr/m/n/12 Because of Gaus-sian-ity, $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/
 12 is a con-tin-u-ous func-tion of $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/12 and $[
 ](\OML/cmm/m/it/12 Y\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ))$
  []
 
 [17] [18]
-Overfull \hbox (5.70097pt too wide) detected at line 713
+Overfull \hbox (5.70097pt too wide) detected at line 735
 []
  []
 
 
-Overfull \hbox (31.13022pt too wide) detected at line 722
+Overfull \hbox (31.13022pt too wide) detected at line 744
 \OML/cmm/m/it/12 r [] [] c[] [] [][] \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 p[]\OT
 1/cmr/m/n/12 (0) \OML/cmm/m/it/12 dt:
  []
 
 [19] [20]
-Overfull \hbox (7.21954pt too wide) detected at line 825
+Overfull \hbox (7.21954pt too wide) detected at line 847
 []
  []
 
 
-Overfull \hbox (24.04802pt too wide) detected at line 831
+Overfull \hbox (24.04802pt too wide) detected at line 853
 []
  []
 
 [21] [22]
-Overfull \hbox (6.8634pt too wide) in paragraph at lines 902--904
+Overfull \hbox (6.8634pt too wide) in paragraph at lines 924--926
 \OT1/cmr/m/n/12 where $\OML/cmm/m/it/12 a[] \OT1/cmr/m/n/12 = [](\OMS/cmsy/m/n/
 12 r[]\OML/cmm/m/it/12 Y\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s\OT1/cmr/m/n/12 )\OM
 L/cmm/m/it/12 ; \OMS/cmsy/m/n/12 r\OML/cmm/m/it/12 Y\OT1/cmr/m/n/12 (\OML/cmm/m
@@ -715,16 +708,16 @@ Package natbib Warning: There were undefined citations.
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `arxiv_submission.out' has not changed.
-(rerunfilecheck)             Checksum: EF36D734A42E77BF7CA8FB15E2C405FD;3634.
+(rerunfilecheck)             Checksum: C1A5D0C8DE31BB467D35D003846716AC;3477.
  ) 
 Here is how much of TeX's memory you used:
- 14132 strings out of 478432
- 226857 string characters out of 2837745
- 545687 words of memory out of 3000000
+ 14133 strings out of 478432
+ 226868 string characters out of 2837745
+ 545600 words of memory out of 3000000
  32130 multiletter control sequences out of 15000+600000
  481962 words of font info for 75 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 72i,17n,77p,1444b,676s stack positions out of 10000i,1000n,20000p,200000b,80000s
+ 72i,17n,77p,1444b,668s stack positions out of 10000i,1000n,20000p,200000b,80000s
 
 pdfTeX warning (dest): name{assumption.1} has been referenced but does not exis
 t, replaced by a fixed one
@@ -750,9 +743,9 @@ lic/amsfonts/cm/cmsy8.pfb><C:/Users/12SDa/AppData/Local/Programs/MiKTeX 2.9/fon
 ts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users/12SDa/AppData/Local/Programs/M
 iKTeX 2.9/fonts/type1/public/amsfonts/cm/cmti12.pfb><C:/Users/12SDa/AppData/Loc
 al/Programs/MiKTeX 2.9/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on arxiv_submission.pdf (27 pages, 423188 bytes).
+Output written on arxiv_submission.pdf (27 pages, 427100 bytes).
 PDF statistics:
- 595 PDF objects out of 1000 (max. 8388607)
- 116 named destinations out of 1000 (max. 500000)
+ 602 PDF objects out of 1000 (max. 8388607)
+ 117 named destinations out of 1000 (max. 500000)
  153 words of extra memory for PDF output out of 10000 (max. 10000000)
 
