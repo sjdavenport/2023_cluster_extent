@@ -8,7 +8,7 @@
 \bibitem[Adler(1981)]{Adler1981}
 Robert~J. Adler.
 \newblock \emph{{The Geometry of Random Fields}}.
-\newblock Society for Industrial and Applied Mathematics, 1981.
+\newblock SIAM, 1981.
 
 \bibitem[Adler and Taylor(2007)]{Adler2007}
 Robert~J Adler and Jonathan~E Taylor.
@@ -49,45 +49,39 @@ J~Cao.
 \newblock \emph{Advances in Applied Probability}, 31\penalty0 (3):\penalty0
   579--595, 1999.
 
-\bibitem[Cheng and Schwartzman(2015)]{Cheng2015}
+\bibitem[Cheng and Schwartzman(2015{\natexlab{a}})]{Cheng2015}
 Dan Cheng and Armin Schwartzman.
 \newblock {Distribution of the height of local maxima of Gaussian random
   fields}.
-\newblock \emph{Extremes}, 18\penalty0 (2):\penalty0 213--240, 2015.
+\newblock \emph{Extremes}, 18\penalty0 (2):\penalty0 213--240,
+  2015{\natexlab{a}}.
 \newblock ISSN 1572915X.
 \newblock \doi{10.1007/s10687-014-0211-z}.
+
+\bibitem[Cheng and Schwartzman(2015{\natexlab{b}})]{Cheng2015a}
+Dan Cheng and Armin Schwartzman.
+\newblock Distribution of the height of local maxima of gaussian random fields.
+\newblock \emph{Extremes}, 18\penalty0 (2):\penalty0 213--240,
+  2015{\natexlab{b}}.
 
 \bibitem[Eklund et~al.(2016)Eklund, Nichols, and Knutsson]{Eklund2016}
 Anders Eklund, Thomas~E Nichols, and Hans Knutsson.
 \newblock Cluster failure: Why fmri inferences for spatial extent have inflated
   false-positive rates.
-\newblock \emph{Proceedings of the national academy of sciences}, 113\penalty0
-  (28):\penalty0 7900--7905, 2016.
+\newblock \emph{PNAS}, 2016.
 
 \bibitem[Friston et~al.(1994)Friston, Worsley, Frackowiak, Mazziotta, and
   Evans]{Friston1994}
 Karl Friston, Keith~J. Worsley, R~Frackowiak, J~Mazziotta, and A~Evans.
 \newblock {Assessing the significance of focal activations using their spatial
   extent}.
-\newblock \emph{Human Brain Mapping}, 1:\penalty0 214--220, 1994.
+\newblock \emph{HBM}, 1:\penalty0 214--220, 1994.
 
 \bibitem[Hayasaka and Nichols(2003)]{Hayasaka2003}
-Satoru Hayasaka and Thomas~E. Nichols.
-\newblock {Validating cluster size inference: Random field and permutation
-  methods}.
-\newblock \emph{NeuroImage}, 20\penalty0 (4):\penalty0 2343--2356, 2003.
-\newblock ISSN 10538119.
-\newblock \doi{10.1016/j.neuroimage.2003.08.003}.
-
-\bibitem[Hayasaka et~al.(2004)Hayasaka, Phan, Liberzon, Worsley, and
-  Nichols]{Hayakaka2004}
-Satoru Hayasaka, K.~Luan Phan, Israel Liberzon, K.~J. Worsley, and Thomas~E.
-  Nichols.
-\newblock {Nonstationary cluster-size inference with random field and
-  permutation methods}.
-\newblock \emph{NeuroImage}, 22\penalty0 (2):\penalty0 676--687, 2004.
-\newblock ISSN 10538119.
-\newblock \doi{10.1016/j.neuroimage.2004.01.041}.
+Satoru Hayasaka and Thomas~E Nichols.
+\newblock Validating cluster size inference: random field and permutation
+  methods.
+\newblock \emph{Neuroimage}, 20\penalty0 (4):\penalty0 2343--2356, 2003.
 
 \bibitem[Kac and Slepian(1959)]{Kac1959}
 Mark Kac and David Slepian.
@@ -121,23 +115,20 @@ Richard~J. Wilson and Robert~J. Adler.
 
 \bibitem[Worsley et~al.(1992)Worsley, Evans, Marrett, and Neelin]{Worsley1992}
 Keith~J. Worsley, Alan~C Evans, Sean Marrett, and P~Neelin.
-\newblock A three-dimensional statistical analysis for cbf activation studies
+\newblock A three-dimensional statistical analysis for {CBF} activation studies
   in human brain.
-\newblock \emph{Journal of Cerebral Blood Flow \& Metabolism}, 12\penalty0
-  (6):\penalty0 900--918, 1992.
-
-\bibitem[Worsley et~al.(1996)Worsley, Marrett, Neelin, Vandal, Friston, and
-  Evans]{Worsley1996}
-Keith~J. Worsley, Sean Marrett, Peter Neelin, Alain~C Vandal, Karl~J Friston,
-  and Alan~C Evans.
-\newblock A unified statistical approach for determining significant signals in
-  images of cerebral activation.
-\newblock \emph{Human brain mapping}, 4\penalty0 (1):\penalty0 58--73, 1996.
+\newblock \emph{JCBFM}, 1992.
 
 \bibitem[Worsley et~al.(1999)Worsley, Andermann, Koulis, MacDonald, and
   Evans]{Worsley1999b}
 Keith~J. Worsley, M~Andermann, T~Koulis, D~MacDonald, and AC~Evans.
 \newblock Detecting changes in nonisotropic images.
 \newblock \emph{Human brain mapping}, 8\penalty0 (2-3):\penalty0 98--101, 1999.
+
+\bibitem[Worsley et~al.(1996)]{Worsley1996}
+Keith~J. Worsley et~al.
+\newblock A unified statistical approach for determining significant signals in
+  images of cerebral activation.
+\newblock \emph{HBM}, 1996.
 
 \end{thebibliography}

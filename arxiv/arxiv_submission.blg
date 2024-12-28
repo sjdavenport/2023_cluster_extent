@@ -1,64 +1,56 @@
-This is BibTeX, Version 0.99d
+This is BibTeX, Version 0.99d (TeX Live 2024)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: arxiv_submission.aux
-Reallocating 'name_of_file' (item size: 1) to 9 items.
 The style file: plainnat.bst
-Reallocating 'name_of_file' (item size: 1) to 16 items.
-Reallocating 'name_of_file' (item size: 1) to 16 items.
-Reallocating 'name_of_file' (item size: 1) to 23 items.
-Reallocating 'name_of_file' (item size: 1) to 23 items.
-Reallocating 'name_of_file' (item size: 1) to 17 items.
-Reallocating 'name_of_file' (item size: 1) to 18 items.
 Database file #1: ../bibfiles/RFT.bib
-Repeated entry---line 2010 of file ../bibfiles/RFT.bib
+Repeated entry---line 1940 of file ../bibfiles/RFT.bib
  : @article{Worsley1992
  :                     ,
 I'm skipping whatever remains of this entry
-Repeated entry---line 2333 of file ../bibfiles/RFT.bib
+Repeated entry---line 2244 of file ../bibfiles/RFT.bib
  : @article{Worsley1996
  :                     ,
 I'm skipping whatever remains of this entry
 Database file #2: ../bibfiles/MHT.bib
 Database file #3: ../bibfiles/Statistics.bib
-Repeated entry---line 399 of file ../bibfiles/Statistics.bib
+Repeated entry---line 426 of file ../bibfiles/Statistics.bib
  : @misc{Nosko1969
  :                ,
 I'm skipping whatever remains of this entry
-Repeated entry---line 3218 of file ../bibfiles/Statistics.bib
+Repeated entry---line 3205 of file ../bibfiles/Statistics.bib
  : @article{Worsley1992
  :                     ,
 I'm skipping whatever remains of this entry
 Database file #4: ../bibfiles/TomsPapers.bib
+Repeated entry---line 47 of file ../bibfiles/TomsPapers.bib
+ : @article{Hayasaka2003
+ :                      ,
+I'm skipping whatever remains of this entry
 Database file #5: ../bibfiles/fMRI.bib
-Repeated entry---line 772 of file ../bibfiles/fMRI.bib
+I was expecting a `,' or a `}'---line 63 of file ../bibfiles/fMRI.bib
+ :   
+ :   year={2008}
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+I was expecting a `,' or a `}'---line 279 of file ../bibfiles/fMRI.bib
+ :  
+ :  year={2008}
+(Error may have been on previous line)
+I'm skipping whatever remains of this entry
+Repeated entry---line 835 of file ../bibfiles/fMRI.bib
  : @book{Adler1981
  :                ,
 I'm skipping whatever remains of this entry
-Repeated entry---line 825 of file ../bibfiles/fMRI.bib
- : @article{Eklund2016
- :                    ,
-I'm skipping whatever remains of this entry
-Repeated entry---line 1510 of file ../bibfiles/fMRI.bib
+Repeated entry---line 1554 of file ../bibfiles/fMRI.bib
  : @article{Cheng2015
  :                   ,
-I'm skipping whatever remains of this entry
-Repeated entry---line 2487 of file ../bibfiles/fMRI.bib
- : @article{Worsley1999b
- :                      ,
-I'm skipping whatever remains of this entry
-Repeated entry---line 2643 of file ../bibfiles/fMRI.bib
- : @article{Hayakaka2004
- :                      ,
-I'm skipping whatever remains of this entry
-Repeated entry---line 2958 of file ../bibfiles/fMRI.bib
- : @article{Friston1994
- :                     ,
 I'm skipping whatever remains of this entry
 Database file #6: ../bibfiles/Books.bib
 Repeated entry---line 4 of file ../bibfiles/Books.bib
  : @book{Adler2007
  :                ,
 I'm skipping whatever remains of this entry
+Warning--I didn't find a database entry for "Hayakaka2004"
 Warning--I didn't find a database entry for "TelschowFWER"
 Warning--I didn't find a database entry for "Davenport2021conv"
 Warning--empty publisher in Adler2010
@@ -67,43 +59,43 @@ Warning--can't use both volume and number fields in Belyaev1967
 Warning--can't use both volume and number fields in Nosko1969
 You've used 20 entries,
             2773 wiz_defined-function locations,
-            760 strings with 8765 characters,
-and the built_in function-call counts, 10116 in all, are:
-= -- 914
-> -- 587
-< -- 16
-+ -- 200
-- -- 180
-* -- 856
-:= -- 1554
-add.period$ -- 68
+            744 strings with 8254 characters,
+and the built_in function-call counts, 9425 in all, are:
+= -- 846
+> -- 523
+< -- 18
++ -- 180
+- -- 159
+* -- 757
+:= -- 1449
+add.period$ -- 64
 call.type$ -- 20
-change.case$ -- 116
-chr.to.int$ -- 20
+change.case$ -- 108
+chr.to.int$ -- 19
 cite$ -- 44
-duplicate$ -- 432
-empty$ -- 810
-format.name$ -- 212
-if$ -- 2104
-int.to.chr$ -- 1
+duplicate$ -- 427
+empty$ -- 778
+format.name$ -- 194
+if$ -- 1969
+int.to.chr$ -- 2
 int.to.str$ -- 1
 missing$ -- 23
-newline$ -- 114
+newline$ -- 110
 num.names$ -- 80
-pop$ -- 222
+pop$ -- 217
 preamble$ -- 1
-purify$ -- 99
+purify$ -- 91
 quote$ -- 0
-skip$ -- 334
+skip$ -- 327
 stack$ -- 0
-substring$ -- 480
-swap$ -- 43
+substring$ -- 405
+swap$ -- 45
 text.length$ -- 4
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 205
 warning$ -- 4
-while$ -- 94
+while$ -- 88
 width$ -- 0
-write$ -- 278
-(There were 11 error messages)
+write$ -- 267
+(There were 10 error messages)
