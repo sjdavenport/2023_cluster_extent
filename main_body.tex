@@ -364,9 +364,9 @@ We need to show this holds $ HW $-conditional on $ t_0 $ being a maximum. To thi
 %\begin{equation*}
 %\mathbb{E}\left[  \mu(U_r(t_0))1[X(t_i) \leq x_i \,\,\forall i] \right] - \mathbb{P}\left( \mu(U_r(t_0)) \geq 1 , X(t_i) \leq x_i \,\,\forall i\right) = o(\epsilon^{N})
 %\end{equation*}
-Because the derivative is zero at the maximum, we have the following result (noting that here we no longer require unit-variance).
+Because the derivative is zero at the maximum, we have the following result.
 \begin{proposition}\label{prop:deriv1}
-	Suppose that $ Y $ satisfies Assumption \ref{ass:tame}a,b. Then HW-conditional on $ \mathcal{M}_u(t_0) $, $ \nabla Y(t_0) \underset{hw}{\overset{\mathbb{P}}{=}} 0 $. 
+		Suppose that $ Y $ is a unit-variance field which satisfies Assumption \ref{ass:tame}. Then HW-conditional on $ \mathcal{M}_u(t_0) $, $ \nabla Y(t_0) \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} 0 $ as $ u \rightarrow \infty$.
 \end{proposition}
 \begin{proof}
 	See Section \ref{AA:deriv1proof}.
@@ -410,7 +410,7 @@ In order to proceed we require the following functional limit theorem which is e
 	\leq
 	1\left[ \left\lVert \nabla Y(0) \right\rVert h  > \frac{\eta}{3}\right].
 	\end{equation}
-	As such the second term is HW equal to 0 by Proposition \ref{prop:deriv1}. It similarly follows that the final term converges to zero by Proposition \ref{prop:deriv2}. Showing that the first term converges to zero can be done by Taylor expanding the field and applying Lemma \ref{nabla3}, see Section \ref{proof:flim} for details. 
+	As such the second term converges to 0 by applying Proposition \ref{prop:deriv1}. It similarly follows that the final term converges to zero by Proposition \ref{prop:deriv2}. Showing that the first term converges to zero can be done by Taylor expanding the field, bounding the remainder using the supremum of the third dervatives and applying Lemma \ref{nabla3}, see Section \ref{proof:flim} for details. 
 %	is more difficult but can be shown using similar arguments. In this case, unlike for the second two terms, it is not possible to remove the supremum from the integral as easily. Instead we Taylor expand the kernel, allowing us to taking the supremum of the kernel. See Section \ref{proof:flim} for details.
 \end{proof}
 \subsection{Asymptotic cluster extent distribution}
@@ -717,6 +717,23 @@ We will also make use of the following Lemma in the proof of Theorem \ref{thm:fl
 %	As the proof of Lemma \ref{lemlem} shows it is in fact only necessary that the independence condition holds on a countably dense subset of $S$ and that the random field $Y$ is separable in the sense that $	\sup_{t \in S} Y(t) = 	\sup_{t \in D} Y(t)$.
 %\end{remark}
 
+\begin{lemma}\label{lem:denom}
+(Order of the denominator) We can write  
+\begin{equation*}
+	\mathbb{E}\left[ \left| \det \nabla^2 Y(t_0)\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]
+\end{equation*}
+as 
+\begin{equation}\label{eq:denomexp}
+	a_u u^{D-1}e^{-u^2/2} + O\left( u^{-1} \right) u^{D-1}e^{-u^2/2}
+\end{equation}
+where $ a_u $ is a real-valued sequence such that
+\begin{equation*}
+	\det(\Lambda(t_0))\left( 1 - O(u^{-1}) \right) \leq a_u \leq \det(\Lambda(t_0)).
+\end{equation*}
+\end{lemma}
+\begin{proof}
+	The result follows by arguing as in the proof of \cite{Adler1981}'s Theorem 6.3.1. 
+\end{proof}
 
 %\begin{lemma}
 %	Assume that $Y$ is a unit-variance mean-zero Gaussian random field. Let $f: \mathbb{R} \rightarrow \mathbb{R}$ be a function such that $f(u) = u^2$. Then, given $t_0 \in \text{int}(S)$, we have that 
@@ -771,7 +788,7 @@ We will also make use of the following Lemma in the proof of Theorem \ref{thm:fl
 		&+ \int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ 3A\left\lVert \nabla Y(t)\right\rVert > f(u), Y(t_0) > u \right]  \right] \,dt\\
 		&+ \int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ 3B|Y(t_0)| > f(u), Y(t_0) > u \right]  \right] \,dt
 	\end{align*}
-	The middle term above is equal to zero for all sufficiently small $ \epsilon $ and the third term can be seen to be $ O(f(u)^{D-1}e^{-f(u)^2/18\sigma^2}) $ by arguing as in the proof of Proposition \ref{prop:deriv2}. For the first term, let $ L_t = \mathbb{E}\left( Y(t_0)\nabla Y(t) \right) $ for each $t \in S$. Then $ V(t) := \nabla^2 Y(t) -  Y(t_0)L_t$ is independent of $ Y(t_0) $ for all $ t. $ Moreover,
+	The middle term above is equal to zero for all sufficiently small $ \epsilon $ and the third term (after pre-multiplying by $r^{-D}$ and taking limits as $\epsilon$ and then $r$ converge to 0) can be seen to be $ O(f(u)^{D-1}e^{-f(u)^2/18\sigma^2}) $ by arguing as in the proof of Proposition \ref{prop:deriv2}. For the first term, let $ L_t = \mathbb{E}\left( Y(t_0)\nabla Y(t) \right) $ for each $t \in S$. Then $ V(t) := \nabla^2 Y(t) -  Y(t_0)L_t$ is independent of $ Y(t_0) $ for all $ t. $ Moreover,
 	\begin{equation*}
 		\det\left( \nabla^2 Y(t)\right) =\det\left( V(t) + Y(t_0)L_t \right) = (-1)^D\det(L_t)\det\left( Y(t_0) + L_t^{-1}V(t)\right) = 
 	\end{equation*}
@@ -799,23 +816,23 @@ We will also make use of the following Lemma in the proof of Theorem \ref{thm:fl
 	\end{align*}
 	where for each $ t, $ $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $ The final convergence step follows by Lemma \ref{lemlem}. Combining these bounds over all $i,j,k$ it follows that $ \mathbb{E}\left[ \mu(U_r(t_0))1[A_u'] \right] $ is bounded above by
 	\begin{align*}
-		D^3\int_{U_r(t_0)}\mathbb{P}\left(3 W(t) > f(u)\right)& \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
-		D^3 \int_{U_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
+		\int_{U_r(t_0)}\mathbb{P}\left(3 W(t) > f(u)\right)& \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
+		\int_{U_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
 	\end{align*}
 	plus lower order terms.	It follows, applying Lebesgue's continuity theorem, that we can bound $ \lim_{r \rightarrow 0} r^{-D}\mathbb{E}\left[ \mu(U_r(t_0))1[A_u'] \right]  $ by
 	\begin{align*}
-		D^3\mathbb{P}\left( U(t_0) > \frac{f(u)}{3} \right) &\mathbb{E}\left[|Y(t_0)^D \det(\Lambda(0))| 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t_0) = 0 \right]\\
-		&+ D^3\mathbb{E}\left[ \left|p_0(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t_0) = 0 \right]
+	\mathbb{P}\left( W(t_0) > \frac{f(u)}{3} \right) &\mathbb{E}\left[|Y(t_0)^D \det(\Lambda(0))| 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t_0) = 0 \right]\\
+		&+ \mathbb{E}\left[ \left|p_0(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t_0) = 0 \right]
 	\end{align*}
-	since $ L_0 = \mathbb{E}\left(Y(t_0)\nabla Y(t_0)\right) = -\Lambda(0) $. Arguing as in the proof of XXX, the second term bounded above by a polynomial in $u$ of degree $ D-2$. As such the first term dominates. Now, since $ Y(t_0) $ is independent of $ \nabla Y(t_0), $ it follows that
+	since $ L_0 = \mathbb{E}\left(Y(t_0)\nabla Y(t_0)\right) = -\Lambda(0) $. Arguing as in the proof of XXX, $$\mathbb{E}\left[ \left|p_0(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t_0) = 0 \right]$$ is bounded above by a polynomial in $u$ of degree $ D-2$. Now, since $ Y(t_0) $ is independent of $ \nabla Y(t_0), $ it follows that
 	\begin{equation*}
 		\mathbb{E}\left[|Y(t_0)^D | 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t_0) = 0 \right] = 	\mathbb{E}\left[|Y(t_0)^D | 1\left[ Y(t_0) > u \right] \right] \int_{u}^{\infty} y^D \phi(y) \,dy.
 	\end{equation*}
 	and so the highest order term in the numerator is
 	\begin{equation*}
-		\det(\Lambda(0))\mathbb{P}\left(U(t_0) > \frac{f(u)}{3}\right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{k-1}e^{-u^2/2\sigma^2}.
+		\det(\Lambda(0))\mathbb{P}\left(W(t_0) > \frac{f(u)}{3}\right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{k-1}e^{-u^2/2\sigma^2}.
 	\end{equation*}
-	The highest order term in the denominator of  \eqref{eq:rat2} is of order $ u^{k-1}e^{-u^2/2\sigma^2} $. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty. $ Considering on the highest order term of the numerator then, it follows that \eqref{eq:rat2} goes to zero as $ u \rightarrow \infty $ because $ \mathbb{P}\left(U(t_0) > \frac{f(u)}{3}\right) \rightarrow 0 $ converges to 0. It follows that \eqref{eq:main1} converges to 0 and so in particular \eqref{eq:firstterm} converges to zero. Combining this with the results for the second and the third term in \eqref{eq:secondterms} yields the overall result.
+	The highest order term in the denominator of  \eqref{eq:rat2} is of order $ u^{k-1}e^{-u^2/2\sigma^2} $. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty$ including the $O(f(u)^{D-1}e^{-f(u)^2/18\sigma^2}) $ term discussed previously since $f(u) = \omega(u^2)$. Considering on the highest order term of the numerator then, it follows that \eqref{eq:rat2} goes to zero as $ u \rightarrow \infty $ because $ \mathbb{P}\left(W(t_0) > \frac{f(u)}{3}\right) \rightarrow 0 $ converges to 0. It follows that \eqref{eq:main1} converges to 0 and so in particular \eqref{eq:firstterm} converges to zero. Combining this with the results for the second and the third term in \eqref{eq:secondterms} yields the overall result.
 \end{proof}
 
 
@@ -846,15 +863,87 @@ Now we have
 	&\subseteq \left\lbrace  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} - \frac{\nabla^2 Y(t)}{Y(t_0)}   \right\rVert + \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace \\
 	&\subseteq  \left\lbrace  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} - \frac{\nabla^2 Y(t)}{Y(t_0)}   \right\rVert  > \frac{\eta}{2}, Y(t_0) > u \right\rbrace \cup  \left\lbrace   \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right\rbrace\\
 	&\subseteq  \left\lbrace  \left\lVert \nabla^2 Y(t_0) - \nabla^2 Y(t)  \right\rVert  > \frac{u\eta}{2}, Y(t_0) > u \right\rbrace \cup  \left\lbrace   \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right\rbrace\\
-	&\subseteq  \left\lbrace  \sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2D^{3/2}}, Y(t_0) > u \right\rbrace \cup  \left\lbrace   \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right\rbrace.
+	&\subseteq  \left\lbrace  \sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2D^{3/2}r\sqrt{2}}, Y(t_0) > u \right\rbrace \cup  \left\lbrace   \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right\rbrace,
 \end{align*}
-since 
+This follows since for $t, t_0 \in U_r(t_0)$,
 \begin{align*}
 	 \left\lVert \nabla^2 Y(t_0) - \nabla^2 Y(t)  \right\rVert &= \left(\sum_{i,j = 1}^D \left( \frac{\partial^2Y(t_0)}{\partial x_i x_j} - \frac{\partial^2Y(t)}{\partial x_i x_j}  \right)^2\right)^{1/2}\\
-	 &\leq \left( \sum_{i,j = 1}^D \sup_{s \in S} \left\lVert \nabla|_{s} \frac{\partial^2Y}{\partial x_i x_j}  \right\rVert ^2  \right)^{1/2} \\
-	 &= \left( \sum_{i,j = 1}^D \sum_{k = 1}^D \sup_{s \in S} (\nabla^3_{ijk} Y(s))^2 \right)^{1/2} \\
-	 &\leq D^{3/2}\sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|.
+	 &\leq \left( \sum_{i,j = 1}^D \sup_{s \in S} \left\lVert \nabla|_{s} \frac{\partial^2Y}{\partial x_i x_j}  \right\rVert ^2  \lVert t - t_0 \rVert^2 \right)^{1/2} \\
+	 &= \left( \sum_{i,j = 1}^D \sum_{k = 1}^D \sup_{s \in S} (\nabla^3_{ijk} Y(s))^2 \right)^{1/2}\lVert t - t_0 \rVert \\
+	 &\leq D^{3/2}r\sqrt{2}\sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|.
 \end{align*}
+It follows that we can bound $\mathbb{E}\left[ N_{\epsilon}1[A_u(t_0)] \right] $ by 
+\begin{align*}
+	&\int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[ \sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2D^{3/2}r\sqrt{2}}, Y(t_0) > u\right]\right] \,dt \\
+	&\quad\quad+ \int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[\left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u\right]\right] \,dt. . 
+\end{align*}
+Now, arguing as in the proof of Lemma \ref{nabla3}, (after taking the limit as $\epsilon \rightarrow 0$) we can bound 
+\begin{equation*}
+	\int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[ \sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2D^{3/2}r\sqrt{2}}, Y(t_0) > u\right]\right] \,dt 
+\end{equation*}
+above by 
+\begin{align*}
+	r^{-D}\int_{U_r(t_0)}\mathbb{P}\left(3 W(t) > \frac{\eta}{2Dr}\right)& \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
+	r^{-D}\int_{U_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
+\end{align*}
+We can bound the first term of this above by 
+\begin{equation*}
+	\mathbb{P}\left(3 \sup_{t\in S} W'(t) > \frac{\eta}{2Dr}\right)r^{-D}\int_{U_r(t_0)}  \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt.
+\end{equation*}
+Taking limits as $r \rightarrow 0$, this term converges to zero since the integral converges by Lesbesgue's continuity theorem and the fact that $	\mathbb{P}\left(3 \sup_{t\in S} W'(t) > \frac{\eta}{2Dr}\right) \rightarrow 0$ as $r \rightarrow 0$. The lower order terms in the numerator as negligible with respect to the denominator of XXX in the limit which converges and has a highest order term of the form $u^{k-1}e^{-u^2/2\sigma^2}$. 
+
+In particular, dividing by $\mathbb{P}\left( \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)$ and taking the limit as $r \rightarrow 0$, we have
+\begin{align*}
+	\mathbb{P}&\left(  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert> \eta|| \mathcal{M}_u(t_0)\right) \\
+	&\quad\quad\leq 	\mathbb{P}\left(  \sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2D^{3/2}h} \, \Big| \Big| \, \mathcal{M}_u(t_0)\right)
+	\\&\quad\quad\quad\quad+\frac{\mathbb{E}\left[\left| \det(\nabla^2 Y(t_0)) \right| 1\left[  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, Y(t_0) > u \right] \middle| \nabla Y(t_0) = 0 \right]}{\mathbb{E}\left[ \left| \det( \nabla^2 Y(t_0))\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]}.
+\end{align*}
+Taking the limit as $u \rightarrow \infty$, the first term converges to zero by Lemma \ref{nabla3}. Instead for the second term, let $ V = \nabla^2 Y(t_0) + \Lambda(t_0)Y(t_0) $, then the distribution of $ V $ conditional on $ \nabla Y(t_0) = 0 $ is Gaussian and doesn't depend on $ Y(t_0) $ (with pdf $p'_{V} := p_{V|\nabla Y(t_0) = 0} $). We can thus write (and expand as in \cite{Adler1981} Theorem 6.3.1) the numerator of the second term as
+\begin{align*}
+	&\left| \int_{u}^{\infty} \phi(y) \int_{\mathbb{R}^{D(D+1)/2}} \det\left( v - y\Lambda(t_0)\right) 1\left[ \left\lVert v\right\rVert > y\eta\right] p'_V(v) \,dv \,dy \right|\\
+	\\
+	& = \left| \int_{u}^{\infty} \phi(y) \int_{\mathbb{R}^{D(D+1)/2}} 1\left[ \left\lVert v \right\rVert > y \eta \right] \sum_{k = 0}^D b_k(v)y^k p'_V(v) \, dv\,dy \right|\\
+	&\leq \mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0  \right)\left| b_D \right|\int_u^{\infty} y^D\phi(y)  \,dy \\
+	&\hspace{3cm} + \sum_{k = 0}^{D-1} \int_{\mathbb{R}^{D(D+1)/2}} \left| b_k(v) \right|p'_V(v) \,dv \int_u^{\infty} y^k \phi(y)  \,dy
+\end{align*}
+since $ Y(t_0) $ is independent of $ \nabla Y(t_0) $. Here we have expanded the determinant in terms of some polynomials $ b_k, k = 0, 1\dots, D $. The last inequality holds because $ y \geq u $ implies that $ 1\left[ \left\lVert v \right\rVert > y \eta \right] \leq 1\left[ \left\lVert v \right\rVert > u \eta \right]$ and uses the fact that $ b_D = (-1)^D\det(\Lambda(t_0))$ is a constant and doesn't depend on $ v$ as
+\begin{equation*}
+	\det\left( v - y \Lambda(t_0)\right) = (-1)^D\det(\Lambda(t_0))\det\left( y - \Lambda(t_0)^{-1}v\right).
+\end{equation*}
+Arguing as in the proof of \cite{Adler1981} Theorem 6.3.1, we can expand the bound as
+\begin{equation}\label{eq:numexp}
+	\det(\Lambda(t_0))\mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0 \right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{D-1}e^{-u^2/2} + O\left( u^{-1} \right) u^{D-1}e^{-u^2/2}.
+\end{equation}
+% See RFT notes Section 6.3 for the integration! useful results
+% TODO Dan seems to say it should be O(u^-2) using some argument that the expection of the u^{-1} term cancels out. Need to check this.
+%V integrates out as the moments of V are finite wrt p_V'
+
+%A similar expansion shows that $ \mathbb{E}\left[ \left| \det \nabla^2 Y(t_0)\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right] $ equals
+%\begin{align*}
+%(-1)^D\mathbb{P}&\left( \nabla^2 Y(t_0) \prec 0 \middle| \nabla Y(t_0) = 0 \right)b_D\int_u^{\infty} y^D p_Y(y)   \,dy \\
+%&+ (-1)^D\sum_{k = 0}^{D-1} \int_u^{\infty} y^k p_Y(y)  \int_{V - y\Lambda(t_0) \prec 0 } b_k(z) p'_Z(z) \,dz  \,dy
+%\end{align*}
+%where $ z \prec 0 $ denotes that $ z $ is a uectorized symmetric negatiue definite matrix. Arguing as aboue, we can write this as
+%\begin{equation*}
+%\det(\Lambda(t_0))\mathbb{P}\left( \nabla^2 Y(t_0) \prec 0 \middle| \nabla Y(t_0) = 0 \right)u^{D-1}e^{-u^2/2} + O\left( u^{-1} \right) u^{N-1}e^{-u^2/2}.
+%\end{equation*}
+%
+%there exist constants $ c_{1,k}, c_{2,k} $ such that 
+%\begin{equation*}
+%c_{1,k} \leq \int_{z - \frac{y\Lambda}{\sigma^2} \prec 0 } b_k(z) p'_Z(z) \,dz \leq c_{2,k}
+%\end{equation*}
+%% NOTE to me: need to deal with the minus sign issue, think it just switches the direction so it doesn't matter!
+%
+%the $ k $th term in the sum can be bounded above and below by terms of the form $ q_k(u)e^{-u^2/2} $ for some $ k -1 $ degree polynomials $ q_k. $
+%
+%
+%$ Z $ is positive definite if $ \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \frac{\Lambda(t_0)}{\sigma^2}$ is. $ \frac{\Lambda(t_0)}{\sigma^2} $  is positive definite by assumption and $ \frac{\nabla^2 Y(t_0)}{Y(t_0)}  $ converges to zero a.s. as $ v \longrightarrow \infty$  so $ \mathbb{P}\left( Z \prec 0 \right) \longrightarrow 1.$ Now, integrating by parts, for $ k = 0, 1, \dots, D $, we can write
+%\begin{equation*}
+% \int_{v}^{\infty}y^k p_Y(y) = q_k(v)e^{-v^2/2} + c_k(1-\Phi(v))
+%\end{equation*}
+%where $ q_k(v) $ is a polynomial in $ v $ of degree $ k - 1 $, $ c_k $ is some constant and $ \Phi $ is the Gaussian cdf. Note that $ (1-\Phi(v)) \propto \int_{v}^\infty e^{-y^2/2}\,dy \leq \int_{v}^\infty y e^{-y^2/2} \,dy = -2e^{-v^2/2} $. 
+Instead the denominator of the second term has the form specified by Lemma \ref{lem:denom}. Taking ratios, the numerator and the denominator are dominated by their leading terms as $ u \rightarrow \infty$. In particular, $ \mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0  \right) \conv 0 $ and the sequence $a_u$ (from Lemma \ref{lem:denom}) converges to $ \det(\Lambda(t_0)) $ as $ u \rightarrow \infty$ so the ratio converges to 0 as $ u \rightarrow \infty $, as required.
+
 
 \subsubsection{Original proof}
 \begin{align}
@@ -922,18 +1011,7 @@ Arguing as in the proof of \cite{Adler1981} Theorem 6.3.1, we can expand the bou
 % See RFT notes Section 6.3 for the integration! useful results
 % TODO Dan seems to say it should be O(u^-2) using some argument that the expection of the u^{-1} term cancels out. Need to check this.
 %V integrates out as the moments of V are finite wrt p_V'
-Once more arguing as in the proof of \cite{Adler1981} Theorem 6.3.1, we can write  
-\begin{equation*}
-\mathbb{E}\left[ \left| \det \nabla^2 Y(t_0)\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]
-\end{equation*}
-as 
-\begin{equation}\label{eq:denomexp}
-a_u u^{D-1}e^{-u^2/2} + O\left( u^{-1} \right) u^{D-1}e^{-u^2/2}
-\end{equation}
-where $ a_u $ is a sequence such that
-\begin{equation*}
-\det(\Lambda(t_0))\left( 1 - O(u^{-1}) \right) \leq a_u \leq \det(\Lambda(t_0)).
-\end{equation*}
+
 %A similar expansion shows that $ \mathbb{E}\left[ \left| \det \nabla^2 Y(t_0)\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right] $ equals
 %\begin{align*}
 %(-1)^D\mathbb{P}&\left( \nabla^2 Y(t_0) \prec 0 \middle| \nabla Y(t_0) = 0 \right)b_D\int_u^{\infty} y^D p_Y(y)   \,dy \\
@@ -958,49 +1036,47 @@ where $ a_u $ is a sequence such that
 % \int_{v}^{\infty}y^k p_Y(y) = q_k(v)e^{-v^2/2} + c_k(1-\Phi(v))
 %\end{equation*}
 %where $ q_k(v) $ is a polynomial in $ v $ of degree $ k - 1 $, $ c_k $ is some constant and $ \Phi $ is the Gaussian cdf. Note that $ (1-\Phi(v)) \propto \int_{v}^\infty e^{-y^2/2}\,dy \leq \int_{v}^\infty y e^{-y^2/2} \,dy = -2e^{-v^2/2} $. 
-Taking the ratio of \eqref{eq:numexp} and  \eqref{eq:denomexp}, the numerator and the denominator are dominated by the leading terms as $ u \rightarrow \infty$. In particular, $ \mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0  \right) \conv 0 $ and $a_u$ converges to $ \det(\Lambda(t_0)) $ as $ u \rightarrow \infty$ so the ratio converges to 0 as $ u \rightarrow \infty $, as required.
+Instead the denominator has the form specified by Lemma \ref{lem:denom}. Taking ratios, the numerator and the denominator are dominated by their leading terms as $ u \rightarrow \infty$. In particular, $ \mathbb{P}\left( \left\lVert V \right\rVert > u\eta \middle| \nabla Y(t_0) = 0  \right) \conv 0 $ and the sequence $a_u$ (from Lemma \ref{lem:denom}) converges to $ \det(\Lambda(t_0)) $ as $ u \rightarrow \infty$ so the ratio converges to 0 as $ u \rightarrow \infty $, as required.
 
 \subsection{Proof of Proposition \ref{prop:deriv1}}\label{AA:deriv1proof}
 %For the second result, the proof proceeds in a similar fashion but is easier because the joint distribution of $ \left( \nabla Y(t), Y(t_0), \nabla Y(t_0) \nabla^2 Y(t) \right) $
-The proof proceeds in a similar fashion to that of Proposition \ref{prop:deriv2}. For, $ u > 0 $ let \\$ A_u'(t_0) = \left\lbrace  \left\lVert  \nabla Y(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace $,
+The proof proceeds in a similar fashion to that of Proposition \ref{prop:deriv2}. For, $ u > 0 $ let \\$ A_u'(t_0) = \left\lbrace  \left\lVert  \nabla Y(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace $, then
 \begin{equation}\label{eqdiv}
 \mathbb{P}\left( \left\lVert  \nabla Y(t_0) \right\rVert > \eta || \mathcal{M}_u(t_0)\right) 
 = \lim_{r \rightarrow 0} 
-\frac{\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u'(t_0)\right]\right]+ o(r^D)}
-{\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right] + o(r^D)}.
+\frac{r^{-D}\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u'(t_0)\right]\right]}
+{r^{-D}\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right]}
 \end{equation}
-Arguing as before, we need to evaluate
+Arguing as before, we can write the numerator as 
 \begin{equation}\label{eq:deriv1lim}
-\lim_{\epsilon \rightarrow 0}\int_{U_r(t_0)}\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A_u'(t_0)] \right]\,dt.
+r^{-D}\lim_{\epsilon \rightarrow 0}\int_{U_r(t_0)}\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A_u'(t_0)] \right]\,dt.
 \end{equation}
 in order to obtain an upper bound. Now for each $t \in U_r(t_0)$,
 \begin{align*}
 1&\left[ A_u'(t_0)\right] = 1\left[ \left\lVert \nabla Y(t_0) \right\rVert  > \eta, \left\lVert \nabla Y(t_0) - \nabla Y(t) \right\rVert > \frac{\eta}{2},  Y(t_0) > u\right] \\
 &\hspace{3cm} + 1\left[ \left\lVert \nabla Y(t_0) \right\rVert  > \eta, \left\lVert \nabla Y(t_0) - \nabla Y(t) \right\rVert \leq \frac{\eta}{2}, Y(t_0) > u \right]\\
-&\leq 1\left[ L' \left\lVert t_0 - t \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right] + 1\left[ \left\lVert \nabla Y(t) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right]\\
-& \leq  1\left[ \left| X(l) \right| \left\lVert t_0 - t \right\rVert > \frac{\eta}{2\left| \mathcal{V} \right|c'} \text{ for some } l \in \mathcal{V}, Y(t_0) > u \right] + 1\left[ \left\lVert \nabla Y(t) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right]\\
-& \leq \sum_{l \in \mathcal{V}}1\left[ \left| X(l) \right| \left\lVert t_0 - t \right\rVert > \frac{\eta}{2\left| \mathcal{V} \right|c'}, Y(t_0) > u \right] + 1\left[ \left\lVert \nabla Y(t) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right].
+&\leq 1\left[ D r\sup_{ij, s \in S} |\nabla^2_{ij} Y(s)| > \frac{\eta}{2}, Y(t_0) > u \right] + 1\left[ \left\lVert \nabla Y(t) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right],
 \end{align*}
-As such we can bound the integral in \eqref{eq:deriv1lim} by
+since $||t - t_0|| \leq r$ on $U_r(t_0)$. As such we can bound the integral in \eqref{eq:deriv1lim} by
 \begin{align*}
-&\sum_{l \in \mathcal{V}}\int_{U_r(t_0)}\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[  \left| X(l) \right| \left\lVert t_0 - t \right\rVert > \frac{\eta}{2\left| \mathcal{V} \right|c'}, Y(t_0) > u  \right] \right]\,dt \\
-&\hspace{3cm} +\int_{U_r(t_0)}\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|  1\left[ \left\lVert \nabla Y(t) \right\rVert  > \frac{\eta}{2\left| \mathcal{V} \right|c'}, Y(t_0) > u \right]\right]\,dt.
+&r^{-D}\int_{U_r(t_0)}\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[  \sup_{ij, s \in S} |\nabla^2_{ij} Y(s)| > \frac{\eta}{2Dr}, Y(t_0) > u  \right] \right]\,dt \\
+&\hspace{3cm} +r^{-D}\int_{U_r(t_0)}\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|  1\left[ \left\lVert \nabla Y(t) \right\rVert  > \frac{\eta}{2}, Y(t_0) > u \right]\right]\,dt.
 \end{align*}
-For $ \epsilon < \frac{\eta}{2\left| \mathcal{V} \right|c'}$ the second term is 0. Thus, using Assumption \ref{ass:tame} and applying Lemmas \ref{lem:bound} and \ref{lem:adlerconv} and the Dominated Convergence Theorem, the limit, (\ref{eq:deriv1lim}), is bounded above by
+For $ \epsilon < \frac{\eta}{2\left| \mathcal{V} \right|c'}$ the second term is 0. Moreover, arguing as in the proof of Lemma \ref{nabla3}, the first term can be bounded above by 
+	\begin{align*}
+	r^{-D}\int_{U_r(t_0)} \mathbb{E}&\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ 3 W'(t) > \frac{\eta}{2Dr}, Y(t_0) > u \right]  \right] \,dt\\
+	&+ r^{-D}\int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ 3A'\left\lVert \nabla Y(t)\right\rVert > \frac{\eta}{2Dr}, Y(t_0) > u \right]  \right] \,dt\\
+	&+ r^{-D}\int_{U_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ 3B'|Y(t_0)| > \frac{\eta}{2Dr}, Y(t_0) > u \right]  \right] \,dt
+\end{align*}
+where $W'(t) = \sup_{s \in S} \left| \nabla^3_{ij}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0) \right|$ for . Taking the limit as $\epsilon \rightarrow 0$ we obtain the following upper bound on \eqref{eq:deriv1lim}:
 \begin{align*}
-&\sum_{l \in \mathcal{V}}\int_{U_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right| 1\left[ \left| X(l) \right|\left\lVert t_0 - t \right\rVert > \frac{\eta}{2\left| \mathcal{V} \right|c'}, Y(t_0) > u\right] \middle| \nabla Y(t) = 0 \right]p_{\nabla Y(t)}(0) \,dt\\
-&\leq \sup_{s \in S} \mathbb{E}\left[ \det(\nabla^2 Y(s))^2 \middle| \nabla Y(s)= 0 \right]^{\frac{1}{2}} \sum_{l \in \mathcal{V}} \int_{U_r(t_0)} \mathbb{P}\left( \left| X(l) \right| > \frac{\eta}{2r\left| \mathcal{V} \right|c'} \middle| \nabla Y(t) = 0 \right)^{\frac{1}{2}} p_{\nabla Y(t)}(0) \,dt\\
-&\leq \sup_{s \in S} \mathbb{E}\left[ \det(\nabla^2 Y(s))^2 \middle| \nabla Y(s)= 0 \right] \frac{2r^{D+\frac{1}{2}}\left| \mathcal{V} \right|c'}{\eta^{\frac{1}{2}}} \sum_{l \in \mathcal{V}} \sup_{t \in U_r(t_0)}\mathbb{E}\left[ \left| X(l) \right| \middle| \nabla Y(t) = 0 \right]^{\frac{1}{2}}p_{\nabla Y(t)}(0).
+	&r^{-D}\int_{U_r(t_0)}\mathbb{P}\left(3 W'(t) > \frac{\eta}{2Dr}\right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &
+\hspace{1cm}+r^{-D}\int_{U_r(t_0)}\mathbb{P}\left(3 B'|Y(t_0)| > \frac{\eta}{2Dr} \right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &\hspace{4cm}+ 
+	r^{-D}\int_{U_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
 \end{align*}
-The middle inequality  follows by \cite{Adler2007}'s Lemma 11.2.5 and the final inequality follows by Markov's Theorem. The suprema are bounded above so this term is $ o(r^D) $ as $ r \rightarrow 0. $ As such
-\begin{equation*}
-r^{-D}\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u'(t_0)\right]\right] \longrightarrow 0
-\end{equation*}
-and so it follows that $\mathbb{P}\left( A_u'(t_0) || \mathcal{M}_u(t_0)\right)$ equals 0. Here we have used the fact that the limit as $ r \rightarrow 0 $, of $ r^{-D} $ times the denominator of \eqref{eqdiv}, equals 
-\begin{equation*}
-\mathbb{E}\left[ \left| \det \nabla^2 Y(t_0)\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]
-\end{equation*}
-(as in \eqref{eq:CSuse}) which is positive and therefore non-zero.
+Taking limits as $r \rightarrow 0$, the first two terms converge to zero by Lesbesgue's continuity theorem. The lower order terms in the numerator as negligible with respect to the denominator of XXX in the limit which converges and has a highest order term of the form $u^{k-1}e^{-u^2/2\sigma^2}$. As such it follows that $\mathbb{P}\left( \left\lVert  \nabla Y(t_0) \right\rVert > \eta || \mathcal{M}_u(t_0)\right) \rightarrow 0$ as $ u \rightarrow \infty$ as required.
+
+
 
 %% What happens here is that once you switch the integrals, X(l) is fixed. So for r s.t
 %X(l)r > eta/2 the indicator is zero so for sure the limit is zero no matter what power of r is used!!

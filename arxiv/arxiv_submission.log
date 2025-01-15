@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  12 JAN 2025 17:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  14 JAN 2025 12:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -458,7 +458,11 @@ File: l3backend-pdftex.def 2024-02-20 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count310
 \l__pdf_internal_box=\box62
 )
-(./arxiv_submission.aux)
+(./arxiv_submission.aux
+
+LaTeX Warning: Label `eq:numexp' multiply defined.
+
+)
 \openout1 = `arxiv_submission.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 44.
@@ -479,8 +483,7 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 44.
 LaTeX Font Info:    ... okay on input line 44.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 44.
 LaTeX Font Info:    ... okay on input line 44.
-
-(/usr/local/texlive/2024/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+ (/usr/local/texlive/2024/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count311
 \scratchdimen=\dimen175
@@ -581,7 +584,7 @@ cmr/m/it/12 be a con-vo-lu-tion field with twice dif-fer-en-tiable $\OML/cmm/m/
 it/12 D$\OT1/cmr/m/it/12 -dimensional
  []
 
-[4]
+
 Overfull \hbox (9.46745pt too wide) in paragraph at lines 130--132
 \OT1/cmr/m/n/12 means that non-degeneracy of $(\OML/cmm/m/it/12 Z\OT1/cmr/m/n/1
 2 (\OML/cmm/m/it/12 s\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ; \OMS/cmsy/m/n/12 r\OML
@@ -591,7 +594,7 @@ Overfull \hbox (9.46745pt too wide) in paragraph at lines 130--132
 -degeneracy
  []
 
-[5] [6] [7] [8] [9] [10]
+[4] [5] [6] [7] [8] [9] [10]
 Overfull \hbox (2.53696pt too wide) detected at line 406
 []
  []
@@ -623,65 +626,65 @@ Overfull \hbox (10.22658pt too wide) in paragraph at lines 641--643
  []
 
 [17] [18] [19]
-Overfull \hbox (4.78471pt too wide) detected at line 789
+Overfull \hbox (4.78471pt too wide) detected at line 806
 \U/msb/m/n/12 E[][] \OMS/cmsy/m/n/12 ! \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 :
  []
 
 [20]
 
-LaTeX Warning: Reference `eq:rat2' on page 21 undefined on input line 818.
+LaTeX Warning: Reference `eq:rat2' on page 21 undefined on input line 835.
 
 
-LaTeX Warning: Reference `eq:rat2' on page 21 undefined on input line 818.
+LaTeX Warning: Reference `eq:rat2' on page 21 undefined on input line 835.
 
 
-LaTeX Warning: Reference `eq:main1' on page 21 undefined on input line 818.
-
-
-Overfull \hbox (14.36452pt too wide) detected at line 850
-[]
- []
+LaTeX Warning: Reference `eq:main1' on page 21 undefined on input line 835.
 
 [21]
-Overfull \hbox (5.70097pt too wide) detected at line 876
+Overfull \hbox (33.14052pt too wide) detected at line 867
 []
  []
 
-[22]
-Overfull \hbox (31.13022pt too wide) detected at line 885
+[22] [23]
+Overfull \hbox (5.70097pt too wide) detected at line 965
+[]
+ []
+
+[24]
+Overfull \hbox (31.13022pt too wide) detected at line 974
 \OML/cmm/m/it/12 r [] [] c[] [] [][] \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 p[]\OT
 1/cmr/m/n/12 (0) \OML/cmm/m/it/12 dt:
  []
 
-[23] [24]
-Overfull \hbox (7.21954pt too wide) detected at line 988
+[25]
+Overfull \hbox (3.97867pt too wide) detected at line 1064
 []
  []
 
 
-Overfull \hbox (24.04802pt too wide) detected at line 994
+Overfull \hbox (11.07635pt too wide) detected at line 1070
 []
  []
 
-[25] [26]
-Overfull \hbox (2.92564pt too wide) detected at line 1074
+[26] [27]
+Overfull \hbox (2.92564pt too wide) detected at line 1150
 []
  []
 
-[27]
+[28] [29]
 
-LaTeX Warning: Reference `eq:main1' on page 28 undefined on input line 1110.
+LaTeX Warning: Reference `eq:main1' on page 30 undefined on input line 1186.
 
 ) (../discussion.tex
 
-Package natbib Warning: Citation `Davenport2021conv' on page 28 undefined on in
+Package natbib Warning: Citation `Davenport2021conv' on page 30 undefined on in
 put line 1.
 
-[28]) (../acknowledgements.tex) (./arxiv_submission.bbl [29])
+) (../acknowledgements.tex) (./arxiv_submission.bbl [30] [31])
 
 Package natbib Warning: There were undefined citations.
 
-[30] (./arxiv_submission.aux)
+[32] (./arxiv_submission.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -690,17 +693,20 @@ L3 programming layer <2024-02-20>
 
 LaTeX Warning: There were undefined references.
 
+
+LaTeX Warning: There were multiply-defined labels.
+
 Package rerunfilecheck Info: File `arxiv_submission.out' has not changed.
 (rerunfilecheck)             Checksum: 7E2005E365B98C25C15F1EDBD2568B3C;3726.
  ) 
 Here is how much of TeX's memory you used:
- 14077 strings out of 474116
- 219661 string characters out of 5743682
- 1952187 words of memory out of 5000000
- 36099 multiletter control sequences out of 15000+600000
+ 14082 strings out of 474116
+ 219710 string characters out of 5743682
+ 1951187 words of memory out of 5000000
+ 36100 multiletter control sequences out of 15000+600000
  570772 words of font info for 83 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,17n,79p,1442b,697s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,17n,79p,1442b,757s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><
@@ -719,10 +725,10 @@ ive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2024/t
 exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on arxiv_submission.pdf (30 pages, 367969 bytes).
+Output written on arxiv_submission.pdf (32 pages, 376510 bytes).
 PDF statistics:
- 641 PDF objects out of 1000 (max. 8388607)
- 567 compressed objects within 6 object streams
- 123 named destinations out of 1000 (max. 500000)
+ 655 PDF objects out of 1000 (max. 8388607)
+ 579 compressed objects within 6 object streams
+ 127 named destinations out of 1000 (max. 500000)
  169 words of extra memory for PDF output out of 10000 (max. 10000000)
 
