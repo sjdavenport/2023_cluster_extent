@@ -1,4 +1,4 @@
-\begin{thebibliography}{20}
+\begin{thebibliography}{22}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -64,6 +64,13 @@ Dan Cheng and Armin Schwartzman.
 \newblock \emph{Extremes}, 18\penalty0 (2):\penalty0 213--240,
   2015{\natexlab{b}}.
 
+\bibitem[Davenport et~al.(2023)Davenport, Schwarzman, Nichols, and
+  Telschow]{Davenport2023conv}
+Samuel Davenport, Armin Schwarzman, Thomas~E. Nichols, and Fabian Telschow.
+\newblock Robust {FWER} control in neuroimaging using {R}andom {F}ield
+  {T}heory: {R}iding the {S}u{RF} to continuous land {P}art 2.
+\newblock 2023.
+
 \bibitem[Eklund et~al.(2016)Eklund, Nichols, and Knutsson]{Eklund2016}
 Anders Eklund, Thomas~E Nichols, and Hans Knutsson.
 \newblock Cluster failure: Why fmri inferences for spatial extent have inflated
@@ -89,12 +96,19 @@ Mark Kac and David Slepian.
 \newblock \emph{The Annals of Mathematical Statistics}, 30\penalty0
   (4):\penalty0 1215--1228, 1959.
 
-\bibitem[Nosko(1969)]{Nosko1969}
+\bibitem[Nosko(1969{\natexlab{a}})]{Nosko1969}
 Vladimir~P Nosko.
 \newblock Local structure of {G}aussian random fields in the neighborhood of
   high-level shines.
 \newblock In \emph{Doklady Akademii Nauk}, volume 189, pages 714--717. Russian
-  Academy of Sciences, 1969.
+  Academy of Sciences, 1969{\natexlab{a}}.
+
+\bibitem[Nosko(1969{\natexlab{b}})]{Nosko1969c}
+VP~Nosko.
+\newblock The characteristics of excursions of gaussian homogeneous random
+  fields above a high level.
+\newblock In \emph{Proceedings of the USSR-Japan Symposium on Probability
+  (Harbarovsk, 1969). Novosibirak}, pages 216--222, 1969{\natexlab{b}}.
 
 \bibitem[Nosko(1988)]{Nosko1988}
 VP~Nosko.

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  14 JAN 2025 12:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  20 JAN 2025 16:43
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -562,129 +562,89 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (../abstract.tex) (../introduction.tex
 
 Package natbib Warning: Citation `Hayakaka2004' on page 1 undefined on input li
-ne 5.
+ne 6.
 
 [1
 
-{/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}])
-(../main_body.tex [2]
+{/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
 
-Package natbib Warning: Citation `TelschowFWER' on page 3 undefined on input li
-ne 86.
+LaTeX Warning: Reference `S:discussion' on page 2 undefined on input line 19.
 
-
-Package natbib Warning: Citation `Davenport2021conv' on page 3 undefined on inp
-ut line 86.
-
-[3]
-Overfull \hbox (10.01672pt too wide) in paragraph at lines 108--109
-[][]\OT1/cmr/bx/n/12 Lemma 2.4. []\OT1/cmr/m/it/12 Let $\OT1/cmr/m/n/12 (\OML/c
-mm/m/it/12 Y; X; \OMS/cmsy/m/n/12 V\OML/cmm/m/it/12 ; K\OT1/cmr/m/n/12 )$ \OT1/
-cmr/m/it/12 be a con-vo-lu-tion field with twice dif-fer-en-tiable $\OML/cmm/m/
-it/12 D$\OT1/cmr/m/it/12 -dimensional
- []
-
-
-Overfull \hbox (9.46745pt too wide) in paragraph at lines 130--132
-\OT1/cmr/m/n/12 means that non-degeneracy of $(\OML/cmm/m/it/12 Z\OT1/cmr/m/n/1
-2 (\OML/cmm/m/it/12 s\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ; \OMS/cmsy/m/n/12 r\OML
-/cmm/m/it/12 Z\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s\OT1/cmr/m/n/12 )\OML/cmm/m/it
-/12 ; \U/msb/m/n/12 V\OT1/cmr/m/n/12 (\OMS/cmsy/m/n/12 r[]\OML/cmm/m/it/12 Z\OT
-1/cmr/m/n/12 (\OML/cmm/m/it/12 s\OT1/cmr/m/n/12 ))[])[]$ is equiv-a-lent to non
--degeneracy
- []
-
-[4] [5] [6] [7] [8] [9] [10]
-Overfull \hbox (2.53696pt too wide) detected at line 406
+) (../main_body.tex [2] [3] [4] [5] [6]
+Overfull \hbox (2.53696pt too wide) detected at line 268
 []
  []
 
-[11] [12] [13] [14]
+[7] [8] [9] [10] [11]
 
-Package natbib Warning: Citation `Davenport2021conv' on page 15 undefined on in
-put line 578.
+LaTeX Warning: Reference `' on page 12 undefined on input line 466.
 
-[15]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 591.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 591.
-
-
-Overfull \hbox (15.43701pt too wide) detected at line 623
-[][] \OMS/cmsy/m/n/12 ^^T [][] [] [] \OML/cmm/m/it/12 L[] [][][] [][][]:
- []
-
-[16]
-Overfull \hbox (10.22658pt too wide) in paragraph at lines 641--643
+[12] (../discussion.tex) [13]
+Overfull \hbox (10.22658pt too wide) in paragraph at lines 669--671
 []\OT1/cmr/m/n/12 Because of Gaus-sian-ity, $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/
 12 is a con-tin-u-ous func-tion of $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/12 and $[
 ](\OML/cmm/m/it/12 Y\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ))$
  []
 
-[17] [18] [19]
-Overfull \hbox (4.78471pt too wide) detected at line 806
+[14] [15] [16] [17]
+Overfull \hbox (4.78471pt too wide) detected at line 853
 \U/msb/m/n/12 E[][] \OMS/cmsy/m/n/12 ! \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 :
  []
 
-[20]
 
-LaTeX Warning: Reference `eq:rat2' on page 21 undefined on input line 835.
-
-
-LaTeX Warning: Reference `eq:rat2' on page 21 undefined on input line 835.
+LaTeX Warning: Reference `eq:rat2' on page 18 undefined on input line 882.
 
 
-LaTeX Warning: Reference `eq:main1' on page 21 undefined on input line 835.
+LaTeX Warning: Reference `eq:rat2' on page 18 undefined on input line 882.
+
+
+LaTeX Warning: Reference `eq:main1' on page 18 undefined on input line 882.
+
+[18]
+Overfull \hbox (33.14052pt too wide) detected at line 913
+[]
+ []
+
+[19] [20]
+Overfull \hbox (5.70097pt too wide) detected at line 1011
+[]
+ []
 
 [21]
-Overfull \hbox (33.14052pt too wide) detected at line 867
-[]
- []
 
-[22] [23]
-Overfull \hbox (5.70097pt too wide) detected at line 965
-[]
- []
+LaTeX Warning: Reference `lem:detdiff' on page 22 undefined on input line 1013.
 
-[24]
-Overfull \hbox (31.13022pt too wide) detected at line 974
+
+
+Overfull \hbox (31.13022pt too wide) detected at line 1020
 \OML/cmm/m/it/12 r [] [] c[] [] [][] \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 p[]\OT
 1/cmr/m/n/12 (0) \OML/cmm/m/it/12 dt:
  []
 
-[25]
-Overfull \hbox (3.97867pt too wide) detected at line 1064
+[22] [23]
+Overfull \hbox (3.97867pt too wide) detected at line 1110
 []
  []
 
 
-Overfull \hbox (11.07635pt too wide) detected at line 1070
+Overfull \hbox (11.07635pt too wide) detected at line 1116
 []
  []
 
-[26] [27]
-Overfull \hbox (2.92564pt too wide) detected at line 1150
+[24] [25]
+Overfull \hbox (2.92564pt too wide) detected at line 1196
 []
  []
 
-[28] [29]
+[26]
 
-LaTeX Warning: Reference `eq:main1' on page 30 undefined on input line 1186.
+LaTeX Warning: Reference `eq:main1' on page 27 undefined on input line 1232.
 
-) (../discussion.tex
-
-Package natbib Warning: Citation `Davenport2021conv' on page 30 undefined on in
-put line 1.
-
-) (../acknowledgements.tex) (./arxiv_submission.bbl [30] [31])
+) (../acknowledgements.tex) (./arxiv_submission.bbl [27] [28])
 
 Package natbib Warning: There were undefined citations.
 
-[32] (./arxiv_submission.aux)
+[29] (./arxiv_submission.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -697,16 +657,16 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `arxiv_submission.out' has not changed.
-(rerunfilecheck)             Checksum: 7E2005E365B98C25C15F1EDBD2568B3C;3726.
+(rerunfilecheck)             Checksum: 1636804E7452A8839862E6D9164E6DB4;3993.
  ) 
 Here is how much of TeX's memory you used:
- 14082 strings out of 474116
- 219710 string characters out of 5743682
- 1951187 words of memory out of 5000000
- 36100 multiletter control sequences out of 15000+600000
- 570772 words of font info for 83 fonts, out of 8000000 for 9000
+ 14080 strings out of 474116
+ 219707 string characters out of 5743682
+ 1950187 words of memory out of 5000000
+ 36106 multiletter control sequences out of 15000+600000
+ 571393 words of font info for 85 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,17n,79p,1442b,757s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,17n,79p,1440b,618s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><
@@ -725,10 +685,10 @@ ive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2024/t
 exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on arxiv_submission.pdf (32 pages, 376510 bytes).
+Output written on arxiv_submission.pdf (29 pages, 360415 bytes).
 PDF statistics:
- 655 PDF objects out of 1000 (max. 8388607)
- 579 compressed objects within 6 object streams
- 127 named destinations out of 1000 (max. 500000)
- 169 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 617 PDF objects out of 1000 (max. 8388607)
+ 544 compressed objects within 6 object streams
+ 117 named destinations out of 1000 (max. 500000)
+ 161 words of extra memory for PDF output out of 10000 (max. 10000000)
 

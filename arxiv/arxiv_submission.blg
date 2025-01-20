@@ -51,51 +51,51 @@ Repeated entry---line 4 of file ../bibfiles/Books.bib
  :                ,
 I'm skipping whatever remains of this entry
 Warning--I didn't find a database entry for "Hayakaka2004"
-Warning--I didn't find a database entry for "TelschowFWER"
 Warning--I didn't find a database entry for "Davenport2021conv"
 Warning--empty publisher in Adler2010
 Warning--empty journal in Aronowich1986
 Warning--can't use both volume and number fields in Belyaev1967
+Warning--empty journal in Davenport2023conv
 Warning--can't use both volume and number fields in Nosko1969
-You've used 20 entries,
+You've used 22 entries,
             2773 wiz_defined-function locations,
-            744 strings with 8254 characters,
-and the built_in function-call counts, 9425 in all, are:
-= -- 846
-> -- 523
-< -- 18
-+ -- 180
-- -- 159
-* -- 757
-:= -- 1449
-add.period$ -- 64
-call.type$ -- 20
-change.case$ -- 108
-chr.to.int$ -- 19
-cite$ -- 44
-duplicate$ -- 427
-empty$ -- 778
-format.name$ -- 194
-if$ -- 1969
-int.to.chr$ -- 2
+            752 strings with 8675 characters,
+and the built_in function-call counts, 10398 in all, are:
+= -- 932
+> -- 572
+< -- 20
++ -- 198
+- -- 174
+* -- 828
+:= -- 1589
+add.period$ -- 70
+call.type$ -- 22
+change.case$ -- 119
+chr.to.int$ -- 20
+cite$ -- 49
+duplicate$ -- 479
+empty$ -- 862
+format.name$ -- 211
+if$ -- 2180
+int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 23
-newline$ -- 110
-num.names$ -- 80
-pop$ -- 217
+missing$ -- 25
+newline$ -- 120
+num.names$ -- 88
+pop$ -- 245
 preamble$ -- 1
-purify$ -- 91
+purify$ -- 100
 quote$ -- 0
-skip$ -- 327
+skip$ -- 366
 stack$ -- 0
-substring$ -- 405
-swap$ -- 45
-text.length$ -- 4
+substring$ -- 441
+swap$ -- 58
+text.length$ -- 5
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 205
-warning$ -- 4
-while$ -- 88
+type$ -- 227
+warning$ -- 5
+while$ -- 97
 width$ -- 0
-write$ -- 267
+write$ -- 291
 (There were 10 error messages)
