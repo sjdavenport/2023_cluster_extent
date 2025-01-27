@@ -55,12 +55,12 @@ Note that local non-degeneracy is weaker than the global non-degeneracy assumpti
 %Note that assumption b implies Dan's assumption!
 
 
-\subsection{HW distributia}
-The event that $ Y $ has a maximum at a point $ t_0 \in \text{int}(S)$ can be written as  
+\subsection{HW distributia}\label{SS:HW}
+The event that $ Y $ has a local maximum at a point $ t_0 \in \text{int}(S)$ can be written as  
 \begin{equation*}
 \mathcal{M}(t_0) := \left\lbrace \nabla Y(t_0) = 0 \text{ and } \nabla^2 Y(t_0) \prec 0 \right\rbrace 
 \end{equation*}
-This event has probability zero and so in order to condition on it we will invoke HW (horizontal window) distributions as in \cite{Adler1981}, \cite{Cau1999} and \cite{Cheng2015}. See \cite{Kac1959} for a discussion of the motivation behind using horizontal as opposed to vertical windowing. In particular given $ u \in \mathbb{R} $ we will want to condition on observing a maximum above a threshold $ u $ at $ t_0 $: conditioning on the event
+This event has probability zero and so in order to condition on it we will invoke HW (horizontal window) distributions as in \cite{Cau1999} and \cite{Cheng2015}. See \cite{Kac1959} for a discussion of the motivation behind using horizontal as opposed to vertical windowing. In particular given $ u \in \mathbb{R} $ we will want to condition on observing a maximum above a threshold $ u $ at $ t_0 $: conditioning on the event
 \begin{equation*}
 \mathcal{M}_u(t_0) := \mathcal{M}(t_0) \cap \left\lbrace Y(t_0) > u \right\rbrace.
 \end{equation*}
@@ -68,11 +68,12 @@ In order to do so, for $ T \subset S $ let
 \begin{equation*}
 \mathcal{M}(T) := \bigcup_{t \in T} \mathcal{M}(t).
 \end{equation*}
+%In what follows (except in Section \ref{SS:manifold} where it becomes necessary) we shall take the dependence on $Y$ to be implicit for convenience and write $\mathcal{M}(t_0) := \mathcal{M}(t_0, Y), \mathcal{M}_u(t_0) :=  \mathcal{M}_u(t_0, Y)$ and $\mathcal{M}(T) := \mathcal{M}(T, Y) $. 
 Then, given $ A \subseteq \mathcal{F} $, we define the probability of $ A $ HW-conditional on $ \mathcal{M}_u(t_0) $ to be 
 \begin{equation*}
-\mathbb{P}\left( A \, || \, \mathcal{M}_u(t_0) \right) := \lim_{r\rightarrow 0} \mathbb{P}\left( A | \mathcal{M}(U_{r}(t_0)), Y(t_0) > u  \right) =\lim_{r\rightarrow 0}  \frac{\mathbb{P}\left( A \cap \mathcal{M}(U_{r}(t_0)), Y(t_0) > u \right)}{\mathbb{P}\left(\mathcal{M}(U_{r}(t_0)), Y(t_0) > u\right)}
+\mathbb{P}\left( A \, || \, \mathcal{M}_u(t_0) \right) := \lim_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(U_{r}(t_0)), Y(t_0) > u  \right) =\lim_{r\rightarrow 0}  \frac{\mathbb{P}\left( A \cap \mathcal{M}(U_{r}(t_0)), Y(t_0) > u \right)}{\mathbb{P}\left(\mathcal{M}(U_{r}(t_0)), Y(t_0) > u\right)}
 \end{equation*}
-where for $ r > 0 $, $ U_{r}(t_0) $ is the $ D $-dimensional open cube of side length $ r $ centred at $ t_0. $ We can similarly define the probability of $ A $ HW-conditional on $ \mathcal{M}(t_0) $ to be
+where for $ r > 0 $, $ U_{r}(t_0) = \lbrace t \in S: ||t - t_0|| < r \rbrace$ is the $D$-dimensional open ball around $t_0$. We can similarly define the probability of $ A $ HW-conditional on $ \mathcal{M}(t_0) $ to be
 \begin{equation*}
 \mathbb{P}\left( A \, || \, \mathcal{M}(t_0) \right) = \lim_{r\rightarrow 0}  \frac{\mathbb{P}\left( A \cap \mathcal{M}(U_{r}(t_0)) \right)}{\mathbb{P}\left( \mathcal{M}(U_{r}(t_0)) \right)}.
 \end{equation*}
@@ -84,7 +85,7 @@ V_n \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} V
 %(using the later when $U $ and $ t_0  $ are clearly specified)
 (where $ t_0 $ is taken to be implicit) if for all $ \delta > 0 $, 
 \begin{equation*}
-\mathbb{P}\left(\left\lVert V_n -V \right\rVert > \delta ||\mathcal{M}_u(t_0) \right) \longrightarrow 0 \text{ as } n \rightarrow \infty.
+\mathbb{P}\left(\left\lVert V_n -V \right\rVert > \delta \, || \, \mathcal{M}_u(t_0) \right) \longrightarrow 0 \text{ as } n \rightarrow \infty.
 \end{equation*}
 % TODO? DO WE NEED THIS PART OF THE DEfINiTION? We can similarly define this notion conditional on $ \mathcal{M}(t_0) $, and in a slight abuse of notation will also write $ Z_n \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} Z $ in this case.
 %Note that we need $ t_0 $ to lie within the interior of $ S $ so that we can take open balls around it. (MAYBE COULD BE DROPPED by being more careful!)
@@ -92,8 +93,7 @@ We observe that
 \begin{equation*}
 \mathcal{M}(U_r(t_0)) = \left\lbrace \mu(U_r(t_0)) \geq 1 \right\rbrace .
 \end{equation*}
-where for $ T \subset S $, $ \mu(T) $ is the number of maxima of $ Y $ that lie within $ T. $ In order to evaluate HW probabilities we will take advantage of the fact that on a small ball the number of local maxima that occur is zero or one with high probability. As a result the probability of at least one maximum occurring is close to the expected number of maxima.
-The following Lemma, which is a generalization of part of the proof of \cite{Cheng2015}'s Theorem 2.1, formalizes this. Note that the conditions of \cite{Cheng2015} are satisfied given Assumption \ref{ass:tame} and the fact that $ Y $ is $ C^3 $ and $ S $ is compact.
+where for $ T \subset S $, $ \mu(T) $ is the number of local maxima of $ Y $ that lie within $ T. $ In order to evaluate HW probabilities we will take advantage of the fact that on a small ball the number of local maxima that occur is zero or one with high probability. As a result the probability of at least one maximum occurring is close to the expected number of local maxima. The following lemma, which is a generalization of part of the proof of \cite{Cheng2015}'s Theorem 2.1, formalizes this. 
 % TODO check if Assumtion 1d already provides the necessary condition for Dan's paper.
 \begin{lemma}\label{lem:order}
 	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $ S \subset \mathbb{R}^D $ which is locally non-degenerate at $t_0 \in \text{int}(S)$. Then, given $ A \subseteq \mathcal{F}$, as $ r \rightarrow 0 $ we have
@@ -142,7 +142,7 @@ Using this proposition we can prove the following characterization of the (scale
 \begin{proposition}\label{lem:expdist}
 	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $ S \subset \mathbb{R}^D $ which is locally non-degenerate at $t_0 \in \text{int}(S)$.  Then given $ x \geq 0$, as $ u \rightarrow \infty $,
 	\begin{equation*}
-	\mathbb{P}\left( u(Y(t_0)-u) > x || \mathcal{M}_u(t_0) \right) \conv e^{-x}.
+	\mathbb{P}\left( u(Y(t_0)-u) > x \, || \, \mathcal{M}_u(t_0) \right) \conv e^{-x}.
 	\end{equation*}
 	Furthermore,
 	\begin{equation*}
@@ -205,7 +205,7 @@ We need to show this holds $ HW $-conditional on $ t_0 $ being a maximum. To thi
 	\end{equation*}
 	Then, invoking HW conditioning,
 	\begin{align*}
-	\mathbb{P}&\left(  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0)  \right\rVert > \eta \, || \mathcal{M}_u(t_0)\right)\\
+	\mathbb{P}&\left(  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0)  \right\rVert > \eta \, \Big|\Big| \mathcal{M}_u(t_0)\right)\\
 	&\hspace{4cm}= \lim_{r \rightarrow 0}\frac{\mathbb{P}\left( \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)}{\mathbb{P}\left( \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)}\\
 	&\hspace{4cm}= \lim_{r \rightarrow 0} \frac{\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u(t_0)\right]\right]+ o(r^D)}{\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right] + o(r^D)},
 	\end{align*}
@@ -240,7 +240,9 @@ Because the derivative is zero at the maximum, we have the following result.
 %\end{proof}
 
 Propositions \ref{prop:deriv2} and \ref{prop:deriv1} are important because they allow us to understand how the field behaves HW conditional on there being a peak at a given point of a given height.
+\\
 
+In order to establish our upcoming results we will also need the following lemma which establishes HW convergence of the third derivatives above a function which increases at a faster than linear rate. 
 \begin{lemma}\label{nabla3}
 	Assume that $Y$ is a unit-variance mean-zero almost surely $C^3$ Gaussian random field. Let $f: \mathbb{R} \rightarrow \mathbb{R}$ be a function for which $ f(u) = \omega(u) $ as $u \rightarrow \infty$. Assume that $Y$ is locally non-degenerate at $t_0$ then we have that for each $1 \leq i,j,k \leq D$, for some compact set $S'$ such that $S' \subseteq \mybar{B}_\gamma(t_0)$, we have 
 	\begin{equation*}
@@ -249,7 +251,7 @@ Propositions \ref{prop:deriv2} and \ref{prop:deriv1} are important because they 
 \end{lemma}
 
 \section{Asymptotic distribution of the size of a cluster above a threshold}\label{S:Gform}
-In this section we will establish our main results. In particular we shall derive asymptotic HW distributions for the extent and volume of a cluster above a threshold in a mean-zero unit-variance Gaussian convolution field.
+In this section we will establish our main results given the results of the previous sections. In particular we shall derive asymptotic HW distributions for the extent and volume of a cluster above a threshold in a mean-zero unit-variance $C^3$ Gaussian random field.
 \subsection{Functional limit theorem for the exceedance}
 In order to proceed we require the following functional limit theorem which is established by leveraging Propositions \ref{prop:deriv2} and \ref{prop:deriv1} as well as Lemma \ref{nabla3}. 
 % TODO mention the model field here and its use in other papers!
@@ -261,7 +263,7 @@ In order to proceed we require the following functional limit theorem which is e
 	\end{equation*}
 \end{theorem}
 \begin{proof}
-	By local non-degeneracy there exists some $\gamma > 0$ such that \eqref{eq:eq} holds on $B_\gamma(0)$. Take $ u $ large enough so that $u^{-1}\text{diam}(E) < \gamma$. The set $ E $ is bounded so this is always possible and in particular it follows that the probabilities in the limit above are well-defined for large enough $ u $ (as it ensures that $tu^{-1} \in S$). Then,
+	By local non-degeneracy there exists some $\gamma > 0$ such that \eqref{eq:eq} holds on $B_\gamma(0) \subseteq S$. Take $ u $ large enough so that $u^{-1}\text{diam}(E) < \gamma$. The set $ E $ is bounded so this is always possible and in particular it follows that the probabilities in the limit above are well-defined for large enough $ u $ (as $tu^{-1} \in S$). Then,
 	\begin{align}
 	\mathbb{P}&\left.\left( \sup_{t \in E} \left|  u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t  \right| >\eta\,  \Big|\Big| \mathcal{M}_{u}(0) \right)\right. \label{al:1}\\
 	&\leq \mathbb{P}\left.\left( \sup_{t \in E} \left|  u(Y(t/u) - Y(0)) -t^T\nabla Y(0) -  \frac{t^T\nabla^2Y(0)t}{2u}   \right| > \frac{\eta}{3} \, \Big|\Big| \, \mathcal{M}_{u}(0) \right)\right.\label{eq:firstterm}\\
@@ -276,6 +278,10 @@ In order to proceed we require the following functional limit theorem which is e
 	As such the second term converges to 0 by applying Proposition \ref{prop:deriv1}. It similarly follows that the final term converges to zero by applying Proposition \ref{prop:deriv2}. Showing that the first term converges to zero is slightly more difficult and requires Taylor expanding the field, bounding the remainder using the supremum of the third dervatives and applying Lemma \ref{nabla3}, see Section \ref{proof:flim} for details. 
 %	is more difficult but can be shown using similar arguments. In this case, unlike for the second two terms, it is not possible to remove the supremum from the integral as easily. Instead we Taylor expand the kernel, allowing us to taking the supremum of the kernel. See Section \ref{proof:flim} for details.
 \end{proof}
+
+\begin{remark}
+	As a historical remark the original formulae for the asymptotic cluster extent and volume distributions (under stationarity) were first written down by Nosko in the later 1960s. However, as remarked in \cite{Adler1981}, these results were not formallly proven due to the lack of a functional limit theorem. Nosko subsequently formally proved these results in his \cite{Nosko1988} paper and the required functional limit theorem under stationarity. Our Theorem \ref{thm:flim} established the non-stationary version of the functional limit theorem which is needed to pave the way for the non-stationary asymptotic cluster extent and volume results (Theorems \ref{thm:33} and \ref{thm:clustervolume}) in the next two sections.
+\end{remark}
 \subsection{Asymptotic cluster extent distribution}\label{SS:CE}
 Let us define the excursion set
 \begin{equation*}
@@ -398,14 +404,14 @@ This result establishes that in the limit as $u \rightarrow \infty$, HW conditio
 \subsection{Asymptotic cluster volume distribution}
 Bounding limiting excursion using an elliptic paraboloid allows us to bound the superthreshold volume of the cluster,
 \begin{equation*}
-	\mu(c_u) := \int_{c_u} Y(t) - u \,dt,
+	v(c_u) := \int_{c_u} Y(t) - u \,dt,
 \end{equation*}
 in addition to its extent, conditional on an excursion. Formally, we have the following result.
 
 \begin{theorem}\label{thm:clustervolume}
 	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $ S \subset \mathbb{R}^D $ which satisfies Assumption \ref{ass:tame}. Then for all $ t_0 \in \text{int}(S) $ and $ x \geq 0, $
 	\begin{equation*}
-		\lim_{ u \rightarrow \infty} \mathbb{P}\left( (D+2)2^{-(D+2)/2}u^{D+1}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\mu(c_u) \geq x \,||\, \mathcal{M}_u(t_0) \right) = \exp\left(-x^{\frac{2}{D+2}}\right),
+		\lim_{ u \rightarrow \infty} \mathbb{P}\left( (D+2)2^{-(D+2)/2}u^{D+1}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}v(c_u) \geq x \,||\, \mathcal{M}_u(t_0) \right) = \exp\left(-x^{\frac{2}{D+2}}\right),
 	\end{equation*}
 	where $ \omega_D $ is the volume of the unit ball in $ \mathbb{R}^D. $
 \end{theorem}
@@ -436,20 +442,21 @@ Since $ Y(t/u) > u $ for $t \in c^*_u(E(h)) $ and $c^*_u(E(h)) \subseteq F_u^+(\
 \end{align*}
 where form of the integral follows from the fact that the volume (above 0) of an elliptic paraboloid of the form $ b -\frac{1}{2} t^T\Lambda(0) t $ is $ \frac{2^{(D+2)/2}}{D+2}b^{\frac{D+2}{2}}\omega_D\det\left(\Lambda(0)\right)^{-1/2} $ by Lemma \ref{epvol}. Now, arguing as in Section \ref{SS:CE} based on matching connected components, it follows that on this joint event the volume of $ c_u $ is
 \begin{align*}
-	\mu(c_u) &= u^{-D}\int_{c^*_u(E(h))} Y(t/u) - u \,dt\\ &\leq \frac{2^{(D+2)/2}}{(D+2)u^{D+1}}\left(u(Y(0) - u) + \epsilon\right)^{\frac{D+2}{2}} \omega_D\det(\Lambda(0))^{-1/2}.
+	v(c_u) &= u^{-D}\int_{c^*_u(E(h))} Y(t/u) - u \,dt\\ &\leq \frac{2^{(D+2)/2}}{(D+2)u^{D+1}}\left(u(Y(0) - u) + \epsilon\right)^{\frac{D+2}{2}} \omega_D\det(\Lambda(0))^{-1/2}.
 \end{align*}
 Arguing symmetrically we find that on this joint event, 
-$$	\mu(c_u) \geq \frac{2^{-(D-2)/2}}{(D+2)u^{D+1}}\left(u(Y(0) - u) - \epsilon\right)^{\frac{D+2}{2}} \omega_D\det(\Lambda(0))^{-1/2}.$$
+$$	v(c_u) \geq \frac{2^{-(D-2)/2}}{(D+2)u^{D+1}}\left(u(Y(0) - u) - \epsilon\right)^{\frac{D+2}{2}} \omega_D\det(\Lambda(0))^{-1/2}.$$
 The result then follows by arguing as in the proof of Theorem \ref{thm:33}, taking $ h = h(\epsilon) = \epsilon^{-1} $ and applying Proposition \ref{lem:expdist}.
 \end{proof}
-This result establishes that in the limit as $u \rightarrow \infty$, HW conditional on there being a maximum at $t_0$, $u^{\frac{2(D+1)}{D+2}}\mu(c_u)^{\frac{2}{D+2}}$ has an exponential distribution. This result generalizes the cluster volume results of \cite{Nosko1969c} and \cite{Nosko1988} to non-stationary Gaussian random fields.  Once again taking $\Lambda$ to be constant and applying Theorem \ref{thm:clustervolume} we recover the result under stationarity. 
+This result establishes that in the limit as $u \rightarrow \infty$, HW conditional on there being a maximum at $t_0$, $u^{\frac{2(D+1)}{D+2}}v(c_u)^{\frac{2}{D+2}}$ has an exponential distribution. This result generalizes the cluster volume results of \cite{Nosko1969c} and \cite{Nosko1988} to non-stationary Gaussian random fields.  Once again taking $\Lambda$ to be constant and applying Theorem \ref{thm:clustervolume} we recover the result under stationarity. 
 
 \section{Asymptotic properties of a superthreshold cluster of a random field on a manifold}\label{SS:manifold}
-Let $ (\mathcal{M}, g) $ be a $ D $-dimensional $ C^3 $ Riemannian manifold without boundary for some $D \in \mathbb{N}$. Let $ Y $ be a Gaussian random field defined on $\mathcal{M}$ which has almost surely $ C^3 $ sample paths. In this section we shall establish asymptotic properties of superthreshold excursions of $Y$ which are analogous to those from the previous section. To do so we shall require the following analogue of Assumption \ref{ass:tame}. 
-\begin{assumption}\label{assumption:2}
-	(Local non-degeneracy in a chart) We say that $Y$ is locally non-degenerate at $s\in \mathcal{M}$ if there exists
+\subsection{Assumptions }
+Let $ (\mathcal{S}, g) $ be a $ D $-dimensional $ C^3 $ Riemannian manifold without boundary for some $D \in \mathbb{N}$. Let $ Y $ be a Gaussian random field defined on $\mathcal{S}$ which has almost surely $ C^3 $ sample paths. In this section we shall establish asymptotic properties of superthreshold excursions of $Y$ which are analogous to those from the previous section. To do so we shall require the following analogue of Assumption \ref{ass:tame}. 
+\begin{definition}\label{assumption:2}
+	(Local non-degeneracy in a chart) We say that $Y$ is locally non-degenerate at $s\in \mathcal{S}$ if there exists
 	a $C^3$-chart $ (\,\mathcal{U}, \varphi \,) $ around
-	$ s $ mapping $\mathcal{U} \subset \mathcal{M}$ to an open set $\mathcal{V}\subset\mathbb{R}^D$, such that for each $ (x, y) \in \mathcal{V} \times \mathcal{V} $
+	$ s $ mapping $\mathcal{U} \subset \mathcal{S}$ to an open set $\mathcal{V}\subset\mathbb{R}^D$, such that for each $ (x, y) \in \mathcal{V} \times \mathcal{V} $
 	with $x \neq y$, the Gaussian random vector
 	$$ \Big(\, f^{\varphi}(x),
 	\nabla f^{\varphi}(x),
@@ -458,26 +465,62 @@ Let $ (\mathcal{M}, g) $ be a $ D $-dimensional $ C^3 $ Riemannian manifold with
 	\nabla f^{\varphi}(y),
 	\mathbf{vech}\big( \nabla^2{f^{\varphi}}(y) \big)^T \,\Big)^T $$
 	is non-degenerate in the sense that its covariance matrix is positive definite.
-\end{assumption}
+\end{definition}
+Note that this definition, analogously to Defintion XXX, is weaker than global non-degeneracy (condition (C2') of \cite{Cheng2015}) which requires non-degeneracy all across the manifold. We show this formally in Section XXX. 
+
 As the following lemma establishes, this definition is tied to any particular chart. If it holds for a given $C^3$  chart containing $s$ then it holds within any possible $C^3$ chart. 
 \begin{lemma}
-	(Local non-degeneracy is not chart specific) Assume that $Y$ is locally non-degenerate at $s \in \mathcal{M}$ with respect to the $C^3$ chart $(U, \varphi)$. Suppose further that $(\mathcal{U}', \phi)$ is another $C^3$ chart for which $s \in \mathcal{U}' \subset \mathcal{M}$. Then there exists $\mathcal{W} \subset \mathcal{M}$ such that $s \in \mathcal{W}$, and $Y$ is locally non-degenerate at $s \in \mathcal{M}$ with respect to the chart $(\mathcal{W}, \phi)$.
+	(Local non-degeneracy is not chart specific) Assume that $Y$ is locally non-degenerate at $s \in \mathcal{S}$ with respect to the $C^3$ chart $(U, \varphi)$. Suppose further that $(\mathcal{U}', \phi)$ is another $C^3$ chart for which $s \in \mathcal{U}' \subset \mathcal{S}$. Then there exists $\mathcal{W} \subset \mathcal{S}$ such that $s \in \mathcal{W}$, and $Y$ is locally non-degenerate at $s \in \mathcal{S}$ with respect to the chart $(\mathcal{W}, \phi)$.
 \end{lemma}
 
-For each $ r> 0 $, let $B_r(t) = \lbrace s \in \mathcal{M}: d_g(t, s) < r \rbrace$, where $d_g$ is the distance metric induced by the Riemannian metric $g$. HW conditioning can be defined as in Section \ref{}, by replacing $U_r(t_0)$ by $B_r(t_0)$. 
+\subsection{HW consistency and convergence on a manifold}
+Before extending the notion of HW-distributions to the manifold we first establish that our HW convergence results of the previous sections, whilst stated in terms of the balls which arise from the Euclidean metric, do not in fact rely on the choice of metric. To that end we have the following result. 
+\begin{proposition}
+	Given a metric $d$ on $\mathbb{R}^D$ let $U_r(t_0) := \lbrace t\in \mathbb{R}^D: d(t, t_0) < r\rbrace$ and define the HW distributa of Section XXX in terms of this ball. Then the results of Sections XXX and XXX still hold with respect to this defintion. 
+\end{proposition}
+Having established this, in order to define HW-distributions and convergence on the manfiold we define them with respect to the Reimannian metric $g$. In particular for each $ r> 0 $, let $B_r(t) := \lbrace s \in \mathcal{S}: d_g(t, s) < r \rbrace$, where $d_g$ is the distance metric induced by the Riemannian metric $g$. HW conditioning can be defined as in Section \ref{SS:HW}, by replacing $U_r(t_0)$ by $B_r(t_0)$. In particular for $\mathcal{A} \subseteq \mathcal{F}$ and $t_0 \in \mathcal{S}$, we define
+\begin{equation*}
+	\mathbb{P}_g\left( A \, || \, \mathcal{M}_u(t_0) \right) := \lim_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(B_{r}(t_0)), Y(t_0) > u  \right) =\lim_{r\rightarrow 0}  \frac{\mathbb{P}\left( A \cap \mathcal{M}(B_{r}(t_0)), Y(t_0) > u \right)}{\mathbb{P}\left(\mathcal{M}(B_{r}(t_0)), Y(t_0) > u\right)}
+\end{equation*}
 
-We are now able to establish analogous results to Theorems \ref{thm:33} and XXX. 
+The next lemma will be crucial in allowing us to extend the results of the previous sections to the setting of manifolds.
+\begin{lemma}
+	(HW convergence to zero on the manifold is equivalent to HW convergence to zero with the respective chart) Given $s \in \mathcal{S}$ suppose that $(U, \varphi)$ is a chart containing $s$. Then $\mathbb{P}_g\left( A \, || \, \mathcal{M}_u(t_0, Y) \right) = \mathbb{P}\left( A \, || \, \mathcal{M}_u(t_0, Y \circ \varphi^{-1}) \right) \rightarrow 0$ as $u \rightarrow \infty$. 
+\end{lemma}
+%\begin{lemma}
+%	(HW convergence to zero on the manifold is equivalent to HW convergence to zero with the respective chart) Given $s \in \mathcal{S}$ suppose that $(U, \varphi)$ is a chart containing $s$. Then $\mathbb{P}_g\left( A \, || \, \mathcal{M}_u(t_0, Y) \right) \rightarrow 0$ as $u \rightarrow \infty$ if and only if $\mathbb{P}\left( A \, || \, \mathcal{M}_u(t_0, Y \circ \varphi^{-1}) \right) \rightarrow 0$ as $u \rightarrow \infty$. 
+%\end{lemma}
+
+
+
+\subsection{Asymptotic superthreshold cluster extent and volume distributions on a manifold}
+We are now able to establish analogous results to Theorems \ref{thm:33} and \ref{thm:clustervolume}. In particular let $\text{Vol}_g$ represent the volume element induced by the metric $g$ and define
+\begin{equation*}
+	\lambda(c_u) = \int_{c_u} \, \text{Vol}_g 
+\end{equation*}
+to be the extent of $c_u$. We then have the following asymptotic excursion distributions.
 \begin{theorem}\label{thm:334}
-	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $ S \subset \mathbb{R}^D $ which satisfies Assumption \ref{ass:tame}.Then for all $ t_0 \in \text{int}(S) $ and $ x \geq 0, $
+	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $\mathcal{S}$ which is locally non-degenerate for some $ t_0 \in \text{int}(S) $. Then for all $ x \geq 0, $
 	\begin{equation*}
 		\lim_{ u \rightarrow \infty} \mathbb{P}\left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \geq x \,||\, \mathcal{M}_u(t_0) \right) = \exp(-x^{2/D}),
 	\end{equation*}
 	where $ \omega_D $ is the volume of the unit ball in $ \mathbb{R}^D. $
 \end{theorem}
-
+Moreover letting
+\begin{equation*}
+	v(c_u) := \int_{c_u} \left( Y- u \right) \, \text{Vol}_g
+\end{equation*}
+be the volume of the superthreshold cluster, we have the following result.
+\begin{theorem}\label{thm:clustervolume2}
+	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $\mathcal{S}$ which is locally non-degenerate for some $ t_0 \in \text{int}(S) $. Then for all $ x \geq 0, $
+	\begin{equation*}
+		\lim_{ u \rightarrow \infty} \mathbb{P}\left( (D+2)2^{-(D+2)/2}u^{D+1}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}v(c_u) \geq x \,||\, \mathcal{M}_u(t_0) \right) = \exp\left(-x^{\frac{2}{D+2}}\right),
+	\end{equation*}
+	where $ \omega_D $ is the volume of the unit ball in $ \mathbb{R}^D. $
+\end{theorem}
 These results establish that the exponential asymptotic nature of the extent and volume of superthreshold clusters also holds on manifolds. 
 
-\section{Discussion}
+\section{Discussion}\label{S:discussion}
 \input{../discussion.tex}
 
 %\section{Application to convolution fields}
@@ -734,7 +777,7 @@ Note that if $ V $ and $ W $ are non-degenerate Gaussian vectors then $ p_{V|W}(
 
 We will also make use of the following Lemma in the proof of Theorem \ref{thm:flim}.
 \begin{lemma}\label{lemlem}
- 	Given an almost surely continuous random field $Y$ on a compact domain $S \subset \mathbb{R}^D$ and a vector valued random variable $X$ (both defined on the same probability space), suppose that $(Y(t), t \in T)$ is independent of $X$ for all finite subsets $ T \subseteq \mathcal{S}$. Then $\sup_{t\in S} Y(t)$ is independent of $X$. 
+ 	Given an almost surely continuous random field $Y$ on a compact domain $S \subset \mathbb{R}^D$ and a vector valued random variable $X$ (both defined on the same probability space), suppose that $(Y(t), t \in T)$ is independent of $X$ for all finite subsets $ T \subseteq \mathcal{M}$. Then $\sup_{t\in S} Y(t)$ is independent of $X$. 
 \end{lemma}
 \begin{proof}
 	Since $S$ is a compact subset of $\mathbb{R}^D$, $S$ is separable and so has a countably dense separating set $D$. Moreover, as $S$ is a metric space, there exists an increasing sequence of finite sets $(D_n)_{n \in \mathbb{N}} \subseteq S$ with $\cup_n D_n = D$ . Since $Y$ is almost surely continuous it follows almost surely that 
@@ -1089,7 +1132,7 @@ Instead the denominator has the form specified by Lemma \ref{lem:denom}. Taking 
 %For the second result, the proof proceeds in a similar fashion but is easier because the joint distribution of $ \left( \nabla Y(t), Y(t_0), \nabla Y(t_0) \nabla^2 Y(t) \right) $
 The proof proceeds in a similar fashion to that of Proposition \ref{prop:deriv2}. For, $ u > 0 $ let \\$ A_u'(t_0) = \left\lbrace  \left\lVert  \nabla Y(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace $, then
 \begin{equation}\label{eqdiv}
-\mathbb{P}\left( \left\lVert  \nabla Y(t_0) \right\rVert > \eta || \mathcal{M}_u(t_0)\right) 
+\mathbb{P}\left( \left\lVert  \nabla Y(t_0) \right\rVert > \eta \, || \, \mathcal{M}_u(t_0)\right) 
 = \lim_{r \rightarrow 0} 
 \frac{r^{-D}\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u'(t_0)\right]\right]}
 {r^{-D}\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right]}
@@ -1154,83 +1197,85 @@ Taking limits as $r \rightarrow 0$, the first two terms converge to zero by Lesb
 	This converges to zero as $u \rightarrow \infty$ by muliple applications of Lemma \ref{nabla3}.
 	\end{proof}
 
-	\subsection{deprecated}
-	Now, as in the proof of Proposition \ref{prop:deriv2}, applying Lemma \ref{lem:order}, 
-	\begin{equation}\label{eq:rat}
-	\lim_{r \rightarrow 0} \frac{\mathbb{P}\left( A_u', \mathcal{M}_u(U_r(0)) \right)}{\mathbb{P}\left( \mathcal{M}_u(U_r(0)), Y(0) > u  \right)} = \lim_{r \rightarrow 0} \frac{\mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right] + o(r^D)}{\mathbb{E}\left[ \mu(U_r(0))1[ Y(0) > u ]\right] + o(r^D)}
-	\end{equation}
-	where $ A_u' = \left\lbrace \sum_{i,j,k = 1}^D \frac{h^3}{2u^2} \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| > \eta, Y(0) > u \right\rbrace $ and in particular,
-	\begin{equation*}
-	\mathbb{E}\left[\mu(U_r(0))1[A_u'] \right] \leq \lim_{\epsilon \rightarrow 0}\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right].
-	\end{equation*}
-	where $ N_{\epsilon} $ is defined as in the proof of Proposition \ref{prop:deriv2}. For $ \epsilon > 0 $,
-	\begin{equation*}
-	\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right] \leq \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1[A_u'] \right] \,dt.
-	\end{equation*}
-	Arguing as in the proof of Proposition \ref{prop:deriv1},
-	\begin{equation*}
-	1\left[A_u'\right] 
-	\leq \sum_{i,j,k = 1}^D1\left[ \frac{h^3}{2u^2} \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| > \frac{\eta}{D^3}, Y(0) > u \right] 
-	\end{equation*}
-	and so the integral is bounded by 
-	\begin{equation}\label{eqint}
-	\sum_{i,j,k = 1}^D\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3}{2u^2} \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt.
-	\end{equation}
-	For each $ 1 \leq i,j,k \leq D, $ we have $ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla^T Y(t) -b_s Y(0) + a_{s,t}\nabla^T Y(t) + b_s Y(0) $ and so 
-	\begin{equation*}
-		 \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| \leq \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(0)\right| + A\left\lVert \nabla Y(t)\right\rVert + B |Y(0)|
-	\end{equation*}
-	where we define $ a_{t,s} = \cov(\nabla^3_{ijk} Y(s), \nabla Y(t))\cov( \nabla Y(t))^{-1} $ and $ A = \sup_{s \in S} ||a_{t,s}|| $ and $ B = \sup_{s \in S} b_s. $ Letting $ W(t) = \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(0) \right| $, we can bound the $ ijk $th integral in \eqref{eqint} by 
-	\begin{align*}
-		\int_{U_r(0)} \mathbb{E}&\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt\\
-		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3A\left\lVert \nabla Y(t)\right\rVert}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt\\
-		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3B|Y(0)|}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt
-	\end{align*}
-	The middle term above is equal to zero for all sufficiently small $ \epsilon $ and the third term can be seen to be $ O(u^{D-1}e^{-u^4/2\sigma^2}) $ by arguing as in the proof of Proposition \ref{prop:deriv2}. For the first term, let $ L_t = \mathbb{E}\left( Y(0)\nabla Y(t) \right) $, then $ V(t) := \nabla^2 Y(t) -  Y(0)L_t$ is independent of $ Y(0) $ for all $ t. $ Moreover,
-	\begin{equation*}
-		\det\left( \nabla^2 Y(t)\right) =\det\left( V(t) + Y(0)L_t \right) = (-1)^D\det(L_t)\det\left( Y(0) + L_t^{-1}V(t)\right) = 
-	\end{equation*}
-	As such we can write 
-	\begin{align*}
-		&\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt \\
-		&\hspace{0.5cm}=\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|\det(L_t)\det\left( Y(0) + L_t^{-1}V(t)\right) \right|1\left[ \frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt.
- 	\end{align*}
- 	The leading term of this integral (in $Y(0)$) is
- 	\begin{align*}
- 	\int_{U_r(0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ \frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt\\
- 	&=\int_{U_r(0)} \mathbb{P}\left(\frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}\right)\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \right] \,dt
- 	\end{align*}
- 	where the equality follows as $W(t)$ is independent of $Y(0)$ and $\nabla Y(t)$ by Lemma \ref{lemlem}. By Lemma \ref{lem:adlerconv}, as $ \epsilon \rightarrow 0, $
- 	$$\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \right] \rightarrow \mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle| \nabla Y(t) = 0 \right]. $$ As such by the Dominated Convergence Theorem, the leading term converges to 
- 	\begin{equation*}
- 		\int_{U_r(0)} \mathbb{P}\left(\frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}\right)\mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle| \nabla Y(t) = 0 \right]  \,dt
- 	\end{equation*}
- 	as $ \epsilon $ tends to 0. We can write the lower order terms as 
- 	\begin{align*}
- 		\int_{U_r(0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(0)) \right|1\left[ \frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt\\
- 		&\leq\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(0)) \right|1\left[ Y(0) > u \right]  \right] \,dt\\
- 		& \underset{\epsilon \rightarrow 0}{\longrightarrow}
- 		\int_{U_r(0)} \mathbb{E}\left[ \left|p_t(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(t) = 0 \right] \,dt
- 	\end{align*}
-	where for each $ t, $ $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $ The final convergence step follows by Lemma \ref{lemlem}. Combining these bounds over all $i,j,k$ it follows that $ \mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right] $ is bounded above by
-	\begin{align*}
-		D^3\int_{U_r(0)}\mathbb{P}\left(\frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}\right)& \mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
-		D^3 \int_{U_r(0)} \mathbb{E}\left[ \left|p_t(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
-	\end{align*}
-	plus lower order terms.	It follows, applying Lebesgue's continuity theorem, that we can bound $ \lim_{r \rightarrow 0} r^{-D}\mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right]  $ by
-	\begin{align*}
-		D^3\mathbb{P}\left(\frac{U(0)h^3}{2u^2} > \frac{\eta}{3D^3}\right) &\mathbb{E}\left[|Y(0)^D \det(\Lambda(0))| 1\left[ Y(0) > u \right]  \middle| \nabla Y(0) = 0 \right]\\
-		&+ D^3\mathbb{E}\left[ \left|p_0(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(0) = 0 \right]
-	\end{align*}
-	since $ L_0 = \mathbb{E}\left(Y(0)\nabla Y(0)\right) = -\Lambda(0) $. Arguing as in the proof of XXX, the second term bounded above by a polynomial in $u$ of degree $ D-2$. As such the first term dominates. Now, since $ Y(0) $ is independent of $ \nabla Y(0), $ it follows that
-	\begin{equation*}
-		\mathbb{E}\left[|Y(0)^D | 1\left[ Y(0) > u \right]  \middle| \nabla Y(0) = 0 \right] = 	\mathbb{E}\left[|Y(0)^D | 1\left[ Y(0) > u \right] \right] \int_{u}^{\infty} y^D \phi(y) \,dy.
-	\end{equation*}
-	and so the highest order term in the numerator is
-	\begin{equation*}
-		\det(\Lambda(0))\mathbb{P}\left(\frac{U(0)h^3}{2u^2} > \frac{\eta}{3D^3}\right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{k-1}e^{-u^2/2\sigma^2}.
-	\end{equation*}
-	The highest order term in the denominator of  \eqref{eq:rat} is of order $ u^{k-1}e^{-u^2/2\sigma^2} $. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty. $ Considering on the highest order term of the numerator then, it follows that \eqref{eq:rat} goes to zero as $ u \rightarrow \infty $ because $ \mathbb{P}\left(\frac{U(0)h^3}{2u^2} > \frac{\eta}{3D^3}\right) \rightarrow 0 $ converges to 0. It follows that \eqref{eq:main1} converges to 0 and so in particular \eqref{eq:firstterm} converges to zero. Combining this with the results for the second and the third term in \eqref{eq:secondterms} yields the overall result.
+\subsection{Proofs for Section \ref{SS:manifold}}
+
+%	\subsection{deprecated}
+%	Now, as in the proof of Proposition \ref{prop:deriv2}, applying Lemma \ref{lem:order}, 
+%	\begin{equation}\label{eq:rat}
+%	\lim_{r \rightarrow 0} \frac{\mathbb{P}\left( A_u', \mathcal{M}_u(U_r(0)) \right)}{\mathbb{P}\left( \mathcal{M}_u(U_r(0)), Y(0) > u  \right)} = \lim_{r \rightarrow 0} \frac{\mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right] + o(r^D)}{\mathbb{E}\left[ \mu(U_r(0))1[ Y(0) > u ]\right] + o(r^D)}
+%	\end{equation}
+%	where $ A_u' = \left\lbrace \sum_{i,j,k = 1}^D \frac{h^3}{2u^2} \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| > \eta, Y(0) > u \right\rbrace $ and in particular,
+%	\begin{equation*}
+%	\mathbb{E}\left[\mu(U_r(0))1[A_u'] \right] \leq \lim_{\epsilon \rightarrow 0}\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right].
+%	\end{equation*}
+%	where $ N_{\epsilon} $ is defined as in the proof of Proposition \ref{prop:deriv2}. For $ \epsilon > 0 $,
+%	\begin{equation*}
+%	\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right] \leq \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1[A_u'] \right] \,dt.
+%	\end{equation*}
+%	Arguing as in the proof of Proposition \ref{prop:deriv1},
+%	\begin{equation*}
+%	1\left[A_u'\right] 
+%	\leq \sum_{i,j,k = 1}^D1\left[ \frac{h^3}{2u^2} \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| > \frac{\eta}{D^3}, Y(0) > u \right] 
+%	\end{equation*}
+%	and so the integral is bounded by 
+%	\begin{equation}\label{eqint}
+%	\sum_{i,j,k = 1}^D\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3}{2u^2} \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| > \frac{\eta}{D^3}, Y(0) > u \right]  \right] \,dt.
+%	\end{equation}
+%	For each $ 1 \leq i,j,k \leq D, $ we have $ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla^T Y(t) -b_s Y(0) + a_{s,t}\nabla^T Y(t) + b_s Y(0) $ and so 
+%	\begin{equation*}
+%		 \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) \right| \leq \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(0)\right| + A\left\lVert \nabla Y(t)\right\rVert + B |Y(0)|
+%	\end{equation*}
+%	where we define $ a_{t,s} = \cov(\nabla^3_{ijk} Y(s), \nabla Y(t))\cov( \nabla Y(t))^{-1} $ and $ A = \sup_{s \in S} ||a_{t,s}|| $ and $ B = \sup_{s \in S} b_s. $ Letting $ W(t) = \sup_{s \in S} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(0) \right| $, we can bound the $ ijk $th integral in \eqref{eqint} by 
+%	\begin{align*}
+%		\int_{U_r(0)} \mathbb{E}&\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt\\
+%		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3A\left\lVert \nabla Y(t)\right\rVert}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt\\
+%		&+ \int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{h^3B|Y(0)|}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt
+%	\end{align*}
+%	The middle term above is equal to zero for all sufficiently small $ \epsilon $ and the third term can be seen to be $ O(u^{D-1}e^{-u^4/2\sigma^2}) $ by arguing as in the proof of Proposition \ref{prop:deriv2}. For the first term, let $ L_t = \mathbb{E}\left( Y(0)\nabla Y(t) \right) $, then $ V(t) := \nabla^2 Y(t) -  Y(0)L_t$ is independent of $ Y(0) $ for all $ t. $ Moreover,
+%	\begin{equation*}
+%		\det\left( \nabla^2 Y(t)\right) =\det\left( V(t) + Y(0)L_t \right) = (-1)^D\det(L_t)\det\left( Y(0) + L_t^{-1}V(t)\right) = 
+%	\end{equation*}
+%	As such we can write 
+%	\begin{align*}
+%		&\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt \\
+%		&\hspace{0.5cm}=\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|\det(L_t)\det\left( Y(0) + L_t^{-1}V(t)\right) \right|1\left[ \frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt.
+% 	\end{align*}
+% 	The leading term of this integral (in $Y(0)$) is
+% 	\begin{align*}
+% 	\int_{U_r(0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ \frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt\\
+% 	&=\int_{U_r(0)} \mathbb{P}\left(\frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}\right)\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \right] \,dt
+% 	\end{align*}
+% 	where the equality follows as $W(t)$ is independent of $Y(0)$ and $\nabla Y(t)$ by Lemma \ref{lemlem}. By Lemma \ref{lem:adlerconv}, as $ \epsilon \rightarrow 0, $
+% 	$$\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \right] \rightarrow \mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle| \nabla Y(t) = 0 \right]. $$ As such by the Dominated Convergence Theorem, the leading term converges to 
+% 	\begin{equation*}
+% 		\int_{U_r(0)} \mathbb{P}\left(\frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}\right)\mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle| \nabla Y(t) = 0 \right]  \,dt
+% 	\end{equation*}
+% 	as $ \epsilon $ tends to 0. We can write the lower order terms as 
+% 	\begin{align*}
+% 		\int_{U_r(0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(0)) \right|1\left[ \frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}, Y(0) > u \right]  \right] \,dt\\
+% 		&\leq\int_{U_r(0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(0)) \right|1\left[ Y(0) > u \right]  \right] \,dt\\
+% 		& \underset{\epsilon \rightarrow 0}{\longrightarrow}
+% 		\int_{U_r(0)} \mathbb{E}\left[ \left|p_t(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(t) = 0 \right] \,dt
+% 	\end{align*}
+%	where for each $ t, $ $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $ The final convergence step follows by Lemma \ref{lemlem}. Combining these bounds over all $i,j,k$ it follows that $ \mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right] $ is bounded above by
+%	\begin{align*}
+%		D^3\int_{U_r(0)}\mathbb{P}\left(\frac{W(t)h^3}{2u^2} > \frac{\eta}{3D^3}\right)& \mathbb{E}\left[|Y(0)^D \det(L_t)| 1\left[ Y(0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
+%		D^3 \int_{U_r(0)} \mathbb{E}\left[ \left|p_t(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
+%	\end{align*}
+%	plus lower order terms.	It follows, applying Lebesgue's continuity theorem, that we can bound $ \lim_{r \rightarrow 0} r^{-D}\mathbb{E}\left[ \mu(U_r(0))1[A_u'] \right]  $ by
+%	\begin{align*}
+%		D^3\mathbb{P}\left(\frac{U(0)h^3}{2u^2} > \frac{\eta}{3D^3}\right) &\mathbb{E}\left[|Y(0)^D \det(\Lambda(0))| 1\left[ Y(0) > u \right]  \middle| \nabla Y(0) = 0 \right]\\
+%		&+ D^3\mathbb{E}\left[ \left|p_0(Y(0)) \right|1\left[ Y(0) > u \right] | \nabla Y(0) = 0 \right]
+%	\end{align*}
+%	since $ L_0 = \mathbb{E}\left(Y(0)\nabla Y(0)\right) = -\Lambda(0) $. Arguing as in the proof of XXX, the second term bounded above by a polynomial in $u$ of degree $ D-2$. As such the first term dominates. Now, since $ Y(0) $ is independent of $ \nabla Y(0), $ it follows that
+%	\begin{equation*}
+%		\mathbb{E}\left[|Y(0)^D | 1\left[ Y(0) > u \right]  \middle| \nabla Y(0) = 0 \right] = 	\mathbb{E}\left[|Y(0)^D | 1\left[ Y(0) > u \right] \right] \int_{u}^{\infty} y^D \phi(y) \,dy.
+%	\end{equation*}
+%	and so the highest order term in the numerator is
+%	\begin{equation*}
+%		\det(\Lambda(0))\mathbb{P}\left(\frac{U(0)h^3}{2u^2} > \frac{\eta}{3D^3}\right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{k-1}e^{-u^2/2\sigma^2}.
+%	\end{equation*}
+%	The highest order term in the denominator of  \eqref{eq:rat} is of order $ u^{k-1}e^{-u^2/2\sigma^2} $. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty. $ Considering on the highest order term of the numerator then, it follows that \eqref{eq:rat} goes to zero as $ u \rightarrow \infty $ because $ \mathbb{P}\left(\frac{U(0)h^3}{2u^2} > \frac{\eta}{3D^3}\right) \rightarrow 0 $ converges to 0. It follows that \eqref{eq:main1} converges to 0 and so in particular \eqref{eq:firstterm} converges to zero. Combining this with the results for the second and the third term in \eqref{eq:secondterms} yields the overall result.
 %	
 %	
 %	\begin{equation*}

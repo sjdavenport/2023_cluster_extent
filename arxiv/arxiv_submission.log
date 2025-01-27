@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  20 JAN 2025 16:43
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  27 JAN 2025 13:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -562,89 +562,78 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (../abstract.tex) (../introduction.tex
 
 Package natbib Warning: Citation `Hayakaka2004' on page 1 undefined on input li
-ne 6.
+ne 7.
 
 [1
 
-{/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+{/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}])
+(../main_body.tex [2] [3] [4] [5]
+Underfull \hbox (badness 10000) in paragraph at lines 242--244
 
-LaTeX Warning: Reference `S:discussion' on page 2 undefined on input line 19.
+ []
 
-) (../main_body.tex [2] [3] [4] [5] [6]
-Overfull \hbox (2.53696pt too wide) detected at line 268
+[6]
+Overfull \hbox (2.53696pt too wide) detected at line 271
 []
  []
 
-[7] [8] [9] [10] [11]
-
-LaTeX Warning: Reference `' on page 12 undefined on input line 466.
-
-[12] (../discussion.tex) [13]
-Overfull \hbox (10.22658pt too wide) in paragraph at lines 669--671
+[7] [8] [9] [10] [11] [12] (../discussion.tex) [13] [14]
+Overfull \hbox (10.22658pt too wide) in paragraph at lines 713--715
 []\OT1/cmr/m/n/12 Because of Gaus-sian-ity, $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/
 12 is a con-tin-u-ous func-tion of $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/12 and $[
 ](\OML/cmm/m/it/12 Y\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ))$
  []
 
-[14] [15] [16] [17]
-Overfull \hbox (4.78471pt too wide) detected at line 853
+[15] [16] [17] [18]
+Overfull \hbox (4.78471pt too wide) detected at line 897
 \U/msb/m/n/12 E[][] \OMS/cmsy/m/n/12 ! \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 :
  []
 
 
-LaTeX Warning: Reference `eq:rat2' on page 18 undefined on input line 882.
+LaTeX Warning: Reference `eq:rat2' on page 19 undefined on input line 926.
 
 
-LaTeX Warning: Reference `eq:rat2' on page 18 undefined on input line 882.
+LaTeX Warning: Reference `eq:rat2' on page 19 undefined on input line 926.
 
 
-LaTeX Warning: Reference `eq:main1' on page 18 undefined on input line 882.
+LaTeX Warning: Reference `eq:main1' on page 19 undefined on input line 926.
 
-[18]
-Overfull \hbox (33.14052pt too wide) detected at line 913
+[19]
+Overfull \hbox (33.14052pt too wide) detected at line 957
 []
  []
 
-[19] [20]
-Overfull \hbox (5.70097pt too wide) detected at line 1011
+[20] [21]
+Overfull \hbox (5.70097pt too wide) detected at line 1055
 []
  []
 
-[21]
+[22]
 
-LaTeX Warning: Reference `lem:detdiff' on page 22 undefined on input line 1013.
+LaTeX Warning: Reference `lem:detdiff' on page 23 undefined on input line 1057.
 
 
 
-Overfull \hbox (31.13022pt too wide) detected at line 1020
+Overfull \hbox (31.13022pt too wide) detected at line 1064
 \OML/cmm/m/it/12 r [] [] c[] [] [][] \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 p[]\OT
 1/cmr/m/n/12 (0) \OML/cmm/m/it/12 dt:
  []
 
-[22] [23]
-Overfull \hbox (3.97867pt too wide) detected at line 1110
+[23] [24]
+Overfull \hbox (3.97867pt too wide) detected at line 1154
 []
  []
 
 
-Overfull \hbox (11.07635pt too wide) detected at line 1116
+Overfull \hbox (11.07635pt too wide) detected at line 1160
 []
  []
 
-[24] [25]
-Overfull \hbox (2.92564pt too wide) detected at line 1196
-[]
- []
-
-[26]
-
-LaTeX Warning: Reference `eq:main1' on page 27 undefined on input line 1232.
-
-) (../acknowledgements.tex) (./arxiv_submission.bbl [27] [28])
+[25]) (../acknowledgements.tex) (./arxiv_submission.bbl [26])
 
 Package natbib Warning: There were undefined citations.
 
-[29] (./arxiv_submission.aux)
+[27] (./arxiv_submission.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -657,16 +646,16 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `arxiv_submission.out' has not changed.
-(rerunfilecheck)             Checksum: 1636804E7452A8839862E6D9164E6DB4;3993.
+(rerunfilecheck)             Checksum: C19EDD548BE4A49F5CCC15AB1F3EE1E1;4782.
  ) 
 Here is how much of TeX's memory you used:
- 14080 strings out of 474116
- 219707 string characters out of 5743682
+ 14082 strings out of 474116
+ 219758 string characters out of 5743682
  1950187 words of memory out of 5000000
  36106 multiletter control sequences out of 15000+600000
  571393 words of font info for 85 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,17n,79p,1440b,618s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,17n,79p,1440b,606s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><
@@ -685,10 +674,10 @@ ive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2024/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2024/t
 exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on arxiv_submission.pdf (29 pages, 360415 bytes).
+Output written on arxiv_submission.pdf (27 pages, 356126 bytes).
 PDF statistics:
- 617 PDF objects out of 1000 (max. 8388607)
- 544 compressed objects within 6 object streams
- 117 named destinations out of 1000 (max. 500000)
- 161 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 612 PDF objects out of 1000 (max. 8388607)
+ 541 compressed objects within 6 object streams
+ 119 named destinations out of 1000 (max. 500000)
+ 177 words of extra memory for PDF output out of 10000 (max. 10000000)
 
