@@ -11,6 +11,8 @@
 \usepackage[round]{natbib}
 \usepackage{float}
 
+\usepackage{setspace} % Add this in the preamble
+
 \usepackage{subcaption}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -72,6 +74,7 @@
 %========================================================================
 \section*{Acknowledgments}
 \input{../acknowledgements.tex}
+
 %\cite{Nosko1969c}
 %========================================================================
 % Bibliography
@@ -82,6 +85,7 @@
 %%========================================================================
 %% Appendix
 %%========================================================================
-%\input{./appendix.tex}
+\appendix
+\input{../appendix.tex}
 
 \end{document}
