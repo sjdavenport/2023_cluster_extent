@@ -278,7 +278,7 @@ In order to proceed we require the following functional limit theorem which is e
 	\end{equation*}
 \end{theorem}
 \begin{proof}
-	Without loss of generality (shifting $S$ if necessary), assume that $t_0 = 0$. Then, by local non-degeneracy there exists some $\gamma > 0$ such that \eqref{eq:eq} holds on $B_\gamma(0) \subseteq S$. Take $ u $ large enough so that $u^{-1}\text{diam}(E) < \gamma$. The set $ E $ is bounded so this is always possible and in particular it follows that the probabilities in the limit above are well-defined for large enough $ u $ (as $tu^{-1} \in S$). Then,
+	In order to simplify notation assume, without loss of generality (shifting $S$ if necessary), that $t_0 = 0$. Then, by local non-degeneracy there exists some $\gamma > 0$ such that \eqref{eq:eq} holds on $B_\gamma(0) \subseteq S$. Take $ u $ large enough so that $u^{-1}\text{diam}(E) < \gamma$. The set $ E $ is bounded so this is always possible and in particular it follows that the probabilities in the limit above are well-defined for large enough $ u $ (as $tu^{-1} \in S$). Then,
 	\begin{align}
 	\mathbb{P}&\left.\left( \sup_{t \in E} \left|  u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t  \right| >\eta\,  \Big|\Big| \mathcal{M}_{u}(0) \right)\right. \label{al:1}\\
 	&\leq \mathbb{P}\left.\left( \sup_{t \in E} \left|  u(Y(t/u) - Y(0)) -t^T\nabla Y(0) -  \frac{t^T\nabla^2Y(0)t}{2u}   \right| > \frac{\eta}{3} \, \Big|\Big| \, \mathcal{M}_{u}(0) \right)\right.\label{eq:firstterm}\\
@@ -302,17 +302,13 @@ Let us define the excursion set
 \begin{equation*}
 C_u = \left\lbrace t \in S: Y(t) > u  \right\rbrace,
 \end{equation*}
-and given $t_0 \in \text{int}(S)$, let $ c_u(t_0) $ be the connected component of $ C_u $ that contains $t_0$. In this section we will show that $ \lambda(c_u) $ is asymptotically exponential in nature, up to appropriate scaling, where $ \lambda $ is the Lebesgue measure on $ \mathbb{R}^D $. To do so we will use the results of the previous section to bound $ c_u $ with an inner and an outer elliptic paraboloid whose volumes are a function of the scaled height above the threshold. This bounding approach was used in \cite{Wilson1988} and \cite{Cau1999} to obtain their results on cluster size distributions, which were obtained under the assumption of stationarity. Scaling space, we obtain the following.
+and given $t_0 \in \text{int}(S)$, let $ c_u(t_0) $ be the connected component of $ C_u $ that contains $t_0$. In this section we will show that $ \lambda(c_u(t_0)) $ is asymptotically exponential in nature, up to appropriate scaling, where $ \lambda $ is the Lebesgue measure on $ \mathbb{R}^D $. To do so we will use the results of the previous section to bound $ c_u(t_0) $ with an inner and an outer elliptic paraboloid whose volumes are a function of the scaled height above the threshold. This bounding approach was used in \cite{Wilson1988} and \cite{Cau1999} to obtain their results on cluster size distributions, which were obtained under the assumption of stationarity. Scaling space, we obtain the following.
 \begin{theorem}\label{thm:Cvbound}
 	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $ S \subset \mathbb{R}^D $ which satisfies Assumption \ref{ass:tame}. Given $t_0 \in \text{int}(S)$ let $ E \subset \mathbb{R}^D $ be a bounded set which contains $t_0$. Given $ \epsilon > 0 $, for $ u \in \mathbb{R} $, define the sets
 	\begin{equation*}
 	F_{u,\epsilon}^{\pm}(t_0, E) = \left\lbrace t \in E: u(Y(t_0) - u) \pm\epsilon > \frac{1}{2}(t-t_0)^T\Lambda(t_0) (t-t_0)\right\rbrace
 	\end{equation*}
-	and let
-	\begin{equation*}
-	C^*_{u}(t_0, E) = \left\lbrace t \in E: u^{-1}(t - t_0)\in S \text{ and } Y((t - t_0)/u) > u \right\rbrace.
-	\end{equation*}
-	Let $ c_{u}^*(t_0, E) $ be the connected component of $ C_u^*(t_0, E) $ that contains $t_0$. Then
+	and let $	C^*_{u}(t_0, E) = \left\lbrace t \in E: t_0 + (t - t_0)/u \in S \text{ and } Y(t_0 + (t - t_0)/u) > u \right\rbrace.$ Define $ c_{u}^*(t_0, E) $ to be the connected component of $ C_u^*(t_0, E) $ that contains $t_0$. Then
 	\begin{equation*}
 	\lim_{u \rightarrow \infty}\mathbb{P}_{\inf}\left( F_{u, \epsilon}^{-}(t_0, E) \subseteq C^*_{u}(t_0, E) \subseteq F_{u,\epsilon}^{+}(t_0, E) \, || \, \mathcal{M}_{u}(t_0)\right) = 1
 	\end{equation*}
@@ -322,36 +318,36 @@ and given $t_0 \in \text{int}(S)$, let $ c_u(t_0) $ be the connected component o
 	\end{equation*}
 \end{theorem}
 \begin{proof}
-	Without loss of generality (shifting $S$ if necessary), assume that $t_0 = 0$. Then given $ \epsilon, \delta > 0 $, applying Theorem \ref{thm:flim}, choose $ U \in \mathbb{R}$ such that $ tU^{-1} \in S $ for all $ t \in E $ and such that for all $ u \geq U $,
+	Without loss of generality (shifting $S$ if necessary), assume that $t_0 = 0$. Then given $ \epsilon, \delta > 0 $, applying Theorem \ref{thm:flim}, choose $ U > 0$ such that $ t_0 + (t - t_0)U^{-1} \in S $ for all $ t \in E $ and such that for all $ u \geq U $,
 	\begin{equation*}
-	\mathbb{P}\left( \sup_{t \in E} \left| u(Y((t-t_0)/u) - Y(0)) + \frac{1}{2}(t-t_0)^T\Lambda(t_0) (t-t_0)  \right| > \epsilon \, \Big|\Big| \,\mathcal{M}_{u}(t_0) \right) < \delta
+	\mathbb{P}\left( \sup_{t \in E} \left| u(Y(t_0 + (t-t_0)/u) - Y(t_0)) + \frac{1}{2}(t-t_0)^T\Lambda(t_0) (t-t_0)  \right| > \epsilon \, \Big|\Big| \,\mathcal{M}_{u}(t_0) \right) < \delta
 	\end{equation*}
 	and in particular
 	\begin{equation*}
-		\mathbb{P}_{\inf}\left( \sup_{t \in E} \left| u(Y((t-t_0)/u) - Y(0)) + \frac{1}{2}(t-t_0)^T\Lambda(t_0) (t-t_0)  \right| < \epsilon \, \Big|\Big| \mathcal{M}_{u}(0) \right) > 1- \delta.
+		\mathbb{P}_{\inf}\left( \sup_{t \in E} \left| u(Y(t_0 + (t-t_0)/u) - Y(t_0)) + \frac{1}{2}(t-t_0)^T\Lambda(t_0) (t-t_0)  \right| < \epsilon \, \Big|\Big| \mathcal{M}_{u}(t_0) \right) > 1- \delta.
 	\end{equation*}
 	by Lemma \ref{lem:compchar}. Then $ t \in C^*_{u}(t_0, E) \implies $
 	\begin{equation*}
-u(Y((t-t_0)/u) - Y(0)) + \frac{1}{2}(t-t_0)^T\Lambda(t_0) (t-t_0) > u( u - Y(0)) +  \frac{1}{2}t^T\Lambda(0) t
+u(Y(t_0 + (t-t_0)/u) - Y(t_0)) + \frac{1}{2}(t-t_0)^T\Lambda(t_0) (t-t_0) > u( u - Y(t_0)) +  \frac{1}{2}(t-t_0)^T\Lambda(t_0)(t-t_0)
 	\end{equation*}
 	so with (liminf) HW probability greater than $ 1- \delta $,
 	\begin{equation*}
-	\epsilon > u(u - Y(0)) +  \frac{1}{2}t^T\Lambda(0) t
+	\epsilon > u(u - Y(t_0)) +  \frac{1}{2}(t-t_0)^T\Lambda(t_0)(t-t_0)
 	\end{equation*}
 	and in particular $ t \in F_{u,\epsilon}^{+}(t_0, E) $.
 	Similarly, given $ t \in  F_{u, \epsilon}^{-}(t_0, E)$ we have
 	\begin{equation*}
-	-\epsilon > u(u - Y(0)) + \frac{1}{2}t^T\Lambda(0) t
+	-\epsilon > u(u - Y(t_0)) + \frac{1}{2}(t-t_0)^T\Lambda(t_0)(t-t_0)
 	\end{equation*}
 	so with (liminf) HW probability greater than $ 1 - \delta $,
 	\begin{equation*}
-	u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t > u(u -Y(0))+  \frac{1}{2}t^T\Lambda(0) t
+u(Y(t_0 + (t-t_0)/u) - Y(t_0)) + \frac{1}{2}(t-t_0)^T\Lambda(t_0) (t-t_0)  > u(u -Y(t_0))+  \frac{1}{2}(t-t_0)^T\Lambda(t_0)(t-t_0)
 	\end{equation*} 
-	so $ Y(t/u) \geq u$ i.e. $t \in C^*_{u}(t_0, E)$. In particular taking $ u $ large enough we can ensure that 
-	\begin{equation*}
-	\mathbb{P}_{\inf}\left( F_{u, \epsilon}^{-}(t_0, E) \subseteq C^*_{u}(t_0, E) \subseteq F_{u,\epsilon}^{+}(t_0, E)   \, || \, \mathcal{M}_{u}(0)\right)
-	\end{equation*}
-	is as close to 1 as we like. Since $ F_{u}^{-}(\epsilon,E) $ is connected, on the inner event, $ F_{u, \epsilon}^{-}(t_0, E) \subseteq  C^*_{u}(t_0, E) $ if $ F_{u, \epsilon}^{-}(t_0, E) $ contains the origin which happens if and only if $ u(Y(0) - u) > \epsilon $. So the second result follows by taking the limit as $ u \rightarrow \infty$ and applying Proposition \ref{lem:expdist}.
+	so $ Y(t_0 + (t-t_0)/u) \geq u$ i.e. $t \in C^*_{u}(t_0, E)$. It follows that, taking $ u $ large enough, we can ensure that 
+	\begin{equation}\label{stat}
+	\mathbb{P}_{\inf}\left( F_{u, \epsilon}^{-}(t_0, E) \subseteq C^*_{u}(t_0, E) \subseteq F_{u,\epsilon}^{+}(t_0, E)   \, || \, \mathcal{M}_{u}(t_0)\right)
+	\end{equation}
+	is as close to 1 as we like. Since $ F_{u, \epsilon}^{-}(t_0,E) $ is connected, on the event $F_{u, \epsilon}^{-}(t_0, E) \subseteq C^*_{u}(t_0, E) \subseteq F_{u,\epsilon}^{+}(t_0, E) $, we have $ F_{u, \epsilon}^{-}(t_0, E) \subseteq  c^*_{u}(t_0, E) $ if $ F_{u, \epsilon}^{-}(t_0, E) $ contains $t_0$ which happens if and only if $ u(Y(t_0) - u) > \epsilon $. So the second result follows by taking the limit as $ u \rightarrow \infty$ and applying Proposition \ref{lem:expdist}.
 	%	The last bit follows using the result from the set probability section of the probability notes. I.e. given $ \delta > 0 $, there exists some $ V $ such that for all $ v \geq V $ we have \mathbb{P}\left( A_u || \mathcal{M}_v(0) \right) \geq 1 - \delta and that \mathbb{P}\left( v(Y(0) - v) > \epsilon || \mathcal{M}_v(0) \right) \geq 1 - e^{-\epsilon} - \delta so the probability of the intersection is greater than e^{-\epsilon} + 2\delta which 
 \end{proof}
 
@@ -364,46 +360,46 @@ Given $ h > 0 $ and $t_0 \in \text{int}(S)$, let $ E(h) = \left\lbrace t \in \ma
 \end{align*}
 So taking large enough $ U $ and $ h $, we can ensure that this conditional probability is as small as we like. We can in particular choose $U$ such that for all $u \geq U$, $$\mathbb{P}\left( u(Y(t_0) - u) + \epsilon \geq h/2  \, || \,\mathcal{M}_u(t_0) \right) < e^{-h/2 + \epsilon} + \epsilon$$ and that applying Theorem \ref{thm:Cvbound}  (with $ E = E(h) $), 
 	\begin{equation*}
-	\mathbb{P}_{\inf}\left( F_{u, \epsilon}^{-}(t_0, E)  \subseteq c^*_u(E(h))  \subseteq C^*_{u}(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \, || \, \mathcal{M}_{u}(t_0)\right) \geq e^{-\epsilon} - \epsilon.
+	\mathbb{P}_{\inf}\left( F_{u, \epsilon}^{-}(t_0, E(h))  \subseteq c^*_u(E(h))  \subseteq C^*_{u}(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \, || \, \mathcal{M}_{u}(t_0)\right) \geq e^{-\epsilon} - \epsilon.
 \end{equation*}
- Now, $ u(Y(0) - u) + \epsilon < h/2 $ implies that $ F_{u}^{+}(\epsilon, E(h)) \subset E(h/2) $, as such for $u \geq U$,
+ Now, $ u(Y(0) - u) + \epsilon < h/2 $ implies that $ F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) $, as such for $u \geq U$,
 \begin{align*}
-	\mathbb{P}_{\inf}\left(  F_{u}^{+}(\epsilon, E(h)) \subset E(h/2) \, || \,  \mathcal{M}_u(t_0)\right) &\geq 	\mathbb{P}_{\inf}\left(  u(Y(0) - u) + \epsilon < h/2\, || \,  \mathcal{M}_u(t_0)\right)\\
+	\mathbb{P}_{\inf}\left(  F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \, || \,  \mathcal{M}_u(t_0)\right) &\geq 	\mathbb{P}_{\inf}\left(  u(Y(0) - u) + \epsilon < h/2\, || \,  \mathcal{M}_u(t_0)\right)\\
 	&> 1 - (e^{-h/2 + \epsilon} + \epsilon).
 \end{align*}
 It follows that for all $ \epsilon > 0 $, taking $u > U$, we can ensure that,
 \begin{align*}
-	\mathbb{P}&\left( \left(F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \subset E(h/2)\right)^C  \, || \, \mathcal{M}_{u}(t_0)\right)\\
-	&=\mathbb{P}\left( \left(F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \right)^C \cup \left( F_{u}^{+}(\epsilon, E(h)) \subset E(h/2) \right)^C \, || \, \mathcal{M}_{u}(t_0)\right)\\
-	&\hspace{2cm}\leq \mathbb{P}\left( \left(F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \right)^C \, || \, \mathcal{M}_{u}(t_0)\right)\\
-	&\hspace{7cm}+ \mathbb{P}\left( \left( F_{u}^{+}(\epsilon, E(h)) \subset E(h/2) \right)^C \, || \, \mathcal{M}_{u}(t_0)\right)\\
-	&\hspace{2cm}\leq 1 - \mathbb{P}_{\inf}\left( F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \, || \, \mathcal{M}_{u}(t_0)\right)\\
-	&\hspace{7cm}+ 1 - \mathbb{P}_{\inf}\left(F_{u}^{+}(\epsilon, E(h)) \subset E(h/2) \, || \, \mathcal{M}_{u}(t_0)\right)\\
+	\mathbb{P}&\left( \left(F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2)\right)^C  \, || \, \mathcal{M}_{u}(t_0)\right)\\
+	&=\mathbb{P}\left( \left(F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \right)^C \cup \left( F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \right)^C \, || \, \mathcal{M}_{u}(t_0)\right)\\
+	&\hspace{2cm}\leq \mathbb{P}\left( \left(F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \right)^C \, || \, \mathcal{M}_{u}(t_0)\right)\\
+	&\hspace{7cm}+ \mathbb{P}\left( \left( F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \right)^C \, || \, \mathcal{M}_{u}(t_0)\right)\\
+	&\hspace{2cm}\leq 1 - \mathbb{P}_{\inf}\left( F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \, || \, \mathcal{M}_{u}(t_0)\right)\\
+	&\hspace{7cm}+ 1 - \mathbb{P}_{\inf}\left(F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \, || \, \mathcal{M}_{u}(t_0)\right)\\
 	&\hspace{2cm}\leq (1 - e^{-\epsilon} + \epsilon) + e^{-h/2 + \epsilon} + \epsilon = 1 - (e^{-\epsilon} -e^{-h/2 + \epsilon} - 2\epsilon)
 \end{align*}
 In particular this implies that
 \begin{align*}
-	&\mathbb{P}_{\inf}\left( F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \subset E(h/2)  \, || \, \mathcal{M}_{u}(t_0)\right)\\
-	 &\hspace{2cm} = 1 - \mathbb{P}\left( \left(F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \subset E(h/2)\right)^C  \, || \, \mathcal{M}_{u}(t_0)\right)\\
+	&\mathbb{P}_{\inf}\left( F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2)  \, || \, \mathcal{M}_{u}(t_0)\right)\\
+	 &\hspace{2cm} = 1 - \mathbb{P}\left( \left(F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2)\right)^C  \, || \, \mathcal{M}_{u}(t_0)\right)\\
 	 &\hspace{2cm}\geq e^{-\epsilon} -e^{-h/2 + \epsilon} - 2\epsilon = 1 - \delta_h(\epsilon),
 \end{align*}
 %\begin{align*}\label{eq:contprob}
-%&\mathbb{P}_{\inf}\left( F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \subset E(h/2)  \, || \, \mathcal{M}_{u}(t_0)\right)\\
-%&=\mathbb{P}_{\inf}\left( F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \cap \left( F_{u}^{+}(\epsilon, E(h))   \subset E(h/2) \right) \, || \, \mathcal{M}_{u}(t_0)\right)\\
+%&\mathbb{P}_{\inf}\left( F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2)  \, || \, \mathcal{M}_{u}(t_0)\right)\\
+%&=\mathbb{P}_{\inf}\left( F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \cap \left( F_{u, \epsilon}^{+}(t_0, E(h))   \subset E(h/2) \right) \, || \, \mathcal{M}_{u}(t_0)\right)\\
 %&\hspace{3cm} \geq 
-%\mathbb{P}_{\inf}\left( \left\lbrace F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h))\right\rbrace  \, || \, \mathcal{M}_{u}(t_0)\right)\\
-%&\hspace{6cm} - \mathbb{P}_{\inf}\left(  F_{u}^{+}(\epsilon, E(h)) \not\subset E(h/2)  \, || \, \mathcal{M}_{u}(t_0)\right)\\
+%\mathbb{P}_{\inf}\left( \left\lbrace F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h))\right\rbrace  \, || \, \mathcal{M}_{u}(t_0)\right)\\
+%&\hspace{6cm} - \mathbb{P}_{\inf}\left(  F_{u, \epsilon}^{+}(t_0, E(h)) \not\subset E(h/2)  \, || \, \mathcal{M}_{u}(t_0)\right)\\
 %&\hspace{3cm} \geq e^{-\epsilon} -\epsilon - (e^{-h/2 + \epsilon} + \epsilon) = e^{-\epsilon} - e^{-h/2 + \epsilon} - 2\epsilon = 1 -  \delta_h(\epsilon),
 %\end{align*}
-where $ \delta_h(\epsilon) = 1 - (e^{-\epsilon} - e^{-h/2 + \epsilon} - 2\epsilon) $. On the event $$F_{u}^{-}(\epsilon, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u}^{+}(\epsilon, E(h)) \subset E(h/2),$$ $ c^*_u(E(h)) \subset E(h/2)$ and so the connected component of 
+where $ \delta_h(\epsilon) = 1 - (e^{-\epsilon} - e^{-h/2 + \epsilon} - 2\epsilon) $. On the event $$F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2),$$ $ c^*_u(E(h)) \subset E(h/2)$ and so the connected component of 
 $\left\lbrace t \in \mathbb{R}^D: tu^{-1} \in S, Y(t/u) > u \right\rbrace,$
-which contains the origin, lies within $ E(h/2) $ and so completely within $ E(h) $; meaning that $ c^*_u(E(h)) $ is in fact equal to this connected component. As such $s \in c_u$ if and only if $su \in c_u^*(E(h))$. In particular on this inner event,
+which contains the origin, lies within $ E(h/2) $ and so completely within $ E(h) $; meaning that $ c^*_u(E(h)) $ is in fact equal to this connected component. As such $s \in c_u(t_0)$ if and only if $su \in c_u^*(E(h))$. In particular on this inner event,
 \begin{equation*}
 \lambda(c_{u})= \lambda(c^*_u(E(h)))/u^D.
 \end{equation*}
 As such,
 \begin{equation}\label{eq:finprob}
-\lim_{u \rightarrow \infty} \mathbb{P}_{\inf}\left( \lambda(F_{u}^{-}(\epsilon, E(h))) \leq \lambda(c_u)u^D \leq \lambda(F_{u}^{+}(\epsilon, E(h)))  \, || \, \mathcal{M}_{u}(t_0)\right) \geq 1 - \delta_h(\epsilon).
+\lim_{u \rightarrow \infty} \mathbb{P}_{\inf}\left( \lambda(F_{u, \epsilon}^{-}(t_0, E(h))) \leq \lambda(c_u)u^D \leq \lambda(F_{u, \epsilon}^{+}(t_0, E(h)))  \, || \, \mathcal{M}_{u}(t_0)\right) \geq 1 - \delta_h(\epsilon).
 \end{equation}
 It is possible to express $ \lambda(F^{\pm}_u(\epsilon, E(h))) $ as a function of $ u(Y(0) - u) $ which has an asymptotic exponential HW distribution. This leads to the following theorem.
 
@@ -429,7 +425,7 @@ It is possible to express $ \lambda(F^{\pm}_u(\epsilon, E(h))) $ as a function o
 	\end{align}
 	The result then follows by setting $ h = h(\epsilon) = \epsilon^{-1} $ (or any function of $ \epsilon $ that converges to $ \infty $ as $ \epsilon \rightarrow 0 $) and taking the limit as $ \epsilon \rightarrow 0$ and applying Proposition \ref{lem:expdist}. To see this formally, let
 	\begin{equation*}
-	A_{\epsilon} = \left\lbrace  \left| \left(u^D \omega_D^{-1} 2^{-D/2}\det(\Lambda(t_0))^{1/2}\lambda(c_u)  \right)^{2/D}  - u(Y(0) - u) \right| < \epsilon\right\rbrace.
+	A_{\epsilon} = \left\lbrace  \left| \left(u^D \omega_D^{-1} 2^{-D/2}\det(\Lambda(t_0))^{1/2}\lambda(c_u)  \right)^{2/D}  - u(Y(t_0) - u) \right| < \epsilon\right\rbrace.
 	\end{equation*} 
 	%	 TODO fix equation referencing for Align here, i.e. figure out how to only show 1 align equation number.
 	Then \eqref{eq:limdist} implies that $ \lim_{u \rightarrow \infty} \mathbb{P}_{\inf}\left( A_{\epsilon} \, || \, \mathcal{M}_{u}(t_0)\right) \geq 1 - \delta_{\epsilon^{-1}}(\epsilon) $ and in particular that $\lim_{u \rightarrow \infty} \mathbb{P}\left( A_{\epsilon}^C \, || \, \mathcal{M}_{u}(t_0)\right) \leq \delta_{\epsilon^{-1}}(\epsilon)$. Now,
@@ -437,15 +433,15 @@ It is possible to express $ \lambda(F^{\pm}_u(\epsilon, E(h))) $ as a function o
 	&\mathbb{P}\left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \geq x \,||\, \mathcal{M}_u(t_0) \right) \\
 	&\hspace{1.5cm}\leq \mathbb{P}\left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \geq x, A_{\epsilon} \,||\, \mathcal{M}_u(t_0) \right) + \mathbb{P}\left( A_{\epsilon}^C|| \mathcal{M}_{u}(t_0)\right) \\
 	&\hspace{1.5cm}\leq \mathbb{P}\left( \left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \right)^{2/D} \geq x^{2/D}, A_{\epsilon} \,||\, \mathcal{M}_u(t_0) \right) +\delta_{\epsilon^{-1}}(\epsilon)\\
-	&\hspace{1.5cm}\leq \mathbb{P}\left( u(Y(0)-u) \geq x^{2/D} - \epsilon\,||\, \mathcal{M}_u(t_0) \right) + \delta_{\epsilon^{-1}}(\epsilon) \conv e^{\epsilon - x^{2/D}}  +\delta_{\epsilon^{-1}}(\epsilon)
+	&\hspace{1.5cm}\leq \mathbb{P}\left( u(Y(t_0)-u) \geq x^{2/D} - \epsilon\,||\, \mathcal{M}_u(t_0) \right) + \delta_{\epsilon^{-1}}(\epsilon) \conv e^{\epsilon - x^{2/D}}  +\delta_{\epsilon^{-1}}(\epsilon)
 	\end{align*}
 	as $ u \rightarrow \infty $ by Proposition \ref{lem:expdist}. Moreover 
 	\begin{align*}
 		&\mathbb{P}\left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \geq x \,||\, \mathcal{M}_u(t_0) \right)\\
 		 &\hspace{2cm} \geq \mathbb{P}\left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \geq x, A_\epsilon \,||\, \mathcal{M}_u(t_0) \right) \\
 		 &\hspace{2cm} \geq \mathbb{P}\left( \left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda(t_0))^{1/2}\lambda(c_u) \right)^{2/D} \geq x^{2/D}, A_{\epsilon} \,||\, \mathcal{M}_u(t_0) \right)  \\
-		&\hspace{2cm} \geq \mathbb{P}\left( u(Y(0)-u) \geq x^{2/D} + \epsilon, A_{\epsilon} \,||\, \mathcal{M}_u(t_0) \right) \\
-		&\hspace{2cm} \geq  \mathbb{P}\left( u(Y(0)-u) \geq x^{2/D} + \epsilon \,||\, \mathcal{M}_u(t_0) \right) -  \mathbb{P}\left( A_\epsilon^C \,||\, \mathcal{M}_u(t_0) \right).
+		&\hspace{2cm} \geq \mathbb{P}\left( u(Y(t_0)-u) \geq x^{2/D} + \epsilon, A_{\epsilon} \,||\, \mathcal{M}_u(t_0) \right) \\
+		&\hspace{2cm} \geq  \mathbb{P}\left( u(Y(t_0)-u) \geq x^{2/D} + \epsilon \,||\, \mathcal{M}_u(t_0) \right) -  \mathbb{P}\left( A_\epsilon^C \,||\, \mathcal{M}_u(t_0) \right).
 	\end{align*}
 	where the last inequality follows by applying Lemma \ref{lem:compchar}. Now, $ \delta_{\epsilon^{-1}}(\epsilon) = 1 - (e^{-\epsilon} - e^{-\epsilon^{-1}/2 + \epsilon} - \epsilon) $ which converges to 0 as $ \epsilon \rightarrow 0 $. As such taking the limit as $ \epsilon $ tends to zero we obtain the result.
 	
@@ -470,7 +466,7 @@ in addition to its extent, conditional on an excursion. Formally, we have the fo
 \end{theorem}
 \begin{proof}
 Without loss of generality suppose that $0 \in \text{int}(S)$ and that $ t_0 = 0. $ Then, combining the argument from the previous section with Theorem \ref{thm:flim}, it follows that we can choose $U$ sufficiently large such that for all $u \geq U$, the HW probability, conditonal on $\mathcal{M}_{u}(t_0)$ that both $$\sup_{t \in E(h)} \left| u(Y(t/u) - Y(0)) + \frac{1}{2}t^T\Lambda(0) t  \right| < \epsilon$$
-and $$F_{u}^{-}(\epsilon, E(h))  \subseteq c^*_u(E(h))  \subseteq C^*_{u}(t_0, E) \subseteq F_{u}^{+}(\epsilon, E(h)) \subseteq E(h/2)$$
+and $$F_{u, \epsilon}^{-}(t_0, E(h))  \subseteq c^*_u(E(h))  \subseteq C^*_{u}(t_0, E) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subseteq E(h/2)$$
  is at least $1 - \delta_h(\epsilon) - \eta$ for all $\epsilon$ and $\eta$. 
 %We can ensure with high probability that 
 %
@@ -505,12 +501,11 @@ This result establishes that in the limit as $u \rightarrow \infty$, HW conditio
 
 \section{Asymptotic properties of a superthreshold cluster of a random field on a manifold}\label{SS:manifold}
 \subsection{Assumptions }
-Let $ (\mathcal{S}, g) $ be a $ D $-dimensional $ C^3 $ Riemannian manifold without boundary for some $D \in \mathbb{N}$ and some differentiable Riemannian metric $g$. Given a pair $(\mathcal{U}, \varphi)$ for some open set $\mathcal{U} \subseteq \mathcal{S}$ and a function $\varphi:\mathcal{U} \rightarrow \mathbb{R}$ which is a homeomorphism onto its image, then we refer to $(\mathcal{U}, \varphi)$ as a chart and refer to this chart as $C^3$ if it belongs to the $C^3$ atlas of the manifold $\mathcal{S}$.  Moreover, given $f: \mathcal{S} \rightarrow \mathbb{R}$ we shall write $f^\varphi = f\circ \varphi^{-1}$ for brevity and for each $k \in \mathbb{N}$ say that $f$ is $k$-times (continuously) differentiable if $f^\varphi $ is $k$-times (continuously) differentiable for all $\varphi$ belonging to the $C^3$ atlas. 
+Let $ (\mathcal{S}, g) $ be a $ D $-dimensional $ C^3 $ Riemannian manifold without boundary for some $D \in \mathbb{N}$ and some differentiable Riemannian metric $g$. Given a pair $(\mathcal{U}, \varphi)$ for some open set $\mathcal{U} \subseteq \mathcal{S}$ and a function $\varphi:\mathcal{U} \rightarrow \mathbb{R}^D$ which is a homeomorphism onto its image, then we refer to $(\mathcal{U}, \varphi)$ as a chart.  Given $f: \mathcal{S} \rightarrow \mathbb{R}$ and a chart $( \mathcal{U}, \varphi)$ we shall write $f^\varphi$ to denote the function $f\circ \varphi^{-1}: \mathcal{U} \rightarrow \mathbb{R}^D $ for brevity. For each $k \in \mathbb{N}$ say that $f$ is $k$-times (continuously) differentiable ($C^k$) if $f^\varphi$ is $k$-times (continuously) differentiable for all charts $( \mathcal{U}, \varphi) $ belonging to the $C^3$ atlas of $(\mathcal{S}, g) $. We shall moreover refer to a chart $( \mathcal{U}, \varphi)$ as $C^k$ if the function $\varphi \circ \phi^{-1}: \mathcal{U} \rightarrow \mathbb{R}^D$ is $C^k$ for all charts $(\mathcal{V}, \phi)$ in the $C^3$ atlas of $ (\mathcal{S}, g)$. 
 
-Now let $ Y $ be a Gaussian random field, on a probability space $ \mathcal{P} = (\Omega, \mathcal{F}, \mathbb{P}) $, with domain $\mathcal{S}$. In this section we shall establish asymptotic properties of superthreshold excursions of $Y$ which are analogous to those from the previous section. Letting where $d_g$ be the distance metric induced by $g$, we first extend the definition of $C^{2+}$ to the manifold $\mathcal{S}$ as follows. 
+Now let $ Y $ be a Gaussian random field, on a probability space $ \mathcal{P} = (\Omega, \mathcal{F}, \mathbb{P}) $, with domain $\mathcal{S}$. In this section we shall establish asymptotic properties of superthreshold excursions of $Y$ which are analogous to those from the previous section. We first extend the definition of $C^{2+}$ to the manifold $\mathcal{S}$ as follows. 
 \begin{definition}
-	We say that a function $f: \mathcal{S} \rightarrow \mathbb{R}$ is $C^{2+}$ if 
-	\( f \in C^2(\mathcal{S}) \) and for any \( t_0 \in \text{int}(\mathcal{S}) \), there exists  if there exists
+	We say that a function $f: \mathcal{S} \rightarrow \mathbb{R}$ is $C^{2+}$ if $f$ is twice continuously differentiable and for any \( t_0 \in \text{int}(\mathcal{S}) \), there exists
 	a $C^3$-chart $ (\,\mathcal{U}, \varphi \,) $ around
 	$ s $, an open set $\mathcal{V} \subseteq \text{Im}(\mathcal{U})$ for which $\varphi(s) \in \mathcal{V}$ and positive constants \( L \), \( \eta \) and \( \delta \) such that for each $ (x, y) \in \mathcal{V} \times \mathcal{V} $,  we have
 	$$
@@ -562,7 +557,7 @@ Then the event that $ Y $ has a local maximum at a point $ t_0 \in \text{int}(\m
 where $\text{index}(\nabla^2 Y(t_0)) $ denotes the  number of negative eigenvalues of $\nabla^2 Y(t_0)$ with respect to the $C^3$ atlas. Let $\mathcal{M}_u^*(t_0, Y) =  \lbrace \mathcal{M}^*(t_0, Y), Y(t_0) > u \rbrace$. Moreover for $ T \subseteq \text{int}(\mathcal{S})$ 
 let $\mathcal{M}^*(T, Y) := \bigcup_{t \in T} \mathcal{M}^*(t, Y).$ We will also simply write $\mathcal{M}^*(t_0)$, $\mathcal{M}_u^*(t_0)$ and $\mathcal{M}^*(t_0)$ to denote $\mathcal{M}^*(t_0, Y)$, $\mathcal{M}_u^*(t_0, Y)$ and $\mathcal{M}^*(T, Y)$.  
 
-Following \cite{Cheng2015}, in order to define HW-distributions on the manifold we construct them with respect to balls of the Riemannian metric $g$. In particular for each $ r> 0 $, and $t \in \mathcal{S}$, let $U_r(t) := \lbrace s \in \text{int}(\mathcal{S}): d_g(t, s) < r \rbrace$. HW conditioning can be defined as in Section \ref{SS:HW}, by replacing $B_r(t_0)$ by $U_r(t_0)$. In particular for $\mathcal{A} \in \mathcal{F}$, $t_0 \in \mathcal{S}$ and $u \in \mathbb{R}$, we define
+Following \cite{Cheng2015}, in order to define HW-distributions on the manifold we construct them with respect to balls of the Riemannian metric $g$. To do so let $d_g$ be the distance metric induced by $g$, then for each $ r> 0 $ and $t \in \mathcal{S}$, let $U_r(t) := \lbrace s \in \text{int}(\mathcal{S}): d_g(t, s) < r \rbrace$. HW conditioning can be defined as in Section \ref{SS:HW}, by replacing $B_r(t_0)$ by $U_r(t_0)$. In particular for $\mathcal{A} \in \mathcal{F}$, $t_0 \in \mathcal{S}$ and $u \in \mathbb{R}$, we define
 \begin{align*}
 	\mathbb{P}_g\left( A \, || \, \mathcal{M}^*(t_0) \right) &:= \lim_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}^*(U_{r}(t_0)) \right) \text{ and }\\
 	\mathbb{P}_g\left( A \, || \, \mathcal{M}^*_u(t_0) \right) &:= \lim_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}^*(U_{r}(t_0)), Y(t_0) > u  \right) 
@@ -646,9 +641,9 @@ We are now able to establish analogous results to Theorems \ref{thm:33} and \ref
 \begin{equation*}
 	\lambda_g(c_u) = \int_{c_u} \, |\text{Vol}_g|
 \end{equation*}
-to be the extent of $c_u$. And let  $ \omega_D $ once again be the volume of the unit ball in $ \mathbb{R}^D. $ We then have the following asymptotic excursion distributions for cluster extent and volume. 
+to be the extent of $c_u$. And let  $ \omega_D $ once again be the volume of the unit ball in $ \mathbb{R}^D. $ We then have the following asymptotic excursion distributions for cluster extent and volume. Given a chart $(\mathcal{U}, \varphi)$ with coordinates $y_1, \dots, y_n$, let $G^\varphi \in \mathbb{R}^{D \times D}$ be the metric matrix, i.e. $G_{ij} = g\left( \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right)$ for each $1 \leq i, j \leq D$.
 \begin{theorem}\label{thm:334}
-	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $\mathcal{S}$ which is locally non-degenerate at $ t_0 \in \text{int}(\mathcal{S}) $. Then for all $ x \geq 0, $
+	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $\mathcal{S}$ which is locally non-degenerate at $ t_0 \in \text{int}(\mathcal{S}) $ and let $(\mathcal{U}, \varphi)$ be a $C^3$ chart containing $t_0$. Then for all $ x \geq 0, $
 %	\begin{equation*}
 %		\lim_{ u \rightarrow \infty} \mathbb{P}_g\left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda^\varphi(t_0)G^\varphi(t_0)^{-1})^{1/2}\lambda_g(c_u) \geq x \,||\, \mathcal{M}^*_u(t_0) \right) = \exp(-x^{2/D}),
 %	\end{equation*}
@@ -657,7 +652,11 @@ to be the extent of $c_u$. And let  $ \omega_D $ once again be the volume of the
 	\end{equation*}
 \end{theorem}
 \begin{proof}
-	We can write 
+	Let $(\mathcal{U}, \varphi)$ be a $C^3$ chart containing $t_0$ and let $x_1, \dots, x_n$ be a positively oriented coordinate system of this chart. $(\mathcal{U}, g)$ is an oriented Riemannian manifold without boundary We can then write 
+	\begin{equation*}
+		\lambda_g(c_u(t_0)) = \int_{\varphi(c_u)} \sqrt{\det(G)} \,dx_1, \dots, \, dx_n.
+	\end{equation*}
+	where $G^\varphi \in \mathbb{R}^{D \times D}$ is the metric matrix, i.e. $G_{ij} = g\left( \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right)$ for each $1 \leq i, j \leq D$. 	
 \end{proof}
 Moreover letting
 \begin{equation*}
