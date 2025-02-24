@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  14 FEB 2025 16:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  24 FEB 2025 15:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -570,95 +570,118 @@ ne 7.
 [1
 
 {/usr/local/texlive/2024/texmf-var/fonts/map/pdftex/updmap/pdftex.map}])
-(../main_body.tex [2] [3] [4] [5] [6] [7]
-Underfull \hbox (badness 10000) in paragraph at lines 251--253
+(../main_body.tex [2] [3] [4] [5]
+
+LaTeX Warning: Reference `app:Chenggen' on page 6 undefined on input line 157.
+
+
+Overfull \hbox (0.76366pt too wide) in paragraph at lines 181--182
+[][]\OT1/cmr/bx/n/12 Remark 2.9. []\OT1/cmr/m/it/12 Propo-si-tions []2.7[] and 
+[]2.8[] gen-er-al-ize the peak height re-sults of []Nosko[] ([]1969a[])
+ []
+
+[6] [7]
+Underfull \hbox (badness 10000) in paragraph at lines 257--259
 
  []
 
 [8]
-Overfull \hbox (2.53696pt too wide) detected at line 280
+Overfull \hbox (2.71689pt too wide) detected at line 278
+[] \U/msb/m/n/12 P[][] \OT1/cmr/m/n/12 = 0\OML/cmm/m/it/12 :
+ []
+
+
+Overfull \hbox (2.53696pt too wide) detected at line 286
 []
  []
 
-[9] [10] [11] [12] [13] [14]
+[9] [10] [11]
+Overfull \hbox (5.83798pt too wide) detected at line 383
+[]
+ []
 
-Package natbib Warning: Citation `Davenport2022moments' on page 15 undefined on
- input line 484.
+[12] [13] [14] [15]
 
-[15] [16]
+Package natbib Warning: Citation `Davenport2022moments' on page 16 undefined on
+ input line 520.
 
-LaTeX Warning: Reference `XXX' on page 17 undefined on input line 553.
 
-[17] [18] [19]
-Overfull \hbox (32.76434pt too wide) detected at line 632
+Package natbib Warning: Citation `Davenport2022moments' on page 16 undefined on
+ input line 543.
+
+[16] [17]
+
+LaTeX Warning: Reference `XXX' on page 18 undefined on input line 589.
+
+[18] [19]
+Overfull \hbox (32.76434pt too wide) detected at line 671
 [] \U/msb/m/n/12 P[][][] \OT1/cmr/m/n/12 = [][][]\OML/cmm/m/it/12 :
  []
 
-(../discussion.tex) [20]
-Overfull \hbox (10.22658pt too wide) in paragraph at lines 826--828
+[20] (../discussion.tex) [21]
+Overfull \hbox (10.22658pt too wide) in paragraph at lines 847--849
 []\OT1/cmr/m/n/12 Because of Gaus-sian-ity, $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/
 12 is a con-tin-u-ous func-tion of $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/12 and $[
 ](\OML/cmm/m/it/12 Y\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ))$
  []
 
-[21] [22] [23] [24] [25]
-Overfull \hbox (4.78471pt too wide) detected at line 1029
+[22] [23] [24] [25] [26]
+Overfull \hbox (4.78471pt too wide) detected at line 1071
 \U/msb/m/n/12 E[][] \OMS/cmsy/m/n/12 ! \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 :
  []
 
-[26]
-
-LaTeX Warning: Reference `eq:rat2' on page 27 undefined on input line 1058.
-
-
-LaTeX Warning: Reference `eq:rat2' on page 27 undefined on input line 1058.
-
-
-LaTeX Warning: Reference `eq:main1' on page 27 undefined on input line 1058.
-
 [27]
-Overfull \hbox (33.14052pt too wide) detected at line 1089
+
+LaTeX Warning: Reference `eq:rat2' on page 28 undefined on input line 1100.
+
+
+LaTeX Warning: Reference `eq:rat2' on page 28 undefined on input line 1100.
+
+
+LaTeX Warning: Reference `eq:main1' on page 28 undefined on input line 1100.
+
+[28]
+Overfull \hbox (33.14052pt too wide) detected at line 1131
 []
  []
 
-[28] [29]
-Overfull \hbox (6.36168pt too wide) detected at line 1187
+[29] [30] [31]
+Overfull \hbox (6.36168pt too wide) detected at line 1229
 []
  []
 
-[30]
 
-LaTeX Warning: Reference `lem:detdiff' on page 31 undefined on input line 1189.
-
+LaTeX Warning: Reference `lem:detdiff' on page 32 undefined on input line 1231.
 
 
-Overfull \hbox (31.79092pt too wide) detected at line 1196
+
+Overfull \hbox (31.79092pt too wide) detected at line 1238
 \OML/cmm/m/it/12 r [] [] c[] [] [][] \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 p[]\OT
 1/cmr/m/n/12 (0) \OML/cmm/m/it/12 dt:
  []
 
-[31] [32]
-Overfull \hbox (4.63937pt too wide) detected at line 1286
+[32] [33]
+Overfull \hbox (4.63937pt too wide) detected at line 1328
 []
  []
 
 
-Overfull \hbox (12.39777pt too wide) detected at line 1292
+Overfull \hbox (12.39777pt too wide) detected at line 1334
 []
  []
 
-[33] [34] [35]) (../acknowledgements.tex) (./arxiv_submission.bbl [36])
-(../appendix.tex [37] [38]
+[34] [35] [36]) (../acknowledgements.tex) (./arxiv_submission.bbl [37])
+(../appendix.tex [38] [39]
 Overfull \hbox (13.56299pt too wide) detected at line 59
 \U/msb/m/n/12 P[][] \OT1/cmr/m/n/12 = [](1 + \OML/cmm/m/it/12 o\OT1/cmr/m/n/12 
 (\OML/cmm/m/it/12 e[]\OT1/cmr/m/n/12 ))
  []
 
-[39])
+[40])
 
 Package natbib Warning: There were undefined citations.
 
-[40] (./arxiv_submission.aux)
+[41] (./arxiv_submission.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -671,13 +694,13 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `arxiv_submission.out' has not changed.
-(rerunfilecheck)             Checksum: 034FCE3508E7F1E7C3523715E858D358;6529.
+(rerunfilecheck)             Checksum: 05BAF1C7E803B09F318F679D97603A8E;6933.
  ) 
 Here is how much of TeX's memory you used:
- 14194 strings out of 474116
- 221567 string characters out of 5743682
- 1950187 words of memory out of 5000000
- 36174 multiletter control sequences out of 15000+600000
+ 14203 strings out of 474116
+ 221737 string characters out of 5743682
+ 1949187 words of memory out of 5000000
+ 36179 multiletter control sequences out of 15000+600000
  571393 words of font info for 85 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,17n,79p,1440b,600s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -700,10 +723,10 @@ ive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive
 texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2024/t
 exmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></usr/local/texlive/2024/tex
 mf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on arxiv_submission.pdf (40 pages, 406151 bytes).
+Output written on arxiv_submission.pdf (41 pages, 410752 bytes).
 PDF statistics:
- 784 PDF objects out of 1000 (max. 8388607)
- 697 compressed objects within 7 object streams
- 157 named destinations out of 1000 (max. 500000)
- 241 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 810 PDF objects out of 1000 (max. 8388607)
+ 721 compressed objects within 8 object streams
+ 161 named destinations out of 1000 (max. 500000)
+ 257 words of extra memory for PDF output out of 10000 (max. 10000000)
 
