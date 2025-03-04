@@ -302,13 +302,14 @@ Let us define the excursion set
 \begin{equation*}
 C_u = \left\lbrace t \in S: Y(t) > u  \right\rbrace,
 \end{equation*}
-and given $t_0 \in \text{int}(S)$, let $ c_u(t_0) $ be the connected component of $ C_u $ that contains $t_0$. In this section we will show that $ \lambda(c_u(t_0)) $ is asymptotically exponential in nature, up to appropriate scaling, where $ \lambda $ is the Lebesgue measure on $ \mathbb{R}^D $. To do so we will use the results of the previous section to bound $ c_u(t_0) $ with an inner and an outer elliptic paraboloid whose volumes are a function of the scaled height above the threshold. This bounding approach was used in \cite{Wilson1988} and \cite{Cau1999} to obtain their results on cluster size distributions, which were obtained under the assumption of stationarity. Scaling space, we obtain the following.
+and given $t_0 \in \text{int}(S)$, let $ c_u(t_0)$ be the connected component of $ C_u $ that contains $t_0$. %Note that in Section XXX we shall instead write $c_u(t_0) = c_u(t_0, Y)$ to emphasize the dependence on the random field. 
+In this section we will show that $ \lambda(c_u(t_0)) $ is asymptotically exponential in nature, up to appropriate scaling, where $ \lambda $ is the Lebesgue measure on $ \mathbb{R}^D $. To do so we will use the results of the previous section to bound $ c_u(t_0) $ with an inner and an outer elliptic paraboloid whose volumes are a function of the scaled height above the threshold. This bounding approach was used in \cite{Wilson1988} and \cite{Cau1999} to obtain their results on cluster size distributions, which were obtained under the assumption of stationarity. Scaling space, we obtain the following.
 \begin{theorem}\label{thm:Cvbound}
 	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $ S \subset \mathbb{R}^D $ which satisfies Assumption \ref{ass:tame}. Given $t_0 \in \text{int}(S)$ let $ E \subset \mathbb{R}^D $ be a bounded set which contains $t_0$. Given $ \epsilon > 0 $, for $ u \in \mathbb{R} $, define the sets
 	\begin{equation*}
 	F_{u,\epsilon}^{\pm}(t_0, E) = \left\lbrace t \in E: u(Y(t_0) - u) \pm\epsilon > \frac{1}{2}(t-t_0)^T\Lambda(t_0) (t-t_0)\right\rbrace
 	\end{equation*}
-	and let $	C^*_{u}(t_0, E) = \left\lbrace t \in E: t_0 + (t - t_0)/u \in S \text{ and } Y(t_0 + (t - t_0)/u) > u \right\rbrace.$ Define $ c_{u}^*(t_0, E) $ to be the connected component of $ C_u^*(t_0, E) $ that contains $t_0$. Then
+	and let $	C^*_{u}(t_0, E) = \left\lbrace t \in E: t_0 + (t - t_0)/u \in S \text{ and } Y(t_0 + (t - t_0)/u) > u \right\rbrace.$ Define\\ $ c_{u}^*(t_0, E) $ to be the connected component of $ C_u^*(t_0, E) $ that contains $t_0$. Then
 	\begin{equation*}
 	\lim_{u \rightarrow \infty}\mathbb{P}_{\inf}\left( F_{u, \epsilon}^{-}(t_0, E) \subseteq C^*_{u}(t_0, E) \subseteq F_{u,\epsilon}^{+}(t_0, E) \, || \, \mathcal{M}_{u}(t_0)\right) = 1
 	\end{equation*}
@@ -391,9 +392,8 @@ In particular this implies that
 %&\hspace{6cm} - \mathbb{P}_{\inf}\left(  F_{u, \epsilon}^{+}(t_0, E(h)) \not\subset E(h/2)  \, || \, \mathcal{M}_{u}(t_0)\right)\\
 %&\hspace{3cm} \geq e^{-\epsilon} -\epsilon - (e^{-h/2 + \epsilon} + \epsilon) = e^{-\epsilon} - e^{-h/2 + \epsilon} - 2\epsilon = 1 -  \delta_h(\epsilon),
 %\end{align*}
-where $ \delta_h(\epsilon) = 1 - (e^{-\epsilon} - e^{-h/2 + \epsilon} - 2\epsilon) $. On the event $$F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2),$$ $ c^*_u(E(h)) \subset E(h/2)$ and so the connected component of 
-$\left\lbrace t \in \mathbb{R}^D: tu^{-1} \in S, Y(t/u) > u \right\rbrace,$
-which contains the origin, lies within $ E(h/2) $ and so completely within $ E(h) $; meaning that $ c^*_u(E(h)) $ is in fact equal to this connected component. As such $s \in c_u(t_0)$ if and only if $su \in c_u^*(E(h))$. In particular on this inner event,
+where $ \delta_h(\epsilon) = 1 - (e^{-\epsilon} - e^{-h/2 + \epsilon} - 2\epsilon) $. On the event $$F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c^*_u(t_0, E(h)) \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2),$$ $ c^*_u(E(h)) \subset E(h/2)$ and so the connected component of $$C^*_{u}(t_0, \mathbb{R}^D) =  \left\lbrace t \in \mathbb{R}^D: t_0 + (t - t_0)/u \in S \text{ and } Y(t_0 + (t - t_0)/u) > u \right\rbrace$$
+which contains $t_0$, lies within $ E(h/2) $ and so completely within $ E(h) $; meaning that $ c^*_u(t_0, E(h)) $ is in fact equal to this connected component. As such $s \in c_u(t_0)$ if and only if $su \in c_u^*(t_0, E(h))$. In particular on this inner event,
 \begin{equation*}
 \lambda(c_{u})= \lambda(c^*_u(E(h)))/u^D.
 \end{equation*}
@@ -501,18 +501,18 @@ This result establishes that in the limit as $u \rightarrow \infty$, HW conditio
 
 \section{Asymptotic properties of a superthreshold cluster of a random field on a manifold}\label{SS:manifold}
 \subsection{Assumptions }
-Let $ (\mathcal{S}, g) $ be a $ D $-dimensional $ C^3 $ Riemannian manifold without boundary for some $D \in \mathbb{N}$ and some differentiable Riemannian metric $g$. Given a pair $(\mathcal{U}, \varphi)$ for some open set $\mathcal{U} \subseteq \mathcal{S}$ and a function $\varphi:\mathcal{U} \rightarrow \mathbb{R}^D$ which is a homeomorphism onto its image, then we refer to $(\mathcal{U}, \varphi)$ as a chart.  Given $f: \mathcal{S} \rightarrow \mathbb{R}$ and a chart $( \mathcal{U}, \varphi)$ we shall write $f^\varphi$ to denote the function $f\circ \varphi^{-1}: \mathcal{U} \rightarrow \mathbb{R}^D $ for brevity. For each $k \in \mathbb{N}$ say that $f$ is $k$-times (continuously) differentiable ($C^k$) if $f^\varphi$ is $k$-times (continuously) differentiable for all charts $( \mathcal{U}, \varphi) $ belonging to the $C^3$ atlas of $(\mathcal{S}, g) $. We shall moreover refer to a chart $( \mathcal{U}, \varphi)$ as $C^k$ if the function $\varphi \circ \phi^{-1}: \mathcal{U} \rightarrow \mathbb{R}^D$ is $C^k$ for all charts $(\mathcal{V}, \phi)$ in the $C^3$ atlas of $ (\mathcal{S}, g)$. 
+Let $ (\mathcal{S}, g) $ be a $ D $-dimensional $ C^3 $ Riemannian manifold without boundary for some $D \in \mathbb{N}$ and some differentiable Riemannian metric $g$. Given a pair $(\mathcal{U}, \varphi)$ for some open set $\mathcal{U} \subseteq \mathcal{S}$ and a function $\varphi:\mathcal{U} \rightarrow \mathbb{R}^D$ which is a homeomorphism onto its image, then we refer to $(\mathcal{U}, \varphi)$ as a chart.  Given $f: \mathcal{S} \rightarrow \mathbb{R}$ and a chart $( \mathcal{U}, \varphi)$ we shall write $f^\varphi$ to denote the function $f\circ \varphi^{-1}: \varphi(\mathcal{U}) \rightarrow \mathbb{R} $ for brevity. For each $k \in \mathbb{N}$ say that $f$ is $k$-times (continuously) differentiable ($C^k$) if $f^\varphi$ is $k$-times (continuously) differentiable for all charts $( \mathcal{U}, \varphi) $ belonging to the $C^3$ atlas of $(\mathcal{S}, g) $. We shall moreover refer to a chart $( \mathcal{U}, \varphi)$ as $C^k$ if the function $\varphi \circ \phi^{-1}: \phi(\mathcal{U}) \rightarrow \varphi(\mathcal{U} \cap \mathcal{V})$ is $C^k$ for all charts $(\mathcal{V}, \phi)$ in the $C^3$ atlas of $ (\mathcal{S}, g)$. 
 
-Now let $ Y $ be a Gaussian random field, on a probability space $ \mathcal{P} = (\Omega, \mathcal{F}, \mathbb{P}) $, with domain $\mathcal{S}$. In this section we shall establish asymptotic properties of superthreshold excursions of $Y$ which are analogous to those from the previous section. We first extend the definition of $C^{2+}$ to the manifold $\mathcal{S}$ as follows. 
+Now let $ Y $ be a Gaussian random field, on a probability space $ \mathcal{P} = (\Omega, \mathcal{F}, \mathbb{P}) $, with domain $\mathcal{S}$. In this section we shall establish asymptotic properties of superthreshold excursions of $Y$ which are analogous to those from the previous section. We first extend the notion of $C^{2+}$ to the manifold $\mathcal{S}$ as follows. 
 \begin{definition}
 	We say that a function $f: \mathcal{S} \rightarrow \mathbb{R}$ is $C^{2+}$ if $f$ is twice continuously differentiable and for any \( t_0 \in \text{int}(\mathcal{S}) \), there exists
 	a $C^3$-chart $ (\,\mathcal{U}, \varphi \,) $ around
-	$ s $, an open set $\mathcal{V} \subseteq \text{Im}(\mathcal{U})$ for which $\varphi(s) \in \mathcal{V}$ and positive constants \( L \), \( \eta \) and \( \delta \) such that for each $ (x, y) \in \mathcal{V} \times \mathcal{V} $,  we have
+	$ t_0 $, an open set $W \subseteq \varphi(\mathcal{U})$ for which $\varphi(t_0) \in W$ and positive constants \( L \) and \( \eta \) such that
 	$$
-	\mathbb{E} ( \nabla^2_{ij} f^\varphi(x) - \nabla^2_{ij} f^\varphi(y) )^2 \leq L || x - y||^{\eta}, \quad \forall x,y \in \mathcal{V}, \quad i,j = 1, \dots, N.
+	\mathbb{E} ( \nabla^2_{ij} f^\varphi(x) - \nabla^2_{ij} f^\varphi(y) )^2 \leq L || x - y||^{\eta}, \quad \forall x,y \in W, \quad i,j = 1, \dots, N.
 	$$
 \end{definition}
-Note that this definition is not chart specific as if it holds in one $C^3$ chart containing $t_0 \in \text{int}(\mathcal{S}) $, then it holds within open subsets of all other $C^3$ charts containing $t_0$ (see Lemma 1 of \cite{Davenport2022moments}). Moreover, as for Defintion \ref{def:c2plus}, $f$ being $C^3$ implies that $f$ is $C^{2+}$.  In what follows we shall assume that $Y$ is either a $C^{2+}$ or $C^3$ random field i.e. that $Y$ has sample paths which are almost surely $C^{2+}$ or $C^3$ differentiable respectively. We shall also require the following analogue of Definition \ref{ass:tame}. 
+Note that this definition is not chart specific as if it holds in one $C^3$ chart containing $t_0 \in \text{int}(\mathcal{S}) $, then it holds for all other $C^3$ charts containing $t_0$ (see Lemma 1 of \cite{Davenport2022moments}). Moreover, as for Defintion \ref{def:c2plus}, $f$ being $C^3$ implies that $f$ is $C^{2+}$.  In what follows we shall assume that $Y$ is either a $C^{2+}$ or $C^3$ random field i.e. that $Y$ has sample paths which are almost surely $C^{2+}$ or $C^3$ differentiable respectively. We shall also require the following analogue of Definition \ref{ass:tame}. 
 % \begin{definition}\label{assumption:2}
 % 	(Local non-degeneracy in a chart) We say that $Y$ is locally non-degenerate at $s\in \mathcal{S}$ if there is an open set $\mathcal{V} \subset \mathcal{S}$, such that for each $ (x, y) \in \mathcal{V} \times \mathcal{V} $
 % 	with $x \neq y$, the Gaussian random vector
@@ -529,15 +529,15 @@ Note that this definition is not chart specific as if it holds in one $C^3$ char
 \begin{definition}\label{assumption:2}
 	(Local non-degeneracy in a chart) We say that $Y$ is locally non-degenerate at $s\in \mathcal{S}$ if there exists
 	a $C^3$-chart $ (\,\mathcal{U}, \varphi \,) $ around
-	$ s $  and an open set $\mathcal{V} \subseteq \text{Im}(\mathcal{U})$, for which $\varphi(s) \in \mathcal{V}$, such that for each $ (x, y) \in \mathcal{V} \times \mathcal{V} $,  the vector
+	$ s $  and an open set $W \subseteq \varphi(\mathcal{U})$, for which $\varphi(s) \in W$, such that for each $ (x, y) \in W \times W $,  the vector
 	$$	\Big(Y^{\varphi}(x), \nabla Y^{\varphi}(x),
 	\mathbf{vech}\big( \nabla^2{Y^{\varphi}}(x) \big)^T, Y^{\varphi}(y), \nabla Y^{\varphi}(y),
 	\mathbf{vech}\big( \nabla^2{Y^{\varphi}}(y) \big)^T \,\Big)^T $$
 	is non-degenerate in the sense that its covariance matrix is positive definite.
 \end{definition}
-Note that this definition, similarly to Defintion \ref{ass:tame}, is weaker than global non-degeneracy (condition (C2') of \cite{Cheng2015}) in the sense that it does not require non-degeneracy to hold across the entire manifold. Indeed their condition assumes the existence of a globlal orthonormal frame which does not hold for many manifolds. Moreover, as the following lemma establishes (by extending Lemma 1 of \cite{Davenport2022moments}), Definition \ref{assumption:2} is not tied to any particular chart: if it holds for a given $C^3$  chart containing $s$ then it holds within any possible $C^3$ chart. 
+Note that this definition, similarly to Defintion \ref{ass:tame}, is weaker than global non-degeneracy (condition (C2') of \cite{Cheng2015}) in the sense that it does not require non-degeneracy to hold across the entire manifold. Indeed, as noted in \cite{Davenport2022moments}, their condition assumes the existence of a global orthonormal frame which does not hold for many manifolds. Moreover, as the following lemma establishes, by extending Lemma 1 of \cite{Davenport2022moments}, Definition \ref{assumption:2} is not tied to any particular chart: if it holds for a given $C^3$  chart containing $s$ then it holds within any possible $C^3$ chart. 
 \begin{lemma}
-	(Local non-degeneracy is not chart specific) Assume that $Y$ is locally non-degenerate at $s \in \mathcal{S}$ with respect to the $C^3$ chart $(\mathcal{U}, \varphi)$. Suppose further that $(\mathcal{U}', \phi)$ is another $C^3$ chart for which $s \in \mathcal{U}' \subseteq \mathcal{S}$. Then $Y$ is locally non-degenerate at $s $ with respect to $(\mathcal{U}', \phi)$.
+	(Local non-degeneracy is not chart specific) Assume that $Y$ is locally non-degenerate at $s \in \mathcal{S}$ with respect to the $C^3$ chart $(\mathcal{U}, \varphi)$. Suppose further that $(\mathcal{V}, \phi)$ is another $C^3$ chart for which $s \in \mathcal{V} \subseteq \mathcal{S}$. Then $Y$ is locally non-degenerate at $s $ with respect to $(\mathcal{V}, \phi)$.
 \end{lemma}
 
 \subsection{HW distributions on a manifold}
@@ -639,9 +639,25 @@ Corollary \ref{thm:peakexpdist} establishes the asymptotic exponential nature of
 \subsection{Asymptotic superthreshold cluster extent and volume distributions on a manifold}
 We are now able to establish analogous results to Theorems \ref{thm:33} and \ref{thm:clustervolume}. In particular let $\text{Vol}_g$ represent the volume element induced by the metric $g$ and define
 \begin{equation*}
-	\lambda_g(c_u) = \int_{c_u} \, |\text{Vol}_g|
+	\lambda_g(c_u(t_0)) = \int_{c_u(t_0)} \, |\text{Vol}_g|
 \end{equation*}
-to be the extent of $c_u$. And let  $ \omega_D $ once again be the volume of the unit ball in $ \mathbb{R}^D. $ We then have the following asymptotic excursion distributions for cluster extent and volume. Given a chart $(\mathcal{U}, \varphi)$ with coordinates $y_1, \dots, y_n$, let $G^\varphi \in \mathbb{R}^{D \times D}$ be the metric matrix, i.e. $G_{ij} = g\left( \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right)$ for each $1 \leq i, j \leq D$.
+to be the extent of $c_u(t_0)$. And let  $ \omega_D $ once again be the volume of the unit ball in $ \mathbb{R}^D. $ We then have the following asymptotic excursion distributions for cluster extent and volume. Given a chart $(\mathcal{U}, \varphi)$ with coordinates $y_1, \dots, y_n$, let $G^\varphi(s) \in \mathbb{R}^{D \times D}$ be the metric matrix, i.e. $G_{ij}(s) = g\left( \frac{\partial}{\partial x^i}|_s, \frac{\partial}{\partial x^j}|_s \right)$ for each $1 \leq i, j \leq D$.
+
+At high levels $u$ the clusters of the random field around a point $t_0 \in \text{int}(\mathcal{S})$ get small and so can be shown to lie within any open set around $t_0$ with high HW probability. Given a $C^3$ chart $(\mathcal{U}, \varphi)$ this in particular means that $\varphi(c_u(t_0))$ in $\mathbb{R}^D$ is a cluster of the field $Y^{\varphi}$. In particular we can write it as $c_u(\varphi(t_0),Y^{\varphi})$, which is the connected component of $\left\lbrace y \in  \varphi(\mathcal{U}): Y^{\varphi}(y) > u \right\rbrace$ which contains $\varphi(t_0)$. We establish this formally in the following lemma. 
+\begin{lemma}
+	Given $t_0 \in \text{int}(\mathcal{S})$, let $(\mathcal{U}, \varphi)$ be a $C^3$ chart such that $t_0 \in \mathcal{U}$. Then for any $\delta > 0$ there exists a $U \in \mathbb{R}^+$ such that for all $u \geq U$, we have
+	\begin{equation*}
+		\mathbb{P}_{\inf}\left( c_u(t_0) \subset \mathcal{U} \text{ and } \varphi(c_u(t_0)) = c_u(\varphi(t_0), Y^{\varphi}) \, ||\, \mathcal{M}_u^*(t_0) \right) \geq 1 - \delta.
+	\end{equation*}
+\end{lemma}
+\begin{proof}
+		To establish this result we make use of the results of Section \ref{SS:CE}, via Remark XXX, to show that the cluster of $Y^{\varphi}$ within $\varphi(\mathcal{U})$ which contains $t_0$ must lie within tight ellipses with high probability. We then use this to show that its pre-image lies completely within $\mathcal{U}$ and establish the result. Formally, on the event $$B = \left\lbrace F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c_u^*(\varphi(t_0), E(h), Y^{\varphi})  \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \right\rbrace,$$ arguing as in Section \ref{SS:CE}, we have $s \in c_u(\varphi(t_0),Y^{\varphi})$ if and only if $su \in c_u^*(\varphi(t_0), E(h), Y^{\varphi}) $. This in particular implies that $su \in E(h/2)$, i.e $\frac{1}{2}(su)^T\Lambda^{\varphi}(0)(su) < \frac{h}{2}$ and so $s^T\Lambda^{\varphi}(0)s \leq hu^{-2}$. As such on $B$, $||s - t_0|| < u^{-1}(h||\Lambda^{\varphi}(0)^{-1}||)^{1/2}$, where $||\Lambda^{\varphi}(0)^{-1}||$ is the operator norm of $\Lambda^{\varphi}(0)^{-1}$, which is non-zero and bounded as $\Lambda^{\varphi}(0)$ is positive definite by local non-degeneracy. I.e. $s \in B_{r}(t_0) \subset \varphi(\mathcal{U})$. Now two points $p$ and $q$ are path connected within $\mathcal{U}$ with a path $P$ if and only if $\varphi(p)$ and $\varphi(q)$ are path connected within $\varphi(\mathcal{U})$ via the path $\varphi(P)$. It follows that $c_u(t_0)$ lies within $\mathcal{U}$ and more other that 
+		
+		To see this suppose for a contradiction that this is not the case. Then in particular $c_u(t_0)$ is non empty and there exists a path $P$ on the manifold $\mathcal{S}$ from $t_0$ to some point on the boundary of $\mathcal{U}$. 
+		
+		It follows that $\varphi^{-1}(c_u(\varphi(t_0),Y^{\varphi})) \subset \mathcal{U}$. Now $\varphi$ is 1 to 1 and $Y^{\varphi}(y) > u \iff Y(\varphi^{-1}(y)) > u $. 
+\end{proof}
+
 \begin{theorem}\label{thm:334}
 	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $\mathcal{S}$ which is locally non-degenerate at $ t_0 \in \text{int}(\mathcal{S}) $ and let $(\mathcal{U}, \varphi)$ be a $C^3$ chart containing $t_0$. Then for all $ x \geq 0, $
 %	\begin{equation*}
