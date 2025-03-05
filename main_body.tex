@@ -645,13 +645,15 @@ to be the extent of $c_u(t_0)$. And let  $ \omega_D $ once again be the volume o
 
 At high levels $u$ the clusters of the random field around a point $t_0 \in \text{int}(\mathcal{S})$ get small and so can be shown to lie within any open set around $t_0$ with high HW probability. Given a $C^3$ chart $(\mathcal{U}, \varphi)$ this in particular means that $\varphi(c_u(t_0))$ in $\mathbb{R}^D$ is a cluster of the field $Y^{\varphi}$. In particular we can write it as $c_u(\varphi(t_0),Y^{\varphi})$, which is the connected component of $\left\lbrace y \in  \varphi(\mathcal{U}): Y^{\varphi}(y) > u \right\rbrace$ which contains $\varphi(t_0)$. We establish this formally in the following lemma. 
 \begin{lemma}
-	Given $t_0 \in \text{int}(\mathcal{S})$, let $(\mathcal{U}, \varphi)$ be a $C^3$ chart such that $t_0 \in \mathcal{U}$. Then for any $\delta > 0$ there exists a $U \in \mathbb{R}^+$ such that for all $u \geq U$, we have
+	Given $t_0 \in \text{int}(\mathcal{S})$, let $(\mathcal{U}, \varphi)$ be a $C^3$ chart such that $t_0 \in \mathcal{U}$. Then for any $\delta, r > 0$ there exists a $U \in \mathbb{R}^+$ such that for all $u \geq U$, we have
 	\begin{equation*}
-		\mathbb{P}_{\inf}\left( c_u(t_0) \subset \mathcal{U} \text{ and } \varphi(c_u(t_0)) = c_u(\varphi(t_0), Y^{\varphi}) \, ||\, \mathcal{M}_u^*(t_0) \right) \geq 1 - \delta.
+		\mathbb{P}_{\inf}\left( c_u(t_0) \subset \mathcal{U}, \varphi(c_u(t_0)) \subset B_r(\varphi(t_0)) \text{ and } \varphi(c_u(t_0)) = c_u(\varphi(t_0), Y^{\varphi}) \, ||\, \mathcal{M}_u^*(t_0) \right) \geq 1 - \delta.
 	\end{equation*}
 \end{lemma}
 \begin{proof}
-		To establish this result we make use of the results of Section \ref{SS:CE}, via Remark XXX, to show that the cluster of $Y^{\varphi}$ within $\varphi(\mathcal{U})$ which contains $t_0$ must lie within tight ellipses with high probability. We then use this to show that its pre-image lies completely within $\mathcal{U}$ and establish the result. Formally, on the event $$B = \left\lbrace F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c_u^*(\varphi(t_0), E(h), Y^{\varphi})  \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \right\rbrace,$$ arguing as in Section \ref{SS:CE}, we have $s \in c_u(\varphi(t_0),Y^{\varphi})$ if and only if $su \in c_u^*(\varphi(t_0), E(h), Y^{\varphi}) $. This in particular implies that $su \in E(h/2)$, i.e $\frac{1}{2}(su)^T\Lambda^{\varphi}(0)(su) < \frac{h}{2}$ and so $s^T\Lambda^{\varphi}(0)s \leq hu^{-2}$. As such on $B$, $||s - t_0|| < u^{-1}(h||\Lambda^{\varphi}(0)^{-1}||)^{1/2}$, where $||\Lambda^{\varphi}(0)^{-1}||$ is the operator norm of $\Lambda^{\varphi}(0)^{-1}$, which is non-zero and bounded as $\Lambda^{\varphi}(0)$ is positive definite by local non-degeneracy. I.e. $s \in B_{r}(t_0) \subset \varphi(\mathcal{U})$. Now two points $p$ and $q$ are path connected within $\mathcal{U}$ with a path $P$ if and only if $\varphi(p)$ and $\varphi(q)$ are path connected within $\varphi(\mathcal{U})$ via the path $\varphi(P)$. It follows that $c_u(t_0)$ lies within $\mathcal{U}$ and more other that 
+		To establish this result we make use of the results of Section \ref{SS:CE}, via Remark XXX, to show that the cluster of $Y^{\varphi}$ within $\varphi(\mathcal{U})$ which contains $t_0$ must lie within tight ellipses with high probability. We then use this to show that its pre-image lies completely within $\mathcal{U}$ and establish the result. Formally, on the event $$D = \left\lbrace F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c_u^*(\varphi(t_0), E(h), Y^{\varphi})  \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \right\rbrace,$$ arguing as in Section \ref{SS:CE}, we have $s \in c_u(\varphi(t_0),Y^{\varphi})$ if and only if $su \in c_u^*(\varphi(t_0), E(h), Y^{\varphi}) $. This in particular implies that $su \in E(h/2)$, i.e $\frac{1}{2}(su)^T\Lambda^{\varphi}(0)(su) < \frac{h}{2}$ and so $s^T\Lambda^{\varphi}(0)s \leq hu^{-2}$. As such on $D$, $||s - t_0|| < u^{-1}(h||\Lambda^{\varphi}(0)^{-1}||)^{1/2}$, where $||\Lambda^{\varphi}(0)^{-1}||$ is the operator norm of $\Lambda^{\varphi}(0)^{-1}$, which is non-zero and bounded as $\Lambda^{\varphi}(0)$ is positive definite by local non-degeneracy.
+		
+		I.e. $s \in B_{r}(t_0) \subset \varphi(\mathcal{U})$. It follows that $ c_u(\varphi(t_0),Y^{\varphi}) \subset B_{r}(t_0)$ Now two points $p$ and $q$ are path connected within $\mathcal{U}$ with a path $P$ if and only if $\varphi(p)$ and $\varphi(q)$ are path connected within $\varphi(\mathcal{U})$ via the path $\varphi(P)$. It follows that $c_u(t_0)$ lies within $\mathcal{U}$ and more other that 
 		
 		To see this suppose for a contradiction that this is not the case. Then in particular $c_u(t_0)$ is non empty and there exists a path $P$ on the manifold $\mathcal{S}$ from $t_0$ to some point on the boundary of $\mathcal{U}$. 
 		
@@ -668,10 +670,17 @@ At high levels $u$ the clusters of the random field around a point $t_0 \in \tex
 	\end{equation*}
 \end{theorem}
 \begin{proof}
-	Let $(\mathcal{U}, \varphi)$ be a $C^3$ chart containing $t_0$ and let $x_1, \dots, x_n$ be a positively oriented coordinate system of this chart. $(\mathcal{U}, g)$ is an oriented Riemannian manifold without boundary We can then write 
+	Let $(\mathcal{U}, \varphi)$ be a $C^3$ chart containing $t_0$ and let $x_1, \dots, x_n$ be a positively oriented coordinate system of this chart. $(\mathcal{U}, g)$ is an oriented Riemannian manifold without boundary. Writing $y = (y_1, \dots, y_n)$, 
+	\begin{align*}
+		\lambda_g(c_u(t_0)) &= \int_{\varphi(c_u)} \sqrt{\det(G^\varphi (y))} \,dy \\
+		&= \int_{\varphi(c_u)} \sqrt{\det(G^\varphi (t_0))} \,dy +  \int_{\varphi(c_u)} \sqrt{\det(G^\varphi (y))}  -  \sqrt{\det(G^\varphi (t_0))} \,dy\\
+		&= \lambda(\varphi(c_u)) + \int_{\varphi(c_u)} \sqrt{\det(G^\varphi (y))}  -  \sqrt{\det(G^\varphi(t_0))} \,dy.
+	\end{align*}
+	Now 
 	\begin{equation*}
-		\lambda_g(c_u(t_0)) = \int_{\varphi(c_u)} \sqrt{\det(G)} \,dx_1, \dots, \, dx_n.
+		\left| \int_{\varphi(c_u)} \sqrt{\det(G^\varphi (y))}  -  \sqrt{\det(G^\varphi(t_0))} \,dy \right| \leq \int_{\varphi(c_u)} 	\left| \sqrt{\det(G^\varphi (y))}  -  \sqrt{\det(G^\varphi(t_0))}  \right|  \,dy.
 	\end{equation*}
+	
 	where $G^\varphi \in \mathbb{R}^{D \times D}$ is the metric matrix, i.e. $G_{ij} = g\left( \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right)$ for each $1 \leq i, j \leq D$. 	
 \end{proof}
 Moreover letting

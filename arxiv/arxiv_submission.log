@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  26 FEB 2025 13:09
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  4 MAR 2025 17:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -629,60 +629,60 @@ n/12 )$ if and only if $\OML/cmm/m/it/12 su \OMS/cmsy/m/n/12 2 \OML/cmm/m/it/12
 /n/12 )\OML/cmm/m/it/12 ; Y[]\OT1/cmr/m/n/12 )$.
  []
 
-
-Overfull \hbox (32.76434pt too wide) detected at line 682
+[21]
+Overfull \hbox (32.76434pt too wide) detected at line 695
 [] \U/msb/m/n/12 P[][][] \OT1/cmr/m/n/12 = [][][]\OML/cmm/m/it/12 :
  []
 
-(../discussion.tex) [21] [22]
-Overfull \hbox (10.22658pt too wide) in paragraph at lines 858--860
+(../discussion.tex) [22]
+Overfull \hbox (10.22658pt too wide) in paragraph at lines 871--873
 []\OT1/cmr/m/n/12 Because of Gaus-sian-ity, $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/
 12 is a con-tin-u-ous func-tion of $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/12 and $[
 ](\OML/cmm/m/it/12 Y\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ))$
  []
 
 [23] [24] [25] [26] [27]
-Overfull \hbox (4.78471pt too wide) detected at line 1082
+Overfull \hbox (4.78471pt too wide) detected at line 1095
 \U/msb/m/n/12 E[][] \OMS/cmsy/m/n/12 ! \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 :
  []
 
 [28]
 
-LaTeX Warning: Reference `eq:rat2' on page 29 undefined on input line 1111.
+LaTeX Warning: Reference `eq:rat2' on page 29 undefined on input line 1124.
 
 
-LaTeX Warning: Reference `eq:rat2' on page 29 undefined on input line 1111.
+LaTeX Warning: Reference `eq:rat2' on page 29 undefined on input line 1124.
 
 
-LaTeX Warning: Reference `eq:main1' on page 29 undefined on input line 1111.
+LaTeX Warning: Reference `eq:main1' on page 29 undefined on input line 1124.
 
 [29]
-Overfull \hbox (33.14052pt too wide) detected at line 1142
+Overfull \hbox (33.14052pt too wide) detected at line 1155
 []
  []
 
 [30] [31] [32]
-Overfull \hbox (6.36168pt too wide) detected at line 1240
+Overfull \hbox (6.36168pt too wide) detected at line 1253
 []
  []
 
 
-LaTeX Warning: Reference `lem:detdiff' on page 33 undefined on input line 1242.
+LaTeX Warning: Reference `lem:detdiff' on page 33 undefined on input line 1255.
 
 
 
-Overfull \hbox (31.79092pt too wide) detected at line 1249
+Overfull \hbox (31.79092pt too wide) detected at line 1262
 \OML/cmm/m/it/12 r [] [] c[] [] [][] \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 p[]\OT
 1/cmr/m/n/12 (0) \OML/cmm/m/it/12 dt:
  []
 
 [33] [34]
-Overfull \hbox (4.63937pt too wide) detected at line 1339
+Overfull \hbox (4.63937pt too wide) detected at line 1352
 []
  []
 
 
-Overfull \hbox (12.39777pt too wide) detected at line 1345
+Overfull \hbox (12.39777pt too wide) detected at line 1358
 []
  []
 
@@ -739,7 +739,7 @@ ive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive
 texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2024/t
 exmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></usr/local/texlive/2024/tex
 mf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on arxiv_submission.pdf (42 pages, 416746 bytes).
+Output written on arxiv_submission.pdf (42 pages, 418685 bytes).
 PDF statistics:
  819 PDF objects out of 1000 (max. 8388607)
  729 compressed objects within 8 object streams
