@@ -1,10 +1,10 @@
 \section{HW conditioning for arbitrary sequences of open sets}\label{SS:extraHW}
-In this section we show that the results of this paper do not depend on the arbitrary choice of decreasing open sets used. In particular given $t_0 \in S$, let $(U_r)_{r \in \mathbb{R}^+} \subset S$ be a collection of open sets such that diam$(U_r) \rightarrow 0$ as $r \rightarrow 0$ and $\cap_{r \in \mathbb{R}^+} U_r = \lbrace t_0 \rbrace$. Then for each $A \in \mathcal{F}$ we define the  probability of $ A $ HW-conditional on $ \mathcal{M}_u(t_0) $ with respect to $(U_r)_{r \in \mathbb{R}^+}$ to be
+In this section we show that the results of this paper do not depend on the arbitrary choice of decreasing open sets used. For this section all defintions and notation will be the same as that used in Section \ref{Assumptions}. Now given $t_0 \in S$, let $(V_r)_{r \in \mathbb{R}^+} \subset S$ be a collection of open sets such that diam$(V_r) \rightarrow 0$ as $r \rightarrow 0$ and $\cap_{r \in \mathbb{R}^+} V_r = \lbrace t_0 \rbrace$. Then for each $A \in \mathcal{F}$ we define the  probability of $ A $ HW-conditional on $ \mathcal{M}_u(t_0) $ with respect to $(V_r)_{r \in \mathbb{R}^+}$ to be
 \begin{align}\label{statat}
 	\mathbb{P}\left( A \, || \, \mathcal{M}_u(t_0)\right) :&= \limsup_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(U_{r}), Y(t_0) > u  \right) \\
 	&=\limsup_{r\rightarrow 0}  \frac{\mathbb{P}\left( A \cap \mathcal{M}(U_{r}), Y(t_0) > u \right)}{\mathbb{P}\left(\mathcal{M}(U_{r}), Y(t_0) > u\right)}.
 \end{align}
-Since, as we shall see, our results do not depend on the choice of $(U_r)_{r \in \mathbb{R}^+} \subset S$ we supress the dependence of the HW probability on this sequence in the notation. The next result establishes that HW probability is a well-defined probability measure. 
+Since, as we shall see, our results do not depend on the choice of $(V_r)_{r \in \mathbb{R}^+} \subset S$ we supress the dependence of the HW probability on this sequence in the notation. The next result establishes that HW probability is a well-defined probability measure. 
 \begin{lemma}\label{lem:P}
 		$\mathbb{P}\left( A \, || \, \mathcal{M}_u(t_0)\right)$ is a well-defined probability measure on the measure space $(\Omega, \mathcal{F})$. In particular $\mathbb{P}\left( \Omega \, || \, \mathcal{M}_u(t_0)\right) = 1 $ and given a countable sequence of disjoint events $(A_n)_{n \in \mathbb{N}} \in \mathcal{F}$, we have 
 		\begin{equation*}
@@ -25,9 +25,9 @@ Since, as we shall see, our results do not depend on the choice of $(U_r)_{r \in
 To establish our general results we have the following generalization of Lemma \ref{lem:order}. 
 
 \begin{lemma}\label{lem:order2}
-	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $ S \subset \mathbb{R}^D $ which is locally non-degenerate at $t_0 \in \text{int}(S)$. Let $(U_r)_{r \in \mathbb{R}^+} \subset S$ be a collection of open sets such that $\text{diam}(U_r)\rightarrow 0$ and $\cap_{r \in \mathbb{R}^+} U_r = \lbrace t_0 \rbrace$. Then, given $ A \in \mathcal{F}$, as $ r \rightarrow 0 $ we have
+	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $ S \subset \mathbb{R}^D $ which is locally non-degenerate at $t_0 \in \text{int}(S)$. Let $(V_r)_{r \in \mathbb{R}^+} \subset S$ be a collection of open sets such that $\text{diam}(V_r)\rightarrow 0$ and $\cap_{r \in \mathbb{R}^+} V_r = \lbrace t_0 \rbrace$. Then, given $ A \in \mathcal{F}$, as $ r \rightarrow 0 $ we have
 	\begin{equation*}
-		\mathbb{E}\left[  \mu(U_r)1[A]\right] - \mathbb{P}\left(\mu(U_r) \geq 1, A\right) =  o(\text{diam}(U_r)^{D}).
+		\mathbb{E}\left[  \mu(V_r)1[A]\right] - \mathbb{P}\left(\mu(V_r) \geq 1, A\right) =  o(\text{diam}(V_r)^{D}).
 	\end{equation*}
 	%	and for all $ v $,
 	%	\begin{equation*}
@@ -35,14 +35,14 @@ To establish our general results we have the following generalization of Lemma \
 		%	\end{equation*}
 \end{lemma}
 \begin{proof}
-	The proof follows that of Lemma \ref{lem:order} noting that $U_r$ is contained with a cube of radius $\text{diam}(U_r)$ and so applying \cite{Cheng2015}'s Lemma 
+	The proof follows that of Lemma \ref{lem:order} noting that $V_r$ is contained with a cube of radius $\text{diam}(V_r)$ and so applying \cite{Cheng2015}'s Lemma 
 		\begin{equation*}
-			 \frac{1}{2}\mathbb{E}\left[ \mu(U_r) (\mu(U_r)  - 1)\right] = o(\text{diam}(U_r)^D).
+			 \frac{1}{2}\mathbb{E}\left[ \mu(V_r) (\mu(V_r)  - 1)\right] = o(\text{diam}(V_r)^D).
 	\end{equation*}
 \end{proof}
 
 \begin{theorem}\label{manpeakheight3}
-	Suppose that $ Y $ is an almost surely $C^{2+}$ Gaussian random field on $ S $ which is locally non-degenerate at $t_0 \in S$. Let $(U_r)_{r \in \mathbb{R}^+} \subset S$ be a collection of open sets such that $\text{diam}(U_r)\rightarrow 0$,  vol$(U_r) \sim (\text{diam}(U_r))^D$ as $r \rightarrow 0$ and $\cap_{r \in \mathbb{R}^+} U_r = \lbrace t_0 \rbrace$. Define the functional HW probability  $\mathbb{P}\left( \, \cdot \,\, || \, \mathcal{M}_u(t_0)\right)$ based on these sets as in \eqref{statat}. Then for each $t_0 \in \text{int}(S)$, and $ w \in \mathbb{R}$, 
+	Suppose that $ Y $ is an almost surely $C^{2+}$ Gaussian random field on $ S $ which is locally non-degenerate at $t_0 \in S$. Let $(V_r)_{r \in \mathbb{R}^+} \subset S$ be a collection of open sets such that $\text{diam}(V_r)\rightarrow 0$,  vol$(V_r) \sim (\text{diam}(V_r))^D$ as $r \rightarrow 0$ and $\cap_{r \in \mathbb{R}^+} V_r = \lbrace t_0 \rbrace$. Define the functional HW probability  $\mathbb{P}\left( \, \cdot \,\, || \, \mathcal{M}_u(t_0)\right)$ based on these sets as in \eqref{statat}. Then for each $t_0 \in \text{int}(S)$, and $ w \in \mathbb{R}$, 
 	\begin{equation*}
 		\mathbb{P}\left( Y(t_0) >  w\, || \, \mathcal{M}(t_0) \right)= \frac{\mathbb{E} \{ |\det \nabla^2 f(t_0)| \mathbf{1}_{\{ f(t_0) > w \}}  \mathbf{1}_{\{ \nabla^2 f(t_0)) \prec 0\}} | \nabla f(t_0) = 0 \} }
 		{\mathbb{E} \{ |\det \nabla^2 f(t_0)| \mathbf{1}_{\{\nabla^2 f(t_0)) \prec 0\}} | \nabla f(t_0) = 0 \}}.
@@ -65,15 +65,15 @@ To establish our general results we have the following generalization of Lemma \
 \begin{proof}
 	\begin{align*}
 			\mathbb{P}\left( Y(t_0) >  w\, || \, \mathcal{M}(t_0) \right)
-			&= \lim_{r\rightarrow 0}  \frac{\mathbb{P}\left( \lbrace Y(t_0) >  w \rbrace \cap \mathcal{M}(U_r) \right)}{\mathbb{P}\left( \mathcal{M}(U_r) \right)}\\
-			 &=  \lim_{r\rightarrow 0}  \frac{\mathbb{P}\left(Y(t_0) >  w, \mu(U_r(t_0)) \geq 1\right)}{\mathbb{P}\left( \mu(U_r) \geq 1 \right)} \\
-			&= \lim_{r\rightarrow 0}  \frac{\mathbb{E}(\mu(U_r)1[Y(t_0) > w]) +o(\text{diam}(U_r)^D) }{\mathbb{E}(\mu(U_r(t_0))) +o(\text{diam}(U_r)^D)}\\
-			&= \lim_{r\rightarrow 0}  \frac{	\frac{1}{\lambda(U_r)}\mathbb{E}(\mu(U_r)1[Y(t_0) > w]) +	\frac{1}{\lambda(U_r)}o(\text{diam}(U_r)^D) }{	\frac{1}{\lambda(U_r)}\mathbb{E}(\mu(U_r(t_0))) +	\frac{1}{\lambda(U_r)}o(\text{diam}(U_r)^D)}
+			&= \lim_{r\rightarrow 0}  \frac{\mathbb{P}\left( \lbrace Y(t_0) >  w \rbrace \cap \mathcal{M}(V_r) \right)}{\mathbb{P}\left( \mathcal{M}(V_r) \right)}\\
+			 &=  \lim_{r\rightarrow 0}  \frac{\mathbb{P}\left(Y(t_0) >  w, \mu(V_r(t_0)) \geq 1\right)}{\mathbb{P}\left( \mu(V_r) \geq 1 \right)} \\
+			&= \lim_{r\rightarrow 0}  \frac{\mathbb{E}(\mu(V_r)1[Y(t_0) > w]) +o(\text{diam}(V_r)^D) }{\mathbb{E}(\mu(V_r(t_0))) +o(\text{diam}(V_r)^D)}\\
+			&= \lim_{r\rightarrow 0}  \frac{	\frac{1}{\lambda(V_r)}\mathbb{E}(\mu(V_r)1[Y(t_0) > w]) +	\frac{1}{\lambda(V_r)}o(\text{diam}(V_r)^D) }{	\frac{1}{\lambda(V_r)}\mathbb{E}(\mu(V_r(t_0))) +	\frac{1}{\lambda(V_r)}o(\text{diam}(V_r)^D)}
 	\end{align*}
 	Now by the Kac-Rice formula, 
 	\begin{align*}
-		\frac{1}{\lambda(U_r)}\mathbb{E}(\mu(U_r)1[Y(t_0) > w]) &\\
-		&\hspace{-3cm}=\frac{1}{\lambda(U_r)}\int_{U_r}
+		\frac{1}{\lambda(V_r)}\mathbb{E}(\mu(V_r)1[Y(t_0) > w]) &\\
+		&\hspace{-3cm}=\frac{1}{\lambda(V_r)}\int_{V_r}
 		\mathbb{E} \left\{ \left| \det \nabla^2 Y(t) \right|
 		\mathbf{1}_{\{ Y(t_0) > u \}} \mathbf{1}_{\{ \nabla^2 Y(t)) \prec 0 \}}
 		\middle| \nabla Y(t) = 0 \right\}
@@ -85,12 +85,12 @@ To establish our general results we have the following generalization of Lemma \
 	\end{equation*}
 	Arguing similarly it follows that as $ r\rightarrow \infty$, 
 	\begin{equation*}
-		\frac{1}{\lambda(U_r)}\mathbb{E}(\mu(U_r)) \longrightarrow \mathbb{E} \{ |\det \nabla^2 f(t_0)| \mathbf{1}_{\{\nabla^2 f(t_0)) \prec 0\}} | \nabla f(t_0) = 0 \}.
+		\frac{1}{\lambda(V_r)}\mathbb{E}(\mu(V_r)) \longrightarrow \mathbb{E} \{ |\det \nabla^2 f(t_0)| \mathbf{1}_{\{\nabla^2 f(t_0)) \prec 0\}} | \nabla f(t_0) = 0 \}.
 	\end{equation*}
-	So the first result follows because $\frac{1}{\lambda(U_r)}o(\text{diam}(U_r)^D) \rightarrow 0$. The second result regarding the exceedance probability follows in a similar manner. 
+	So the first result follows because $\frac{1}{\lambda(V_r)}o(\text{diam}(V_r)^D) \rightarrow 0$. The second result regarding the exceedance probability follows in a similar manner. 
 \end{proof}
 
 \begin{theorem}\label{thm:genthm}
-	Given $t_0 \in \text{int}(S)$ and a collection of open sets $(U_r)_{r \in \mathbb{R}^+} \subset S$ such that $\text{diam}(U_r)\rightarrow 0$,  vol$(U_r) \sim (\text{diam}(U_r))^D$ as $r \rightarrow 0$ and $\cap_{r \in \mathbb{R}^+} U_r = \lbrace t_0 \rbrace$. Then defining the functional HW probability  $\mathbb{P}\left( \cdot \, || \, \mathcal{M}_u(t_0)\right)$ based on these sets - as in \eqref{statat} - 
+	Given $t_0 \in \text{int}(S)$ and a collection of open sets $(V_r)_{r \in \mathbb{R}^+} \subset S$ such that $\text{diam}(V_r)\rightarrow 0$,  vol$(V_r) \sim (\text{diam}(V_r))^D$ as $r \rightarrow 0$ and $\cap_{r \in \mathbb{R}^+} V_r = \lbrace t_0 \rbrace$. Then defining the functional HW probability  $\mathbb{P}\left( \cdot \, || \, \mathcal{M}_u(t_0)\right)$ based on these sets - as in \eqref{statat} - 
 	Theorems all still hold. 
 \end{theorem}

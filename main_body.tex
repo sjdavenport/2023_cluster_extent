@@ -141,7 +141,7 @@ This result will prove to be very useful in our context as the expected number o
 
 The proof of Lemma \ref{lem:order} is the key place where local non-degeneracy is required as it is a necessary condition for the application of Lemma 4.1 of \cite{Cheng2015} which provides the order for the factorial moment of the number of critical points within a small region. 
 \begin{remark}\label{rmk:indep}
-	(Invariance of HW-distributions on the shape of the decreasing open sets) Note that the definition of HW distributions used above implicity takes the balls $B_r(t_0)$ to be defined as balls of the Euclidean metric of radius $r$. However Lemma \ref{lem:order} and the results in the following sections also hold for HW distributions defined in terms of any decreasing sequence $(B_r(t_0))_{r \in \mathbb{R}^+}$ such that vol$(B_r(t_0)) \sim r^D$ as $r \rightarrow 0$ and $\cap_{r \in \mathbb{R}^+} B_r(t_0) = t_0.$ We lay this out explicitly in Appendix \ref{SS:extraHW}.
+	(Invariance of HW-distributions on the shape of the decreasing open sets) Note that the definition of HW distributions used above implicity takes the balls $B_r(t_0)$ to be defined as balls of the Euclidean metric of radius $r$. However Lemma \ref{lem:order} and the results in the following sections also hold for HW distributions defined in terms of any decreasing collection of sets $V = (V_r(t_0))_{r \in \mathbb{R}^+}$ such that vol$(V_r(t_0)) \sim r^D$ as $r \rightarrow 0$ and $\cap_{r \in \mathbb{R}^+} V_r(t_0) = t_0.$ We lay this out explicitly in Appendix \ref{SS:extraHW}. Since all of the results follow through we avoid any explicit dependence on the choice of sets in the following sections, however when it will be needed (e.g. in Section \ref{SS:manifold}) we can make this dependence explicit by writing $\mathbb{P}_{V}$ and $\mathbb{P}_{V, \inf}$.
 \end{remark}
 
 
@@ -559,8 +559,8 @@ let $\mathcal{M}^*(T, Y) := \bigcup_{t \in T} \mathcal{M}^*(t, Y).$ We will also
 
 Following \cite{Cheng2015}, in order to define HW-distributions on the manifold we construct them with respect to balls of the Riemannian metric $g$. To do so let $d_g$ be the distance metric induced by $g$, then for each $ r> 0 $ and $t \in \mathcal{S}$, let $U_r(t) := \lbrace s \in \text{int}(\mathcal{S}): d_g(t, s) < r \rbrace$. HW conditioning can be defined as in Section \ref{SS:HW}, by replacing $B_r(t_0)$ by $U_r(t_0)$. In particular for $\mathcal{A} \in \mathcal{F}$, $t_0 \in \mathcal{S}$ and $u \in \mathbb{R}$, we define
 \begin{align*}
-	\mathbb{P}_g\left( A \, || \, \mathcal{M}^*(t_0) \right) &:= \lim_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}^*(U_{r}(t_0)) \right) \text{ and }\\
-	\mathbb{P}_g\left( A \, || \, \mathcal{M}^*_u(t_0) \right) &:= \lim_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}^*(U_{r}(t_0)), Y(t_0) > u  \right) 
+	\mathbb{P}_g\left( A \, || \, \mathcal{M}^*(t_0) \right) &:= \limsup_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}^*(U_{r}(t_0)) \right) \text{ and }\\
+	\mathbb{P}_g\left( A \, || \, \mathcal{M}^*_u(t_0) \right) &:= \limsup_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}^*(U_{r}(t_0)), Y(t_0) > u  \right) 
 \end{align*}
 to be the probability of $A$ HW conditional on $\mathcal{M}^*_u(t_0)$ and $ \mathcal{M}^*_u(t_0)$ respectively. Convergence of HW probabilities with $u$ can be defined analogously to Section \ref{SS:HW} and we shall write $\underset{hw*}{\overset{\mathbb{P}}{\longrightarrow}}$ to denote this instead of $\underset{hw}{\overset{\mathbb{P}}{\longrightarrow}}$. In order to understand HW probability within a chart, we can characterize the local maxima events locally as follows.
 \begin{lemma}\label{lem:equiv}
@@ -641,7 +641,7 @@ We are now able to establish analogous results to Theorems \ref{thm:33} and \ref
 \begin{equation*}
 	\lambda_g(c_u(t_0)) = \int_{c_u(t_0)} \, |\text{Vol}_g|
 \end{equation*}
-to be the extent of $c_u(t_0)$. And let  $ \omega_D $ once again be the volume of the unit ball in $ \mathbb{R}^D. $ We then have the following asymptotic excursion distributions for cluster extent and volume. Given a chart $(\mathcal{U}, \varphi)$ with coordinates $y_1, \dots, y_n$, let $G^\varphi(s) \in \mathbb{R}^{D \times D}$ be the metric matrix, i.e. $G_{ij}(s) = g\left( \frac{\partial}{\partial x^i}|_s, \frac{\partial}{\partial x^j}|_s \right)$ for each $1 \leq i, j \leq D$.
+to be the extent of $c_u(t_0)$. And let  $ \omega_D $ once again be the volume of the unit ball in $ \mathbb{R}^D. $ We then have the following asymptotic excursion distributions for cluster extent and volume. Given a chart $(\mathcal{U}, \varphi)$ with coordinates $y_1, \dots, y_n$, for each $s \in \mathcal{U}$, let $G^\varphi(s) \in \mathbb{R}^{D \times D}$ be the metric matrix, i.e. $G_{ij}(s) = g\left( \frac{\partial}{\partial x^i}|_s, \frac{\partial}{\partial x^j}|_s \right)$ for each $1 \leq i, j \leq D$. Moreover let $\Lambda^{\varphi}(s) = \cov(\nabla|_{s} Y^{\varphi})$ be the covariance matrix of the derivatives of the field within the chart.
 
 At high levels $u$ the clusters of the random field around a point $t_0 \in \text{int}(\mathcal{S})$ get small and so can be shown to lie within any open set around $t_0$ with high HW probability. Given a $C^3$ chart $(\mathcal{U}, \varphi)$ this in particular means that $\varphi(c_u(t_0))$ in $\mathbb{R}^D$ is a cluster of the field $Y^{\varphi}$. In particular we can write it as $c_u(\varphi(t_0),Y^{\varphi})$, which is the connected component of $\left\lbrace y \in  \varphi(\mathcal{U}): Y^{\varphi}(y) > u \right\rbrace$ which contains $\varphi(t_0)$. We establish this formally in the following lemma. 
 \begin{lemma}
@@ -651,13 +651,10 @@ At high levels $u$ the clusters of the random field around a point $t_0 \in \tex
 	\end{equation*}
 \end{lemma}
 \begin{proof}
-		To establish this result we make use of the results of Section \ref{SS:CE}, via Remark XXX, to show that the cluster of $Y^{\varphi}$ within $\varphi(\mathcal{U})$ which contains $t_0$ must lie within tight ellipses with high probability. We then use this to show that its pre-image lies completely within $\mathcal{U}$ and establish the result. Formally, on the event $$D = \left\lbrace F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c_u^*(\varphi(t_0), E(h), Y^{\varphi})  \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \right\rbrace,$$ arguing as in Section \ref{SS:CE}, we have $s \in c_u(\varphi(t_0),Y^{\varphi})$ if and only if $su \in c_u^*(\varphi(t_0), E(h), Y^{\varphi}) $. This in particular implies that $su \in E(h/2)$, i.e $\frac{1}{2}(su)^T\Lambda^{\varphi}(0)(su) < \frac{h}{2}$ and so $s^T\Lambda^{\varphi}(0)s \leq hu^{-2}$. As such on $D$, $||s - t_0|| < u^{-1}(h||\Lambda^{\varphi}(0)^{-1}||)^{1/2}$, where $||\Lambda^{\varphi}(0)^{-1}||$ is the operator norm of $\Lambda^{\varphi}(0)^{-1}$, which is non-zero and bounded as $\Lambda^{\varphi}(0)$ is positive definite by local non-degeneracy.
+		To establish this result we make use of the results of Section \ref{SS:CE}, via Remark XXX, to show that the cluster of $Y^{\varphi}$ within $\varphi(\mathcal{U})$ which contains $t_0$ must lie within tight ellipses with high probability. We then use this to show that its pre-image lies completely within $\mathcal{U}$ and establish the result. Formally, fix $\epsilon> 0$ suffiently small such that $\delta_{\epsilon^{-1}}(\epsilon) < \delta$ and take $h = \epsilon^{-1}$. Consider the event $$D = \left\lbrace F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c_u^*(\varphi(t_0), E(h), Y^{\varphi})  \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \right\rbrace,$$. Arguing as in Section \ref{SS:CE} (taking advant) Then arguing as in Section \ref{SS:CE}, we have $s \in c_u(\varphi(t_0),Y^{\varphi})$ if and only if $su \in c_u^*(\varphi(t_0), E(h), Y^{\varphi}) $. This in particular implies that, on $D$, $su \in E(h/2)$, i.e $\frac{1}{2}(su)^T\Lambda^{\varphi}(0)(su) < \frac{h}{2}$ and so $s^T\Lambda^{\varphi}(t_0)s \leq hu^{-2}$. As such on $D$, $||s - t_0|| < u^{-1}(h||\Lambda^{\varphi}(t_0)^{-1}||)^{1/2}$, where $||\Lambda^{\varphi}(t_0)^{-1}||$ is the operator norm of $\Lambda^{\varphi}(t_0)^{-1}$, which is non-zero and bounded as $\Lambda^{\varphi}(0)$ is positive definite by local non-degeneracy. 
 		
-		I.e. $s \in B_{r}(t_0) \subset \varphi(\mathcal{U})$. It follows that $ c_u(\varphi(t_0),Y^{\varphi}) \subset B_{r}(t_0)$ Now two points $p$ and $q$ are path connected within $\mathcal{U}$ with a path $P$ if and only if $\varphi(p)$ and $\varphi(q)$ are path connected within $\varphi(\mathcal{U})$ via the path $\varphi(P)$. It follows that $c_u(t_0)$ lies within $\mathcal{U}$ and more other that 
-		
-		To see this suppose for a contradiction that this is not the case. Then in particular $c_u(t_0)$ is non empty and there exists a path $P$ on the manifold $\mathcal{S}$ from $t_0$ to some point on the boundary of $\mathcal{U}$. 
-		
-		It follows that $\varphi^{-1}(c_u(\varphi(t_0),Y^{\varphi})) \subset \mathcal{U}$. Now $\varphi$ is 1 to 1 and $Y^{\varphi}(y) > u \iff Y(\varphi^{-1}(y)) > u $. 
+		Now without loss of generality we can assume that $r$ is small enough such that $B_r(\varphi(t_0)) \subseteq \varphi(\mathcal{U})$. Then choose $U$ such that $U^{-1}(h||\Lambda^{\varphi}(t_0)^{-1}||)^{1/2} < r$, then on the event $D$, for all $u \geq U$ we have $s \in c_u(\varphi(t_0),Y^{\varphi}) \implies ||s - t_0|| < u^{-1}(h||\Lambda^{\varphi}(t_0)^{-1}||)^{1/2} < r$ which implies that $s \in B_r(t_0).$ In particular $c_u(\varphi(t_0),Y^{\varphi}) \subset B_r(t_0) \subset \varphi(\mathcal{U})$. Applying Lemma \ref{lem:match} we have that on $D$, for $u \geq U$, 
+		$c_u(t_0) \subset \varphi^{-1}(B_r(\varphi(t_0))) \subset \mathcal{U} \text{ and } c_u(t_0) = \varphi^{-1}(c_u(\varphi(t_0), y^\varphi))$. Now, let $V = \lbrace \varphi(U_{r}(t_0))\rbrace $, then $\mathbb{P}_{V}(D)$
 \end{proof}
 
 \begin{theorem}\label{thm:334}
@@ -1407,6 +1404,27 @@ Taking limits as $r \rightarrow 0$, the first two terms converge to zero by Lesb
 		a_1 || \varphi(t) - \varphi(s) ||\leq  d_g(t,s) \leq a_2|| \varphi(t) - \varphi(s) ||.
 	\end{equation*}
 	As such $U_{a_1}(\varphi(t)) \subseteq  \varphi(U_r(t)) \subseteq U_{a_2}(\varphi(t)) $ so the result follows. 
+\end{proof}
+
+\begin{lemma}\label{lem:match}
+Given a point $t_0 \in \mathcal{S}$ let $(\mathcal{U}, \varphi)$ be a chart such that $t_0 \in \mathcal{U}$. Then for each $r > 0 $ such that $c_u(\varphi(t_0), y^\varphi) \subset B_r(\varphi(t_0)) \subset \varphi(U)$, 
+we have
+\[
+c_u(t_0) \subset \varphi^{-1}(B_r(\varphi(t_0))) \subset \mathcal{U} \text{ and } c_u(t_0) = \varphi^{-1}(c_u(\varphi(t_0), y^\varphi)).
+\]
+\end{lemma}
+\begin{proof}
+Given $y \in c_u(\varphi(t_0), y^\varphi)$, let $P$ be a path from $y$ to $\varphi(t_0)$ within $c_u(\varphi(t_0), y^\varphi)$. Then since $P \subseteq \varphi(U)$ and $\varphi$ is a homeomorphism, $\varphi^{-1}(P)$ is a path from $\varphi^{-1}(y)$ to $t_0$ within $\varphi^{-1}(c_u(\varphi(t_0), y^\varphi))$ along which $Y > u$. As such
+\[
+\varphi^{-1}(c_u(\varphi(t_0), y^\varphi)) \subseteq c_u(t_0).
+\]
+
+Moreover, given $s \in c_u(t_0)$ and suppose for contradiction that $s \not\in \varphi^{-1}(c_u(\varphi(t_0), y^\varphi)) $. Then consider a path $P$ from $s$ to $t_0$ on which $Y>u$. Let $s'$ be the last point on the path $P$ which lies within $\varphi^{-1}(B_r(\varphi(t_0)))^C$ which exists because $\varphi^{-1}(B_r(\varphi(t_0)))^C$ is closed. Now $s' \in \varphi^{-1}(\mybar{B}_r(\varphi(t_0)))$ since if not there would be an open ball around $s'$ which did not intersect $\varphi^{-1}(B_r(\varphi(t_0)))$. Moreover, $\mybar{B}_r(\varphi(t_0)) \subset \varphi(U)$ and so it follows that $\varphi^{-1}(\mybar{B}_r(\varphi(t_0))) \subseteq \mathcal{U}$ and in particular that $s' \in \mathcal{U}$. But then it follows that exists a path within $\mybar{B}_r(\varphi(t_0))$, from $\varphi(s')$ to $\varphi(t_0)$ on which $Y^\varphi > u$.  As such,
+\[
+\varphi(s') \in c_u(\varphi(t_0), y^\varphi) \subset B_r,
+\]
+which leads to a contradiction. It follows that $ c_u(t_0) = \varphi^{-1}(c_u(\varphi(t_0), y^\varphi))$ and so $c_u(t_0) \subset  \varphi^{-1}(B_r(\varphi(t_0))) \subset \mathcal{U}$ as required.
+
 \end{proof}
 
 \subsubsection{Proof of Lemma \ref{lem:equi}}
