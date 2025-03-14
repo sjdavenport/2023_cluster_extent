@@ -103,7 +103,7 @@ In what follows (except in Section \ref{SS:manifold} where it becomes necessary)
 \end{definition}
 As we establish in Lemma \ref{lem:P} the functional $\mathbb{P}\left( \cdot \, || \, \mathcal{M}_u(t_0) \right)$ is a probability sub-measure in the sense that it is countably sub-additive set function with total mass at most 1 which is well defined for all $A \in \mathcal{F}$.  Note that we use lim sup in Definition \ref{def:HW} rather than the limit (as in \cite{Cheng2015}) as the limit is not always guaranteed to be defined and so the functional based solely on the limit would not assign HW probabilities to all events. We will also make use of the $\liminf$ probability which we write as
 	\begin{equation*}
-			\mathbb{P}_{\inf}\left( A \, || \, \mathcal{M}(t_0) \right) := \liminf_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(B_r(t_0)), Y(t_0) > u  \right)
+			\mathbb{P}_{\inf}\left( A \, || \, \mathcal{M}_u(t_0) \right) := \liminf_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(B_r(t_0)), Y(t_0) > u  \right)
 	\end{equation*}
 The two are linked and allow us to characterize complementary probabilities.
 \begin{lemma}\label{lem:compchar}
@@ -497,7 +497,7 @@ Arguing symmetrically we find that on this joint event,
 $$	v(c_u) \geq \frac{2^{-(D-2)/2}}{(D+2)u^{D+1}}\left(u(Y(0) - u) - \epsilon\right)^{\frac{D+2}{2}} \omega_D\det(\Lambda(0))^{-1/2}.$$
 The result then follows by arguing as in the proof of Theorem \ref{thm:33}, taking $ h = h(\epsilon) = \epsilon^{-1} $ and applying Proposition \ref{lem:expdist}.
 \end{proof}
-This result establishes that in the limit as $u \rightarrow \infty$, HW conditional on there being a maximum at $t_0$, $u^{\frac{2(D+1)}{D+2}}v(c_u)^{\frac{2}{D+2}}$ has an exponential distribution. This result generalizes the cluster volume results of \cite{Nosko1969c} and \cite{Nosko1988} to non-stationary Gaussian random fields.  Once again taking $\Lambda$ to be constant and applying Theorem \ref{thm:clustervolume} we recover the result under stationarity. 
+This result establishes that in the limit as $u \rightarrow \infty$, HW conditional on there being a maximum at $t_0$, $u^{\frac{2(D+1)}{D+2}}v(c_u)^{\frac{2}{D+2}}$ has an exponential distribution. This result generalizes the cluster volume results of \cite{Nosko1969c} and \cite{Nosko1988} to non-stationary Gaussian random fields. Moreover the result establishes the limit of the HW probability of the event itself rather than the model field. Once again taking $\Lambda$ to be constant and applying Theorem \ref{thm:clustervolume} we recover the result under stationarity. 
 
 \section{Asymptotic properties of a superthreshold cluster of a random field on a manifold}\label{SS:manifold}
 \subsection{Assumptions }
@@ -562,7 +562,7 @@ Following \cite{Cheng2015}, in order to define HW-distributions on the manifold 
 	\mathbb{P}_g\left( A \, || \, \mathcal{M}^*(t_0) \right) &:= \limsup_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}^*(U_{r}(t_0)) \right) \text{ and }\\
 	\mathbb{P}_g\left( A \, || \, \mathcal{M}^*_u(t_0) \right) &:= \limsup_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}^*(U_{r}(t_0)), Y(t_0) > u  \right) 
 \end{align*}
-to be the probability of $A$ HW conditional on $\mathcal{M}^*_u(t_0)$ and $ \mathcal{M}^*_u(t_0)$ respectively. Convergence of HW probabilities with $u$ can be defined analogously to Section \ref{SS:HW} and we shall write $\underset{hw*}{\overset{\mathbb{P}}{\longrightarrow}}$ to denote this instead of $\underset{hw}{\overset{\mathbb{P}}{\longrightarrow}}$. In order to understand HW probability within a chart, we can characterize the local maxima events locally as follows.
+to be the probability of $A$ HW conditional on $\mathcal{M}^*_u(t_0)$ and $ \mathcal{M}^*_u(t_0)$ respectively. HW probabilites with respect to $\liminf$ rather than $\limsup$ can be analogously defined and will be denoted using $	\mathbb{P}_{g, \inf}$. Convergence of HW probabilities with $u$ can be defined analogously to Section \ref{SS:HW} and we shall write $\underset{hw*}{\overset{\mathbb{P}}{\longrightarrow}}$ to denote this instead of $\underset{hw}{\overset{\mathbb{P}}{\longrightarrow}}$. In order to understand HW probability within a chart, we can characterize the local maxima events locally as follows.
 \begin{lemma}\label{lem:equiv}
 	Let $(\mathcal{U}, \varphi)$ be a $C^3$ chart such that $t_0 \in \mathcal{U} \subseteq \mathcal{S}$. Then $\mathcal{M}^*(t_0, Y) = \mathcal{M}(\varphi(t_0), Y^\varphi)$ and for all $u \in \mathbb{R}$,  $\mathcal{M}_u^*(t_0, Y) = \mathcal{M}_u(\varphi(t_0), Y^\varphi)$.  Moreover given $\mathcal{T} \subseteq \mathcal{U}$,  $\mathcal{M}^*(\mathcal{T}, Y) = \mathcal{M}(\varphi(\mathcal{T}), Y^\varphi)$. 
 \end{lemma}
@@ -577,11 +577,13 @@ Note that the later expressions in Lemma \ref{lem:equiv} are defined within the 
 \begin{lemma}\label{lem:equi}
 	(The relationship between HW probabilities on the manifold and within the respective chart.) Given $t_0 \in \text{int}(\mathcal{S})$ suppose that $(\mathcal{V}, \varphi)$ is a $C^3$ chart containing $t_0$. Then for each $A \in \mathcal{F}$,
 	\begin{align*}
-		\mathbb{P}_g\left( A \, || \, \mathcal{M}^*(t_0) \right) &= \lim_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(\varphi(U_{r}(t_0)), Y^\varphi) \right) \text{ and }\\
-		\mathbb{P}_g\left( A \, || \, \mathcal{M}^*_u(t_0) \right) &= \lim_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(\varphi(U_{r}(t_0)), Y^\varphi), Y^\varphi(\varphi(t_0)) > u  \right).
+		\mathbb{P}_g\left( A \, || \, \mathcal{M}^*(t_0) \right) &= \limsup_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(\varphi(U_{r}(t_0)), Y^\varphi) \right) \text{ and }\\
+		\mathbb{P}_g\left( A \, || \, \mathcal{M}^*_u(t_0) \right) &= \limsup_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(\varphi(U_{r}(t_0)), Y^\varphi), Y^\varphi(\varphi(t_0)) > u  \right).
 	\end{align*}
 \end{lemma}
-Lemma \ref{lem:equi} show that HW probability on the manifold of an event $A \in \mathcal{F}$ is in fact the HW probability of the event $A$ conditional on $\mathcal{M}_u(\varphi(t_0), Y\circ \varphi^{-1}(t_0))$ with respect to the sequence of sets $(\varphi(U_r(t_0))_{r \in \mathbb{R}^+}$ (as formally defined in \eqref{XXX}). Moreover the mapped balls have a volume of order $r^D$ (see Lemma \ref{lem:lem2}) so we can use these characterizations, via Remark \ref{rmk:indep} and Appendix \ref{SS:extraHW}, to extend the results of the previous sections to HW versions on the manifold.
+\begin{remark}
+	Lemma \ref{lem:equi} show that HW probability on the manifold of an event $A \in \mathcal{F}$ is in fact the HW probability of the event $A$ conditional on $\mathcal{M}_u(\varphi(t_0), Y\circ \varphi^{-1}(t_0))$ with respect to the sequence of sets $(\varphi(U_r(t_0)))_{r \in \mathbb{R}^+}$ (as formally defined in \eqref{XXX}). Moreover the mapped balls have a volume of order $r^D$ (see Lemma \ref{lem:lem2}) so we can use these characterizations, via Remark \ref{rmk:indep} and Appendix \ref{SS:extraHW}, to extend the results of the previous sections to HW versions on the manifold. The analogous version of Lemma \ref{lem:equi} also holds for $\mathbb{P}_{g, \inf}$ by the same logic and is formally stated in Lemma XXX. 
+\end{remark}
 
 \subsection{Asymptotic HW distributions of the field and its derivatives on a manifold}
 In this section we generalize the results of Section \ref{SS:HW2} to the manifold setting. To do so we first extend the manifold peak height distribution results of \cite{Cheng2015} to work under more minimal assumptions. In particular we have the following closed forms for the distribution of the peak and the exceedance.
@@ -604,8 +606,8 @@ In this section we generalize the results of Section \ref{SS:HW2} to the manifol
 \begin{proof}
 	Let $s_0 = \varphi(t_0)$. Then, applying Lemma \ref{lem:equi} we have
 	\begin{align*}
-		\mathbb{P}_g\left( Y(t_0) > w \, || \, \mathcal{M}^*_u(t_0) \right) &= \lim_{r\rightarrow 0} \mathbb{P}\left(  Y(t_0) > w  \, | \, \mathcal{M}(\varphi(U_{r}(t_0)), Y^\varphi), Y^\varphi(s_0) > u  \right)\\
-		&\hspace{-1.5cm}=\lim_{r\rightarrow 0} \mathbb{P}\left(  Y^\varphi(s_0) > w  \, | \, \mathcal{M}(\varphi(U_{r}(t_0)), Y^\varphi), Y^\varphi(s_0) > u  \right)\\
+		\mathbb{P}_g\left( Y(t_0) > w \, || \, \mathcal{M}^*_u(t_0) \right) &= \limsup_{r\rightarrow 0} \mathbb{P}\left(  Y(t_0) > w  \, | \, \mathcal{M}(\varphi(U_{r}(t_0)), Y^\varphi), Y^\varphi(s_0) > u  \right)\\
+		&\hspace{-1.5cm}=\limsup_{r\rightarrow 0} \mathbb{P}\left(  Y^\varphi(s_0) > w  \, | \, \mathcal{M}(\varphi(U_{r}(t_0)), Y^\varphi), Y^\varphi(s_0) > u  \right)\\
 		&\hspace{-1.5cm}=\frac{\mathbb{E} \{ |\det \nabla^2 Y^\varphi(s_0)| \mathbf{1}_{\{ Y^\varphi(s_0) > w+u \}} \mathbf{1}_{\{\nabla^2 Y^\varphi(s_0)) \prec 0 \}} \, | \, \nabla Y^\varphi(s_0) = 0 \} }
 		{\mathbb{E} \{ |\det \nabla^2 Y^\varphi(s_0)| \mathbf{1}_{\{ Y^\varphi(s_0) > u \}} \mathbf{1}_{\ \nabla^2 Y^\varphi(s_0)) \prec 0\}}  \, | \, \nabla Y^\varphi(s_0) = 0 \}}\\
 		&\hspace{-1.5cm}=\frac{\mathbb{E} \{ |\det \nabla^2 Y(t_0)| \mathbf{1}_{\{ Y(t_0) > w \}}  \mathbf{1}_{\{\text{index}(\nabla^2 Y(t_0))=D\}} | \nabla Y(t_0) = 0 \} }
@@ -641,44 +643,79 @@ We are now able to establish analogous results to Theorems \ref{thm:33} and \ref
 \begin{equation*}
 	\lambda_g(c_u(t_0)) = \int_{c_u(t_0)} \, |\text{Vol}_g|
 \end{equation*}
-to be the extent of $c_u(t_0)$. And let  $ \omega_D $ once again be the volume of the unit ball in $ \mathbb{R}^D. $ We then have the following asymptotic excursion distributions for cluster extent and volume. Given a chart $(\mathcal{U}, \varphi)$ with coordinates $y_1, \dots, y_n$, for each $s \in \mathcal{U}$, let $G^\varphi(s) \in \mathbb{R}^{D \times D}$ be the metric matrix, i.e. $G_{ij}(s) = g\left( \frac{\partial}{\partial x^i}|_s, \frac{\partial}{\partial x^j}|_s \right)$ for each $1 \leq i, j \leq D$. Moreover let $\Lambda^{\varphi}(s) = \cov(\nabla|_{s} Y^{\varphi})$ be the covariance matrix of the derivatives of the field within the chart.
-
-At high levels $u$ the clusters of the random field around a point $t_0 \in \text{int}(\mathcal{S})$ get small and so can be shown to lie within any open set around $t_0$ with high HW probability. Given a $C^3$ chart $(\mathcal{U}, \varphi)$ this in particular means that $\varphi(c_u(t_0))$ in $\mathbb{R}^D$ is a cluster of the field $Y^{\varphi}$. In particular we can write it as $c_u(\varphi(t_0),Y^{\varphi})$, which is the connected component of $\left\lbrace y \in  \varphi(\mathcal{U}): Y^{\varphi}(y) > u \right\rbrace$ which contains $\varphi(t_0)$. We establish this formally in the following lemma. 
+to be the extent of $c_u(t_0)$. And let  $ \omega_D $ once again be the volume of the unit ball in $ \mathbb{R}^D. $ We then have the following asymptotic excursion distributions for cluster extent and volume. Given a chart $(\mathcal{U}, \varphi)$ with coordinates $y_1, \dots, y_n$, for each $s \in \mathcal{U}$, let $G^\varphi(s) \in \mathbb{R}^{D \times D}$ be the metric matrix, i.e. $G_{ij}(s) = g\left( \frac{\partial}{\partial x^i}|_s, \frac{\partial}{\partial x^j}|_s \right)$ for each $1 \leq i, j \leq D$. Moreover let $\Lambda^{\varphi}(s) = \cov(\nabla^T|_{\varphi(s)} Y^{\varphi})$ be the covariance matrix of the derivatives of the field within the chart. We can now generalize $\kappa$ to the manifold setting as follows. 
 \begin{lemma}
-	Given $t_0 \in \text{int}(\mathcal{S})$, let $(\mathcal{U}, \varphi)$ be a $C^3$ chart such that $t_0 \in \mathcal{U}$. Then for any $\delta, r > 0$ there exists a $U \in \mathbb{R}^+$ such that for all $u \geq U$, we have
-	\begin{equation*}
-		\mathbb{P}_{\inf}\left( c_u(t_0) \subset \mathcal{U}, \varphi(c_u(t_0)) \subset B_r(\varphi(t_0)) \text{ and } \varphi(c_u(t_0)) = c_u(\varphi(t_0), Y^{\varphi}) \, ||\, \mathcal{M}_u^*(t_0) \right) \geq 1 - \delta.
-	\end{equation*}
+	(Generalized $\kappa$) Given $s \in \mathcal{S}$, let $(\mathcal{U}, \varphi)$ and $(\mathcal{V}, \phi)$ be two differentiable charts which contain $s$. Then $ \det\left( \Lambda^\varphi(s)G^\varphi(s)^{-1}\right) = \det\left( \Lambda^\phi(s)G^\phi(s)^{-1}\right)$. In particular the function $\kappa_g: \mathcal{S} \rightarrow \mathbb{R}$ which sends $s \in \mathcal{S}$ to $\kappa_g(s) = \left(\frac{\det(\Lambda^\varphi(s)}{\det(G^\varphi(s))}\right)^{1/2} $ is well defined and independent of the choice of chart. 
 \end{lemma}
 \begin{proof}
-		To establish this result we make use of the results of Section \ref{SS:CE}, via Remark XXX, to show that the cluster of $Y^{\varphi}$ within $\varphi(\mathcal{U})$ which contains $t_0$ must lie within tight ellipses with high probability. We then use this to show that its pre-image lies completely within $\mathcal{U}$ and establish the result. Formally, fix $\epsilon> 0$ suffiently small such that $\delta_{\epsilon^{-1}}(\epsilon) < \delta$ and take $h = \epsilon^{-1}$. Consider the event $$D = \left\lbrace F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c_u^*(\varphi(t_0), E(h), Y^{\varphi})  \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \right\rbrace,$$. Arguing as in Section \ref{SS:CE} (taking advant) Then arguing as in Section \ref{SS:CE}, we have $s \in c_u(\varphi(t_0),Y^{\varphi})$ if and only if $su \in c_u^*(\varphi(t_0), E(h), Y^{\varphi}) $. This in particular implies that, on $D$, $su \in E(h/2)$, i.e $\frac{1}{2}(su)^T\Lambda^{\varphi}(0)(su) < \frac{h}{2}$ and so $s^T\Lambda^{\varphi}(t_0)s \leq hu^{-2}$. As such on $D$, $||s - t_0|| < u^{-1}(h||\Lambda^{\varphi}(t_0)^{-1}||)^{1/2}$, where $||\Lambda^{\varphi}(t_0)^{-1}||$ is the operator norm of $\Lambda^{\varphi}(t_0)^{-1}$, which is non-zero and bounded as $\Lambda^{\varphi}(0)$ is positive definite by local non-degeneracy. 
-		
-		Now without loss of generality we can assume that $r$ is small enough such that $B_r(\varphi(t_0)) \subseteq \varphi(\mathcal{U})$. Then choose $U$ such that $U^{-1}(h||\Lambda^{\varphi}(t_0)^{-1}||)^{1/2} < r$, then on the event $D$, for all $u \geq U$ we have $s \in c_u(\varphi(t_0),Y^{\varphi}) \implies ||s - t_0|| < u^{-1}(h||\Lambda^{\varphi}(t_0)^{-1}||)^{1/2} < r$ which implies that $s \in B_r(t_0).$ In particular $c_u(\varphi(t_0),Y^{\varphi}) \subset B_r(t_0) \subset \varphi(\mathcal{U})$. Applying Lemma \ref{lem:match} we have that on $D$, for $u \geq U$, 
-		$c_u(t_0) \subset \varphi^{-1}(B_r(\varphi(t_0))) \subset \mathcal{U} \text{ and } c_u(t_0) = \varphi^{-1}(c_u(\varphi(t_0), y^\varphi))$. Now, let $V = \lbrace \varphi(U_{r}(t_0))\rbrace $, then $\mathbb{P}_{V}(D)$
+	Let $\psi = \varphi \circ \phi^{-1}: \phi(\mathcal{U} \cap \mathcal{V}) \rightarrow \varphi(\mathcal{U} \cap \mathcal{V})$. Let $J_\psi(s)$ be the Jacobian matrix of $\psi$ at $\phi(s)$. Then $\nabla^T|_{\phi(s)} Y^{\phi} = J_\psi(s)^T\nabla^T|_{\varphi(s)} Y^{\varphi}$. As such 
+	\begin{equation*}
+		\Lambda^{\phi}(s) = \var(\nabla^T|_{\phi(s)} Y^{\phi} ) = J_\psi(s)^T	\var(\nabla^T|_{\varphi(s)}) J_\psi(s) = J_\psi(s)^T	\Lambda^{\varphi}(s) J_\psi(s).
+	\end{equation*}
+	It follows that $\det(\Lambda^{\phi}(s)) = \det(J_\psi(s))^2 \det(\Lambda^{\varphi}(s)). $ Moreover, $G^{\phi}(s) = J_\psi(s)^TG^{\varphi}(s)J_\psi(s)$ so similarly $\det(\Lambda^{\phi}(s)) = \det(J_\psi(s))^2 \det(\Lambda^{\varphi}(s))$.
 \end{proof}
 
+At high levels $u$ the clusters of the random field around a point $t_0 \in \text{int}(\mathcal{S})$ get small and so can be shown to lie within any open set around $t_0$ with high HW probability. Given a $C^3$ chart $(\mathcal{U}, \varphi)$ this in particular means that $\varphi(c_u(t_0))$ in $\mathbb{R}^D$ is a cluster of the field $Y^{\varphi}$. In particular we can write it as $c_u(\varphi(t_0),Y^{\varphi})$, which is the connected component of $\left\lbrace y \in  \varphi(\mathcal{U}): Y^{\varphi}(y) > u \right\rbrace$ which contains $\varphi(t_0)$. We establish this formally in the following lemma. 
+\begin{lemma}\label{lem:clusterchar}
+	Given $t_0 \in \text{int}(\mathcal{S})$, let $(\mathcal{U}, \varphi)$ be a $C^3$ chart such that $t_0 \in \mathcal{U}$. Then for any $\delta, r > 0$ there exists a $U \in \mathbb{R}^+$ such that for all $u \geq U$, we have
+	\begin{equation*}
+		\mathbb{P}_{g, \inf}\left( c_u(t_0) \subset \mathcal{U}, \varphi(c_u(t_0)) \subset B_r(\varphi(t_0)) \text{ and } \varphi(c_u(t_0)) = c_u(\varphi(t_0), Y^{\varphi}) \, ||\, \mathcal{M}_u^*(t_0) \right) \geq 1 - \delta.
+	\end{equation*}
+\end{lemma}
+
+Having established these results we are now ready to provide the asymptotic cluster extent distribution of a super-threshold cluster on a manifold. 
 \begin{theorem}\label{thm:334}
 	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $\mathcal{S}$ which is locally non-degenerate at $ t_0 \in \text{int}(\mathcal{S}) $ and let $(\mathcal{U}, \varphi)$ be a $C^3$ chart containing $t_0$. Then for all $ x \geq 0, $
 %	\begin{equation*}
 %		\lim_{ u \rightarrow \infty} \mathbb{P}_g\left( u^D 2^{-D/2}(\omega_D)^{-1}\det(\Lambda^\varphi(t_0)G^\varphi(t_0)^{-1})^{1/2}\lambda_g(c_u) \geq x \,||\, \mathcal{M}^*_u(t_0) \right) = \exp(-x^{2/D}),
 %	\end{equation*}
 	\begin{equation*}
-		\lim_{ u \rightarrow \infty} \mathbb{P}_g\left( u^D 2^{-D/2}(\omega_D)^{-1}\left(\frac{\det(\Lambda^\varphi(t_0)}{\det(G^\varphi(t_0))}\right)^{1/2}\lambda_g(c_u) \geq x \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right) = \exp(-x^{2/D}).
+		\lim_{ u \rightarrow \infty} \mathbb{P}_g\left( u^D 2^{-D/2}(\omega_D)^{-1}\kappa_g(t_0)\lambda_g(c_u) \geq x \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right) = \exp(-x^{2/D}).
 	\end{equation*}
 \end{theorem}
 \begin{proof}
-	Let $(\mathcal{U}, \varphi)$ be a $C^3$ chart containing $t_0$ and let $x_1, \dots, x_n$ be a positively oriented coordinate system of this chart. $(\mathcal{U}, g)$ is an oriented Riemannian manifold without boundary. Writing $y = (y_1, \dots, y_n)$, 
+	Let $(\mathcal{U}, \varphi)$ be a $C^3$ chart containing $t_0$ and let $y_1, \dots, y_n$ be a positively oriented coordinate system for this chart. Let $G^\varphi$ be the metric matrix with respect to the chart $(\mathcal{U}, \varphi)$. The submanifold $(\mathcal{U}, g)$ is an oriented Riemannian manifold without boundary and so, writing $y = (y_1, \dots, y_n)$, we have
 	\begin{align*}
-		\lambda_g(c_u(t_0)) &= \int_{\varphi(c_u)} \sqrt{\det(G^\varphi (y))} \,dy \\
-		&= \int_{\varphi(c_u)} \sqrt{\det(G^\varphi (t_0))} \,dy +  \int_{\varphi(c_u)} \sqrt{\det(G^\varphi (y))}  -  \sqrt{\det(G^\varphi (t_0))} \,dy\\
-		&= \lambda(\varphi(c_u)) + \int_{\varphi(c_u)} \sqrt{\det(G^\varphi (y))}  -  \sqrt{\det(G^\varphi(t_0))} \,dy.
+		\lambda_g(c_u(t_0)) &= \int_{\varphi(c_u(t_0))} \det(G^\varphi (y))^{1/2} \,dy \\
+		&= \int_{\varphi(c_u(t_0))} \det(G^\varphi (t_0))^{1/2} \,dy +  \int_{\varphi(c_u(t_0))} \det(G^\varphi (y))^{1/2}  -  \det(G^\varphi (t_0))^{1/2} \,dy\\
+		&= \lambda(\varphi(c_u(t_0)))\det(G^\varphi (t_0))^{1/2} + \int_{\varphi(c_u(t_0))}\det(G^\varphi (y))^{1/2}  -  \det(G^\varphi (t_0))^{1/2}\,dy.
 	\end{align*}
-	Now 
+	The metric matrix $G^{\varphi} $ is continuous since $g$ is continuous. As such given $\eta > 0$, we can choose $r$ small enough such that $\left| \sqrt{\det(G^\varphi (s))}  -  \sqrt{\det(G^\varphi(t_0))}  \right| < \eta$ for all $s \in B_r(\varphi(t_0))$.	Now Lemma \ref{lem:clusterchar} and its proof showed that there is a $U$ such that on the event $D$, we have $c_u(t_0) \subset \mathcal{U}, \varphi(c_u(t_0)) \subset B_r(\varphi(t_0)) \text{ and } \varphi(c_u(t_0)) = c_u(\varphi(t_0), Y^{\varphi})$ for all $u \geq U$. As such on $D$, for $u \geq U$, 
+	\begin{align*}
+		\left| \int_{\varphi(c_u(t_0))} \det(G^\varphi (y))^{1/2}  -  \det(G^\varphi (t_0))^{1/2}\,dy \right| &\leq \int_{\varphi(c_u(t_0))} 	\left| \det(G^\varphi (y))^{1/2}  -  \det(G^\varphi(t_0))^{1/2} \right|  \,dy\\
+		&\leq  \eta\lambda(\varphi(c_u(t_0))).
+	\end{align*}
+	It follows that 
 	\begin{equation*}
-		\left| \int_{\varphi(c_u)} \sqrt{\det(G^\varphi (y))}  -  \sqrt{\det(G^\varphi(t_0))} \,dy \right| \leq \int_{\varphi(c_u)} 	\left| \sqrt{\det(G^\varphi (y))}  -  \sqrt{\det(G^\varphi(t_0))}  \right|  \,dy.
+		 \lambda(\varphi(c_u(t_0)))\left[\det(G^\varphi (t_0))^{1/2} - \eta \right] \leq 	\lambda_g(c_u(t_0)) \leq   \lambda(\varphi(c_u(t_0)))\left[\det(G^\varphi (t_0))^{1/2} + \eta \right]
 	\end{equation*}
-	
-	where $G^\varphi \in \mathbb{R}^{D \times D}$ is the metric matrix, i.e. $G_{ij} = g\left( \frac{\partial}{\partial x^i}, \frac{\partial}{\partial x^j} \right)$ for each $1 \leq i, j \leq D$. 	
+	For each $u$, let $\alpha(u) = u^D 2^{-D/2}(\omega_D)^{-1}\kappa_g(t_0)$ and $\beta(u) = \alpha(u)\det(G^\varphi(t_0))^{1/2}$. Then for all $u \geq U$,
+	\begin{equation*}
+		\mathbb{P}_g\left( \alpha(u)\lambda_g(c_u) \geq x \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right) \leq \mathbb{P}_g\left( \alpha(u)\lambda_g(c_u) \geq x, D \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right) +\mathbb{P}_g\left( D^C \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right).
+	\end{equation*}
+	Letting $V = \lbrace \varphi(U_{r}(t_0))\rbrace_{r \in \mathbb{R}^+} $ we
+	have 
+	\begin{equation*}
+		\mathbb{P}_g\left( D^C \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right) = 1 - \mathbb{P}_{g, \inf}\left( D \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right) = 1 - \mathbb{P}_{V, \inf}(D \,||\, \mathcal{M}(\varphi(t_0), Y^\varphi)) \leq \delta_h(\epsilon),
+	\end{equation*}
+	Moreover 
+	\begin{align*}
+		&\mathbb{P}_g\left( \alpha(u)\lambda_g(c_u) \geq x, D \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right)\\
+		&\hspace{1.5cm}\leq \mathbb{P}_g\left( \alpha(u)\lambda(c_u(\varphi(t_0), Y^{\varphi}))\left[\det(G^\varphi (t_0))^{1/2} + \eta \right] \geq x \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right)\\
+		&\hspace{1.5cm}\leq \mathbb{P}_g\left( \beta(u)\lambda(c_u(\varphi(t_0), Y^{\varphi})) \geq \frac{x\left[\det(G^\varphi (t_0))^{1/2} + \eta\right]}{\det(G^\varphi (t_0))^{1/2}} \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right)\\
+		&\hspace{1.5cm}\leq \mathbb{P}_V\left( \beta(u)\lambda(c_u(\varphi(t_0), Y^{\varphi})) \geq \frac{x\left[\det(G^\varphi (t_0))^{1/2} + \eta\right]}{\det(G^\varphi (t_0))^{1/2}} \,\Big|\Big|\, \mathcal{M}(\varphi(t_0), Y^\varphi)) \right)\\
+	\end{align*}
+	where the final inequality follows by Lemma \ref{lem:equi}. Taking the limit as $u \rightarrow \infty$ and applying Theorem \ref{thm:33} (via Remark XXX and Theorem XXX) we find that 
+	\begin{align*}
+		&\lim_{ u \rightarrow \infty} \mathbb{P}_g\left( u^D 2^{-D/2}(\omega_D)^{-1}\kappa_g(t_0)\lambda_g(c_u) \geq x \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right)\\
+		&\hspace{3cm}\leq \exp\left( -x^{2/D} \left(\frac{\left[\det(G^\varphi (t_0))^{1/2} + \eta\right]}{\det(G^\varphi (t_0))^{1/2}} \right)^{2/D} \right) + \delta_h(\epsilon).
+	\end{align*}
+	Arguing along similar lines we obtain 
+		\begin{align*}
+		&\lim_{ u \rightarrow \infty} \mathbb{P}_g\left( u^D 2^{-D/2}(\omega_D)^{-1}\kappa_g(t_0)\lambda_g(c_u) \geq x \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right)\\
+		&\hspace{3cm}\geq \exp\left( -x^{2/D} \left(\frac{\left[\det(G^\varphi (t_0))^{1/2}  -\eta\right]}{\det(G^\varphi (t_0))^{1/2}} \right)^{2/D} \right) - \delta_h(\epsilon).
+	\end{align*}
+	The result then follows by combining both and taking the limits as $\epsilon$ and $\eta \rightarrow 0$. 
 \end{proof}
 Moreover letting
 \begin{equation*}
@@ -688,7 +725,7 @@ be the volume of the superthreshold cluster, we have the following result.
 \begin{theorem}\label{thm:clustervolume2}
 	Suppose that $ Y $ is a mean-zero unit variance $C^3$ Gaussian random field on $\mathcal{S}$ which is locally non-degenerate for some $ t_0 \in \text{int}(S) $. Then for all $ x \geq 0, $
 	\begin{equation*}
-		\lim_{ u \rightarrow \infty} \mathbb{P}_g\left( (D+2)2^{-(D+2)/2}u^{D+1}(\omega_D)^{-1}\left(\frac{\det(\Lambda^\varphi(t_0)}{\det(G^\varphi(t_0))}\right)^{1/2}v_g(c_u) \geq x \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right) = \exp\left(-x^{\frac{2}{D+2}}\right).
+		\lim_{ u \rightarrow \infty} \mathbb{P}_g\left( (D+2)2^{-(D+2)/2}u^{D+1}(\omega_D)^{-1}\kappa_g(t_0)v_g(c_u) \geq x \,\Big|\Big|\, \mathcal{M}^*_u(t_0) \right) = \exp\left(-x^{\frac{2}{D+2}}\right).
 	\end{equation*}
 \end{theorem}
 These results establish that the exponential asymptotic nature of the extent and volume of superthreshold clusters also holds on manifolds. 
@@ -1438,6 +1475,16 @@ which leads to a contradiction. It follows that $ c_u(t_0) = \varphi^{-1}(c_u(\v
 	\end{align*}
 \end{proof}
 
+\subsubsection{Generalizing Lemma \ref{lem:equi} to $	\mathbb{P}_{g, \inf}$}
+An analgous results to Lemma  \ref{lem:clusterchar} holds with respect to the infinum HW probabilty via the same proof. We state this result formally here.
+\begin{lemma}\label{lem:equi2}
+	(The relationship between HW probabilities on the manifold and within the respective chart.) Given $t_0 \in \text{int}(\mathcal{S})$ suppose that $(\mathcal{V}, \varphi)$ is a $C^3$ chart containing $t_0$. Then for each $A \in \mathcal{F}$,
+	\begin{align*}
+		\mathbb{P}_{g, \inf}\left( A \, || \, \mathcal{M}^*(t_0) \right) &= \liminf_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(\varphi(U_{r}(t_0)), Y^\varphi) \right) \text{ and }\\
+		\mathbb{P}_{g, \inf}\left( A \, || \, \mathcal{M}^*_u(t_0) \right) &= \liminf_{r\rightarrow 0} \mathbb{P}\left( A \, | \, \mathcal{M}(\varphi(U_{r}(t_0)), Y^\varphi), Y^\varphi(\varphi(t_0)) > u  \right).
+	\end{align*}
+\end{lemma}
+
 \subsubsection{Proof of Corollary \ref{manpeakheight2}}
 By Theorem \ref{manpeakheight}, for any $C^3$ chart $(\mathcal{U}, \varphi)$ containing $t_0$ and letting $s_0 = \varphi(t_0)$ we have 
 	\begin{align*}
@@ -1454,6 +1501,16 @@ So the result follows by arguing as in Proposition \ref{prop:Chenggen}.
 	\end{align*}
 	By Theorem \ref{thm:genthm} (the generalization of Proposition \ref{lem:expdist} to decreasing sets of arbitrary shape but order $r^D$ volume - which we have by Lemma \ref{lem:lem2}) it follows that this probability is equal to $e^{-x}$.
 \end{proof}
+
+\subsubsection{Proof of Lemma \ref{lem:clusterchar}}
+\begin{proof}
+	To establish this result we make use of the results of Section \ref{SS:CE}, via Remark XXX, to show that the cluster of $Y^{\varphi}$ within $\varphi(\mathcal{U})$ which contains $t_0$ must lie within tight ellipses with high probability. We then use this to show that its pre-image lies completely within $\mathcal{U}$ and establish the result. Formally, fix $\epsilon> 0$ suffiently small such that $\delta_{\epsilon^{-1}}(\epsilon) < \delta$ and take $h = \epsilon^{-1}$. Consider the event $$D = \left\lbrace F_{u, \epsilon}^{-}(t_0, E(h)) \subseteq c_u^*(\varphi(t_0), E(h), Y^{\varphi})  \subseteq F_{u, \epsilon}^{+}(t_0, E(h)) \subset E(h/2) \right\rbrace.$$ Then letting $V = \lbrace \varphi(U_{r}(t_0))\rbrace_{r \in \mathbb{R}^+} $ we have $\mathbb{P}_{V, \inf}(D \,||\, \mathcal{M}(\varphi(t_0), Y^\varphi) ) \geq 1 - \delta_h(\epsilon)$: this follows by the same logic as in Section \ref{SS:CE}.  Arguing as in Section \ref{SS:CE} (taking advant) Then arguing as in Section \ref{SS:CE}, we have $s \in c_u(\varphi(t_0),Y^{\varphi})$ if and only if $su \in c_u^*(\varphi(t_0), E(h), Y^{\varphi}) $. This in particular implies that, on $D$, $su \in E(h/2)$, i.e $\frac{1}{2}(su)^T\Lambda^{\varphi}(0)(su) < \frac{h}{2}$ and so $s^T\Lambda^{\varphi}(t_0)s \leq hu^{-2}$. As such on $D$, $||s - t_0|| < u^{-1}(h||\Lambda^{\varphi}(t_0)^{-1}||)^{1/2}$, where $||\Lambda^{\varphi}(t_0)^{-1}||$ is the operator norm of $\Lambda^{\varphi}(t_0)^{-1}$, which is non-zero and bounded as $\Lambda^{\varphi}(0)$ is positive definite by local non-degeneracy. 
+	
+	Now without loss of generality we can assume that $r$ is small enough such that $B_r(\varphi(t_0)) \subseteq \varphi(\mathcal{U})$. Then choose $U$ such that $U^{-1}(h||\Lambda^{\varphi}(t_0)^{-1}||)^{1/2} < r$, then on the event $D$, for all $u \geq U$ we have $s \in c_u(\varphi(t_0),Y^{\varphi}) \implies ||s - t_0|| < u^{-1}(h||\Lambda^{\varphi}(t_0)^{-1}||)^{1/2} < r$ which implies that $s \in B_r(t_0).$ In particular $c_u(\varphi(t_0),Y^{\varphi}) \subset B_r(t_0) \subset \varphi(\mathcal{U})$. Applying Lemma \ref{lem:match} we have that on $D$, for $u \geq U$, 
+	$c_u(t_0) \subset \varphi^{-1}(B_r(\varphi(t_0))) \subset \mathcal{U} \text{ and } c_u(t_0) = \varphi^{-1}(c_u(\varphi(t_0), y^\varphi))$. The result follows since by Lemma \ref{lem:equi}, $$\mathbb{P}_{g, \inf}(D \,||\,  \mathcal{M}^*_u(t_0)) = \mathbb{P}_{V, \inf}(D \,||\, \mathcal{M}(\varphi(t_0), Y^\varphi)) \geq 1 - \delta.$$ 
+\end{proof}
+
+
 
 %	\subsection{deprecated}
 %	Now, as in the proof of Proposition \ref{prop:deriv2}, applying Lemma \ref{lem:order}, 
