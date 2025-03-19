@@ -851,17 +851,8 @@ In this section we provide a series of supporting lemmas which are needed to est
 %	\end{align*}
 %\end{proof}
 % TODO simplify the notation to Y_{jk}!
-\begin{lemma}\label{lem:bound}
-	Let $ Y $  be a Gaussian random field on a compact subset $  S'  $ of $ \mathbb{R}^D $ with continuous mean and variance. Then $ \sup_{t \in S'}\mathbb{E}\left[ \left| Y(t) \right|^D\right] < \infty$.
-\end{lemma}
-\begin{proof}
-	Because of Gaussianity, $ \mathbb{E}\left[ \left| Y(t) \right|^D\right] $ is a continuous function of $ \mathbb{E}\left[ Y(t) \right] $ and $ \var(Y(t)) $ and so is a continuous function of $ t $ on $ S' $ and is therefore bounded as $ S' $ is compact.
-	%	TODO (CHECK!) this proof!
-\end{proof}
-\noindent Note that this Lemma applies under Assumption \ref{ass:tame}e for mean-zero fields. 
 
-
-To establish convergence of the number of critical points we will need to define some notation and to prove the lemma below which formalizes part of the proof of \cite{Adler2007}'s Theorem 11.2.6. For $ \epsilon > 0 $, let $ \delta_{\epsilon}:\mathbb{R}^D \rightarrow \mathbb{R}$ be constant on  $ B_{\epsilon}(0) $ and zero elsewhere, normalized so that 
+The following lemma formalizes part of the proof of \cite{Adler2007}'s Theorem 11.2.6. For $ \epsilon > 0 $, let $ \delta_{\epsilon}:\mathbb{R}^D \rightarrow \mathbb{R}$ be constant on  $ B_{\epsilon}(0) $ and zero elsewhere, normalized so that 
 \begin{equation*}
 \int_{B_{\epsilon}(0)} \delta_{\epsilon}(t) \, dt  = 1.
 \end{equation*}
@@ -916,18 +907,38 @@ Then we have the following lemma.
 	This establishes a) and b) follows similarly.
 \end{proof}
 
-Note that if $ V $ and $ W $ are non-degenerate Gaussian vectors then $ p_{V|W}(v|w)$ is continuous and bounded and so the result holds.
+Note that if $ V $ and $ W $ are non-degenerate Gaussian vectors then $ p_{V|W}(v|w)$ is continuous and bounded and so the conditions of Lemma \ref{lem:adlerconv} are fullfilled.
 
-\begin{lemma}\label{lemlem}
- 	Given an almost surely continuous random field $Y$ on a compact domain $S \subset \mathbb{R}^D$ and a vector valued random variable $X$ (both defined on the same probability space), suppose that $(Y(t), t \in T)$ is independent of $X$ for all finite subsets $ T \subseteq \mathcal{M}$. Then $\sup_{t\in S} Y(t)$ is independent of $X$. 
+\begin{lemma}\label{lem:upperbound}
+	Given an event $A \in \mathcal{F}$ we have 
+	\begin{equation*}
+		\mathbb{E}\left[ \mu(B_r(t_0))1\left[A\right]\right] \leq \lim_{\epsilon \rightarrow 0}\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A]\right] \,dt.
+	\end{equation*}
 \end{lemma}
 \begin{proof}
-	Since $S$ is a compact subset of $\mathbb{R}^D$, $S$ is separable and so has a countably dense separating set $D$. Moreover, as $S$ is a metric space, there exists an increasing sequence of finite sets $(D_n)_{n \in \mathbb{N}} \subseteq S$ with $\cup_n D_n = D$ . Since $Y$ is almost surely continuous it follows almost surely that 
+	By Theorem 11.2.3 from \cite{Adler2007} (the conditions of which hold on $B_\delta(t_0)$ by Adler's Lemmas 11.2.10, Lemmas 11.2.11 and 11.2.12 under local non-degeneracy.) we have $ \mu(B_r(t_0)) = \lim_{\epsilon \rightarrow 0} N_{\epsilon} $, where
 	\begin{equation*}
-		\sup_{t \in S} Y(t) = 	\sup_{t \in D} Y(t) = \lim_{n \rightarrow \infty} \sup_{t \in D_n} Y(t).
+		N_{\epsilon} = \int_{B_r(t_0)} \delta_{\epsilon}(\nabla Y(t)) 1[\nabla^2 Y(t) \prec 0] \left| \det \nabla^2 Y(t) \right| \,dt.
 	\end{equation*}
-	By continuity of the supremum, we have $\sup_{t \in D_n} Y(t)$ is independent of $X$ by the Continuous Mapping Theorem. It follows that $\sup_{t \in S} Y(t)$ is independent of $X$ by applying the Dominated Convergence Theorem to the limits of joint probabilities of sets from the $\sigma$-algebras of $X$ and $(Y(t), t \in D_n)$. 
+	It follows that
+	\begin{equation*}
+		\mathbb{E}\left[ \mu(B_r(t_0))1\left[A\right]\right] = \mathbb{E}\left[ \lim_{\epsilon \rightarrow 0}  N_{\epsilon}1\left[A\right]]\right]
+		\leq \lim_{\epsilon \rightarrow 0} \mathbb{E}\left[ N_{\epsilon}1\left[A\right]\right]
+	\end{equation*}
+	% TODO check that Fatou holds for lim as a result of holding for liminf to be safe.
+	where the inequality holds by Fatou's Lemma. Now,
+	\begin{equation*}
+		N_{\epsilon} \leq \int_{B_r(t_0)} \delta_{\epsilon}(\nabla Y(t))\left| \det \nabla^2 Y(t) \right| \,dt.
+	\end{equation*}
+	and so
+	\begin{align}
+		\mathbb{E}\left[ N_{\epsilon}1[A] \right] &\leq \mathbb{E}\left[ \int_{B_r(t_0)}\delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| \,dt \times 1[A] \right]\\
+		&= \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A]\right] \,dt,
+	\end{align}
+	from which the result follows. Note that we were able to exchange the integral and the expectation by Fubini's Theorem as the integrand is non-negative.
 \end{proof}
+
+
 %\begin{remark}
 %	As the proof of Lemma \ref{lemlem} shows it is in fact only necessary that the independence condition holds on a countably dense subset of $S$ and that the random field $Y$ is separable in the sense that $	\sup_{t \in S} Y(t) = 	\sup_{t \in D} Y(t)$.
 %\end{remark}
@@ -956,6 +967,26 @@ where $ a_u $ is a real-valued sequence such that
 \end{lemma}
 \begin{proof}
 	The result follows by arguing as in the proof of \cite{Adler1981}'s Theorem 6.3.1. 
+\end{proof}
+\subsubsection{Further helpful lemmas}
+\begin{lemma}\label{lem:bound}
+	Let $ Y $  be a Gaussian random field on a compact subset $  S'  $ of $ \mathbb{R}^D $ with continuous mean and variance. Then $ \sup_{t \in S'}\mathbb{E}\left[ \left| Y(t) \right|^D\right] < \infty$.
+\end{lemma}
+\begin{proof}
+	Because of Gaussianity, $ \mathbb{E}\left[ \left| Y(t) \right|^D\right] $ is a continuous function of $ \mathbb{E}\left[ Y(t) \right] $ and $ \var(Y(t)) $ and so is a continuous function of $ t $ on $ S' $ and is therefore bounded as $ S' $ is compact.
+	%	TODO (CHECK!) this proof!
+\end{proof}
+\noindent Note that the conditions of Lemma \ref {lem:bound} hold under Assumption \ref{ass:tame}e for mean-zero fields. 
+
+\begin{lemma}\label{lemlem}
+	Given an almost surely continuous random field $Y$ on a compact domain $S \subset \mathbb{R}^D$ and a vector valued random variable $X$ (both defined on the same probability space), suppose that $(Y(t), t \in T)$ is independent of $X$ for all finite subsets $ T \subseteq \mathcal{M}$. Then $\sup_{t\in S} Y(t)$ is independent of $X$. 
+\end{lemma}
+\begin{proof}
+	Since $S$ is a compact subset of $\mathbb{R}^D$, $S$ is separable and so has a countably dense separating set $D$. Moreover, as $S$ is a metric space, there exists an increasing sequence of finite sets $(D_n)_{n \in \mathbb{N}} \subseteq S$ with $\cup_n D_n = D$ . Since $Y$ is almost surely continuous it follows almost surely that 
+	\begin{equation*}
+		\sup_{t \in S} Y(t) = 	\sup_{t \in D} Y(t) = \lim_{n \rightarrow \infty} \sup_{t \in D_n} Y(t).
+	\end{equation*}
+	By continuity of the supremum, we have $\sup_{t \in D_n} Y(t)$ is independent of $X$ by the Continuous Mapping Theorem. It follows that $\sup_{t \in S} Y(t)$ is independent of $X$ by applying the Dominated Convergence Theorem to the limits of joint probabilities of sets from the $\sigma$-algebras of $X$ and $(Y(t), t \in D_n)$. 
 \end{proof}
 
 \begin{lemma}\label{epvol}
@@ -1109,26 +1140,11 @@ where $ a_u $ is a real-valued sequence such that
 \end{proof}
 
 \subsubsection{Proof of Proposition \ref{prop:deriv2} }\label{AA:lemderiv2proof}
-By Theorem 11.2.3 from \cite{Adler2007} (the conditions of which hold on $B_\delta(t_0)$ by Adler's Lemmas 11.2.10, Lemmas 11.2.11 and 11.2.12 under local non-degeneracy.) we have $ \mu(B_r(t_0)) = \lim_{\epsilon \rightarrow 0} N_{\epsilon} $, where
+Applying Lemma \ref{lem:upperbound}, taking $ A = A_u(t_0)$, we have 
 \begin{equation*}
-N_{\epsilon} = \int_{B_r(t_0)} \delta_{\epsilon}(\nabla Y(t)) 1[\nabla^2 Y(t) \prec 0] \left| \det \nabla^2 Y(t) \right| \,dt.
+	\mathbb{E}\left[ \mu(B_r(t_0))1\left[A_u(t_0)\right]\right] \leq \lim_{\epsilon \rightarrow 0}\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A_u(t_0)]\right] \,dt.
 \end{equation*}
-It follows that
-\begin{equation*}
-\mathbb{E}\left[ \mu(B_r(t_0))1\left[A_u(t_0)\right]\right] = \mathbb{E}\left[ \lim_{\epsilon \rightarrow 0}  N_{\epsilon}1\left[A_u(t_0)\right]]\right]
-\leq \lim_{\epsilon \rightarrow 0} \mathbb{E}\left[ N_{\epsilon}1\left[A_u(t_0)\right]\right]
-\end{equation*}
-% TODO check that Fatou holds for lim as a result of holding for liminf to be safe.
-where the inequality holds by Fatou's Lemma. Now,
-\begin{equation*}
-N_{\epsilon} \leq \int_{B_r(t_0)} \delta_{\epsilon}(\nabla Y(t))\left| \det \nabla^2 Y(t) \right| \,dt.
-\end{equation*}
-and so
-\begin{align}
-\mathbb{E}\left[ N_{\epsilon}1[A_u(t_0)] \right] &\leq \mathbb{E}\left[ \int_{B_r(t_0)}\delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| \,dt \times 1[A_u(t_0)] \right]\\
-&= \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A_u(t_0)]\right] \,dt.
-\end{align}
-Note that we were able to exchange the integral and the expectation by Fubini's Theorem as the integrand is non-negative. Now we have
+ Now we have
 	\begin{align*}
 	A_u(t_0) &= \left\lbrace  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace \\
 	&= \left\lbrace  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} - \frac{\nabla^2 Y(t)}{Y(t_0)} + \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace \\
@@ -1144,7 +1160,7 @@ This follows since for $t, t_0 \in B_r(t_0)$,
 	 &= \left( \sum_{i,j = 1}^D \sum_{k = 1}^D \sup_{s \in S} (\nabla^3_{ijk} Y(s))^2 \right)^{1/2}\lVert t - t_0 \rVert \\
 	 &\leq D^{3/2}r\sqrt{2}\sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|.
 \end{align*}
-It follows that we can bound $\mathbb{E}\left[ N_{\epsilon}1[A_u(t_0)] \right] $ above by 
+It follows that we can bound $\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A_u(t_0)]\right] \,dt$ above by 
 \begin{align*}
 	&\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[ \sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2D^{3/2}r\sqrt{2}}, Y(t_0) > u\right]\right] \,dt \\
 	&\quad\quad+ \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[\left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u\right]\right] \,dt. 
