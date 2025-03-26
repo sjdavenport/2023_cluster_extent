@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  26 MAR 2025 15:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.4.17)  26 MAR 2025 15:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -616,61 +616,61 @@ Overfull \hbox (4.78471pt too wide) detected at line 983
  []
 
 [26]
-Overfull \hbox (10.22658pt too wide) in paragraph at lines 1036--1038
+Overfull \hbox (10.22658pt too wide) in paragraph at lines 1031--1033
 []\OT1/cmr/m/n/12 Because of Gaus-sian-ity, $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/
 12 is a con-tin-u-ous func-tion of $\U/msb/m/n/12 E[][]$ \OT1/cmr/m/n/12 and $[
 ](\OML/cmm/m/it/12 Y\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 t\OT1/cmr/m/n/12 ))$
  []
 
 [27] [28] [29] [30]
-Overfull \hbox (4.78471pt too wide) detected at line 1178
+Overfull \hbox (4.78471pt too wide) detected at line 1173
 \U/msb/m/n/12 E[][] \OMS/cmsy/m/n/12 ! \U/msb/m/n/12 E[][]\OML/cmm/m/it/12 :
  []
 
 [31]
 
-LaTeX Warning: Reference `eq:rat2' on page 32 undefined on input line 1207.
+LaTeX Warning: Reference `eq:rat2' on page 32 undefined on input line 1202.
 
 
-LaTeX Warning: Reference `eq:rat2' on page 32 undefined on input line 1207.
+LaTeX Warning: Reference `eq:rat2' on page 32 undefined on input line 1202.
 
 
-LaTeX Warning: Reference `eq:main1' on page 32 undefined on input line 1207.
+LaTeX Warning: Reference `eq:main1' on page 32 undefined on input line 1202.
 
 
-Overfull \hbox (17.26555pt too wide) detected at line 1223
+Overfull \hbox (17.26555pt too wide) detected at line 1218
 []
  []
 
 [32] [33] [34]
-Overfull \hbox (4.63937pt too wide) detected at line 1420
+Overfull \hbox (4.63937pt too wide) detected at line 1415
 []
  []
 
 
-Overfull \hbox (12.39777pt too wide) detected at line 1426
+Overfull \hbox (12.39777pt too wide) detected at line 1421
 []
  []
 
 [35] [36] [37]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1513.
+(hyperref)                removing `math shift' on input line 1508.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 1513.
+(hyperref)                removing `subscript' on input line 1508.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\inf' on input line 1513.
+(hyperref)                removing `\inf' on input line 1508.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 1513.
+(hyperref)                removing `math shift' on input line 1508.
 
-[38]
-Overfull \hbox (3.57143pt too wide) in paragraph at lines 1545--1547
+
+Overfull \hbox (3.57143pt too wide) in paragraph at lines 1540--1542
 \OT1/cmr/m/n/12 It fol-lows that $[](^^C[](\OML/cmm/m/it/12 s\OT1/cmr/m/n/12 ))
  = [](\OML/cmm/m/it/12 J[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s\OT1/cmr/m/n/12 ))
 [] [](^^C[](\OML/cmm/m/it/12 s\OT1/cmr/m/n/12 ))\OML/cmm/m/it/12 :$ \OT1/cmr/m/
@@ -680,8 +680,8 @@ n/12 )[]\OML/cmm/m/it/12 G[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s\OT1/cmr/m/n/12
 )\OML/cmm/m/it/12 J[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 s\OT1/cmr/m/n/12 )$
  []
 
-
-Overfull \hbox (25.6516pt too wide) in paragraph at lines 1556--1557
+[38]
+Overfull \hbox (25.6516pt too wide) in paragraph at lines 1551--1552
 \OML/cmm/m/it/12 c[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 '\OT1/cmr/m/n/12 (\OML/cm
 m/m/it/12 t[]\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ; E\OT1/cmr/m/n/12 (\OML/cmm/m/i
 t/12 h\OT1/cmr/m/n/12 )\OML/cmm/m/it/12 ; Y[]\OT1/cmr/m/n/12 )$. This in par-ti
@@ -692,12 +692,12 @@ L/cmm/m/it/12 su\OT1/cmr/m/n/12 ) \OML/cmm/m/it/12 <
  []
 
 [39]
-Overfull \hbox (8.77083pt too wide) detected at line 1574
+Overfull \hbox (8.77083pt too wide) detected at line 1569
 []
  []
 
 [40]
-Overfull \hbox (6.1954pt too wide) in paragraph at lines 1613--1615
+Overfull \hbox (6.1954pt too wide) in paragraph at lines 1608--1610
 \OT1/cmr/m/n/12 For each $\OML/cmm/m/it/12 u$\OT1/cmr/m/n/12 , let $\OML/cmm/m/
 it/12 []\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 u\OT1/cmr/m/n/12 ) = (\OML/cmm/m/it/
 12 D \OT1/cmr/m/n/12 + 2)2[]\OML/cmm/m/it/12 u[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/
@@ -709,7 +709,7 @@ it/12 u\OT1/cmr/m/n/12 ) = \OML/cmm/m/it/12 []\OT1/cmr/m/n/12 (\OML/cmm/m/it/1
  []
 
 
-Overfull \hbox (7.72272pt too wide) detected at line 1622
+Overfull \hbox (7.72272pt too wide) detected at line 1617
 []
  []
 
@@ -741,13 +741,13 @@ Package rerunfilecheck Info: File `arxiv_submission.out' has not changed.
 (rerunfilecheck)             Checksum: 3B2F6EA1267120E19407190306D246B2;8292.
  ) 
 Here is how much of TeX's memory you used:
- 14233 strings out of 474116
- 222157 string characters out of 5743682
+ 14234 strings out of 474116
+ 222163 string characters out of 5743682
  1947187 words of memory out of 5000000
- 36189 multiletter control sequences out of 15000+600000
+ 36190 multiletter control sequences out of 15000+600000
  571393 words of font info for 85 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,17n,79p,1625b,597s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,17n,79p,1625b,599s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><
@@ -767,7 +767,7 @@ ive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive
 texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/local/texlive/2024/t
 exmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></usr/local/texlive/2024/tex
 mf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on arxiv_submission.pdf (46 pages, 434856 bytes).
+Output written on arxiv_submission.pdf (46 pages, 434854 bytes).
 PDF statistics:
  879 PDF objects out of 1000 (max. 8388607)
  785 compressed objects within 8 object streams

@@ -933,7 +933,7 @@ Note that if $ V $ and $ W $ are non-degenerate Gaussian vectors then $ p_{V|W}(
 	By continuity of the supremum, we have $\sup_{t \in D_n} Y(t)$ is independent of $X$ by the Continuous Mapping Theorem. It follows that $\sup_{t \in S} Y(t)$ is independent of $X$ by applying the Dominated Convergence Theorem to the limits of joint probabilities of sets from the $\sigma$-algebras of $X$ and $(Y(t), t \in D_n)$. 
 \end{proof}
 Given Lemma \ref{lemlem} we are able to establish the following result which will be crucial in the proofs of Proposition \ref{prop:deriv2} and Lemma \ref{nabla3}. 
-\begin{lemma}
+\begin{lemma}\label{Wlem}
 	Assume that $Y$ is a mean-zero unit-variance Gaussian random field which is almost surely 3 times differentiable. Let $t_0 \in \text{int}(S)$ and $r \in \mathbb{R}$ and given $ 1\leq i,j,k \leq D$ for each $t, s \in B_r(t_0) $, let $(a_{t,s}, b_s) = \cov(\nabla^3_{ijk} Y(s), (\nabla Y(t), Y(t_0)))\cov((\nabla Y(t), Y(t_0)))^{-1} $ where $a_{t,s}^T \in \mathbb{R}^D$ and $b_s \in \mathbb{R}$. Define $ L_t = \mathbb{E}\left( Y(t_0)\nabla^2 Y(t) \right) $ for each $t \in S$. Let $S' \subseteq S$ be a compact set such that $B_r(t_0) \subset S'$ and for each $t \in S'$, let
 	\begin{equation*}
 		W_{ijk}(t) = \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0) \right|.
@@ -941,7 +941,7 @@ Given Lemma \ref{lemlem} we are able to establish the following result which wil
 	Then for each $c \in \mathbb{R}$, 
 	\begin{align*}
 		&\lim_{\epsilon \rightarrow 0} \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ W(t) > c, Y(t_0) > u \right]  \right] \,dt \\
-		&\hspace{2cm}\leq \int_{B_r(t_0)}\mathbb{P}\left(3 W(t) > f(u)\right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\
+		&\hspace{2cm}\leq \int_{B_r(t_0)}\mathbb{P}\left(W(t) > c\right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\
 		&\hspace{4cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max(cB^{-1}, u)\right]  \middle| \nabla Y(t) = 0 \right] \,dt\\
 		&\hspace{6cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt.
 	\end{align*}
@@ -991,12 +991,7 @@ Returning to the first term, the quantity $ V(t) := \nabla^2 Y(t) -  Y(t_0)L_t$ 
 		&\hspace{3cm}\underset{\epsilon \rightarrow 0}{\longrightarrow}
 		\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt
 	\end{align*}
-	where for each $ t, $ $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $ The final convergence step follows by Lemma \ref{lemlem} and the Dominated Convergence Theorem. Combining these bounds over all $i,j,k$ it follows that $ \mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right] $ is bounded above by
-	\begin{align*}
-		\int_{B_r(t_0)}\mathbb{P}\left(W(t) > c\right)& \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
-		\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
-	\end{align*}
-	plus lower order terms.	
+	where for each $ t, $ $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $ The final convergence step follows by Lemma \ref{lemlem} and the Dominated Convergence Theorem.
 \end{proof}
 
 %\begin{remark}
