@@ -900,7 +900,7 @@ Note that if $ V $ and $ W $ are non-degenerate Gaussian vectors then $ p_{V|W}(
 	\end{equation*}
 \end{lemma}
 \begin{proof}
-	By Theorem 11.2.3 from \cite{Adler2007} (the conditions of which hold on $B_\delta(t_0)$ by Adler's Lemmas 11.2.10, Lemmas 11.2.11 and 11.2.12 under local non-degeneracy.) we have $ \mu(B_r(t_0)) = \lim_{\epsilon \rightarrow 0} N_{\epsilon} $, where
+	By Theorem 11.2.3 from \cite{Adler2007} (the conditions of which hold on $B_\delta(t_0)$ by Adler's Lemmas 11.2.10, Lemmas 11.2.11 and 11.2.12 under local non-degeneracy) we have $ \mu(B_r(t_0)) = \lim_{\epsilon \rightarrow 0} N_{\epsilon} $, where
 	\begin{equation*}
 		N_{\epsilon} = \int_{B_r(t_0)} \delta_{\epsilon}(\nabla Y(t)) 1[\nabla^2 Y(t) \prec 0] \left| \det \nabla^2 Y(t) \right| \,dt.
 	\end{equation*}
@@ -932,22 +932,22 @@ Note that if $ V $ and $ W $ are non-degenerate Gaussian vectors then $ p_{V|W}(
 	\end{equation*}
 	By continuity of the supremum, we have $\sup_{t \in D_n} Y(t)$ is independent of $X$ by the Continuous Mapping Theorem. It follows that $\sup_{t \in S} Y(t)$ is independent of $X$ by applying the Dominated Convergence Theorem to the limits of joint probabilities of sets from the $\sigma$-algebras of $X$ and $(Y(t), t \in D_n)$. 
 \end{proof}
-Given Lemma \ref{lemlem} we are able to establish the following result which will be crucial in the proofs of Proposition XXX and Lemma XXX. 
+Given Lemma \ref{lemlem} we are able to establish the following result which will be crucial in the proofs of Proposition \ref{prop:deriv2} and Lemma \ref{nabla3}. 
 \begin{lemma}
-	Assume that $Y$ is a mean-zero unit-variance Gaussian random field which is almost surely 3 times differentiable. Let $t_0 \in \text{int}(S)$ and $r \in \mathbb{R}$ and for each $t, s \in B_r(t_0) $, let $(a_{t,s}, b_s) = \cov(\nabla^3_{ijk} Y(s), (\nabla Y(t), Y(t_0)))\cov((\nabla Y(t), Y(t_0)))^{-1} $ where $a_{t,s}^T \in \mathbb{R}^D$ and $b_s \in \mathbb{R}$. Define $ L_t = \mathbb{E}\left( Y(t_0)\nabla^2 Y(t) \right) $ for each $t \in S$. Let $S' \subseteq S$ be a compact set such that $B_r(t_0) \subset S'$ and for each $t \in S'$, let
+	Assume that $Y$ is a mean-zero unit-variance Gaussian random field which is almost surely 3 times differentiable. Let $t_0 \in \text{int}(S)$ and $r \in \mathbb{R}$ and given $ 1\leq i,j,k \leq D$ for each $t, s \in B_r(t_0) $, let $(a_{t,s}, b_s) = \cov(\nabla^3_{ijk} Y(s), (\nabla Y(t), Y(t_0)))\cov((\nabla Y(t), Y(t_0)))^{-1} $ where $a_{t,s}^T \in \mathbb{R}^D$ and $b_s \in \mathbb{R}$. Define $ L_t = \mathbb{E}\left( Y(t_0)\nabla^2 Y(t) \right) $ for each $t \in S$. Let $S' \subseteq S$ be a compact set such that $B_r(t_0) \subset S'$ and for each $t \in S'$, let
 	\begin{equation*}
-		W(t) = \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0) \right|.
+		W_{ijk}(t) = \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0) \right|.
 	\end{equation*}
 	Then for each $c \in \mathbb{R}$, 
 	\begin{align*}
 		&\lim_{\epsilon \rightarrow 0} \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ W(t) > c, Y(t_0) > u \right]  \right] \,dt \\
 		&\hspace{2cm}\leq \int_{B_r(t_0)}\mathbb{P}\left(3 W(t) > f(u)\right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\
-		&\hspace{2cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max(cB^{-1}, u)\right]  \middle| \nabla Y(t) = 0 \right] \,dt\\
-		&\hspace{4cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt.
+		&\hspace{4cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max(cB^{-1}, u)\right]  \middle| \nabla Y(t) = 0 \right] \,dt\\
+		&\hspace{6cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt.
 	\end{align*}
 \end{lemma}
 \begin{proof}
-		Let $ A = \sup_{s,t \in S'} ||a_{t,s}|| $ and $ B = \sup_{s \in S'} | b_s |$ and observe that these quantities exist (i.e. are not infinite) due to continuity of the covariance structure of $Y$ and compactness of $S'$. Then we have $$ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla^T Y(t) -b_s Y(t_0) + a_{s,t}\nabla^T Y(t) + b_s Y(t_0) $$
+		Given  $ 1\leq i,j,k \leq D$, let $ A = \sup_{s,t \in S'} ||a_{t,s}|| $ and $ B = \sup_{s \in S'} | b_s |$ and observe that these quantities exist (i.e. are not infinite) due to continuity of the covariance structure of $Y$ and compactness of $S'$. To reduce notation we write $W(t) := W_{ijk}(t)$. Then we have $$ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla^T Y(t) -b_s Y(t_0) + a_{s,t}\nabla^T Y(t) + b_s Y(t_0) $$
 	and so 
 	\begin{align*}
 		\sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| &\leq \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0)\right| + A\left\lVert \nabla Y(t)\right\rVert + B |Y(t_0)|\\
@@ -960,42 +960,40 @@ Given Lemma \ref{lemlem} we are able to establish the following result which wil
 		&\hspace{2cm} + \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ A\left\lVert \nabla Y(t)\right\rVert > c, Y(t_0) > u \right]  \right] \,dt\\
 		&\hspace{2cm} + \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ B|Y(t_0)| > c, Y(t_0) > u \right]  \right] \,dt.
 	\end{align*}
-	The middle term above is equal to zero for all sufficiently small $ \epsilon $. Instead for the third term, 
+	The middle term above is equal to zero for all sufficiently small $ \epsilon $. Instead for the third term, applying Lemma \ref{lem:adlerconv} combined with the Dominated Convergence Theorem (using the upper bound provided in the statement of the lemma),
 	\begin{align*}
 		&\lim_{\epsilon \rightarrow 0} \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ B|Y(t_0)| > c, Y(t_0) > u \right]  \right] \,dt\\
-		&\hspace{3cm}\leq  \int_{B_r(t_0)} \lim_{\epsilon \rightarrow 0} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max(cB^{-1}, u)\right]  \right] \,dt \\
-		& \hspace{3cm}\leq  \int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max(cB^{-1}, u)\right]  \middle| \nabla Y(t) = 0 \right] \,dt.
+		&\hspace{3cm}=  \int_{B_r(t_0)} \lim_{\epsilon \rightarrow 0} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max(cB^{-1}, u)\right]  \right] \,dt \\
+		& \hspace{3cm}=  \int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max(cB^{-1}, u)\right]  \middle| \nabla Y(t) = 0 \right] \,dt.
 	\end{align*}
-	
-	For the first term, we have $ V(t) := \nabla^2 Y(t) -  Y(t_0)L_t$ is independent of $ Y(t_0) $ for all $ t. $ Moreover,
+Returning to the first term, the quantity $ V(t) := \nabla^2 Y(t) -  Y(t_0)L_t$ is independent of $ Y(t_0) $ for all $ t. $ Moreover,
 	\begin{equation*}
 		\det\left( \nabla^2 Y(t)\right) =\det\left( V(t) + Y(t_0)L_t \right) = (-1)^D\det(L_t)\det\left( Y(t_0) + L_t^{-1}V(t)\right) = 
 	\end{equation*}
 	As such we can write 
 	\begin{align*}
-		&\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ 3 W(t) > f(u), Y(t_0) > u \right]  \right] \,dt \\
-		&\hspace{0.5cm}=\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|\det(L_t)\det\left( Y(t_0) + L_t^{-1}V(t)\right) \right|1\left[ 3 W(t) > f(u), Y(t_0) > u \right]  \right] \,dt.
+		&\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ W(t) > c, Y(t_0) > u \right]  \right] \,dt \\
+		&\hspace{0.5cm}=\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|\det(L_t)\det\left( Y(t_0) + L_t^{-1}V(t)\right) \right|1\left[ W(t) > c, Y(t_0) > u \right]  \right] \,dt.
 	\end{align*}
 	The leading term of this integral (in $Y(t_0)$) is
 	\begin{align*}
-		\int_{B_r(t_0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(t_0)^D \det(L_t)| 1\left[ 3 W(t) > f(u), Y(t_0) > u \right]  \right] \,dt\\
-		&=\int_{B_r(t_0)} \mathbb{P}\left(3 W(t) > f(u)\right)\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \right] \,dt.
+		\int_{B_r(t_0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(t_0)^D \det(L_t)| 1\left[ W(t) > c, Y(t_0) > u \right]  \right] \,dt\\
+		&\hspace{2cm} =\int_{B_r(t_0)} \mathbb{P}\left(W(t) > c\right)\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \right] \,dt.
 	\end{align*}
-	Here the equality follows as $W(t)$ is independent of $Y(t_0)$ and $\nabla Y(t)$ by Lemma \ref{lemlem}, using the fact that by construction $\nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0)$ is independent of $\nabla Y(t)$ and $Y(t_0)$. By Lemma \ref{lem:adlerconv}, as $ \epsilon \rightarrow 0, $
-	$$\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \right] \rightarrow \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t) = 0 \right]. $$ As such by the Dominated Convergence Theorem, the leading term converges to 
+	Here the equality follows as $W(t)$ is independent of $Y(t_0)$ and $\nabla Y(t)$ by Lemma \ref{lemlem}. Now, applying Lemma \ref{lem:adlerconv}, as $ \epsilon \rightarrow 0, $ $$\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \right] \rightarrow \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t) = 0 \right]. $$ As such by the Dominated Convergence Theorem (using the upper bound given in Lemma \ref{lem:adlerconv}), the leading term converges to 
 	\begin{equation*}
-		\int_{B_r(t_0)} \mathbb{P}\left(3 W(t) > f(u)\right)\mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t) = 0 \right]  \,dt
+		\int_{B_r(t_0)} \mathbb{P}\left(W(t) > c\right)\mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t) = 0 \right]  \,dt
 	\end{equation*}
-	as $ \epsilon $ tends to 0. We can write the lower order terms as 
+	as $ \epsilon $ tends to 0. We can bound the lower order terms as 
 	\begin{align*}
-		\int_{B_r(t_0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(t_0)) \right|1\left[ 3 W(t) > f(u), Y(t_0) > u \right]  \right] \,dt\\
-		&\leq\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right]  \right] \,dt\\
-		& \underset{\epsilon \rightarrow 0}{\longrightarrow}
+		\int_{B_r(t_0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(t_0)) \right|1\left[ W(t) > c, Y(t_0) > u \right]  \right] \,dt\\
+		&\hspace{1.5cm}\leq\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right]  \right] \,dt\\
+		&\hspace{3cm}\underset{\epsilon \rightarrow 0}{\longrightarrow}
 		\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt
 	\end{align*}
-	where for each $ t, $ $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $ The final convergence step follows by Lemma \ref{lemlem}. Combining these bounds over all $i,j,k$ it follows that $ \mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right] $ is bounded above by
+	where for each $ t, $ $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $ The final convergence step follows by Lemma \ref{lemlem} and the Dominated Convergence Theorem. Combining these bounds over all $i,j,k$ it follows that $ \mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right] $ is bounded above by
 	\begin{align*}
-		\int_{B_r(t_0)}\mathbb{P}\left(3 W(t) > f(u)\right)& \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
+		\int_{B_r(t_0)}\mathbb{P}\left(W(t) > c\right)& \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
 		\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
 	\end{align*}
 	plus lower order terms.	
