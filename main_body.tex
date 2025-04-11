@@ -934,17 +934,18 @@ Note that if $ V $ and $ W $ are non-degenerate Gaussian vectors then $ p_{V|W}(
 \end{proof}
 Given Lemma \ref{lemlem} we are able to establish the following result which will be crucial in the proofs of Proposition \ref{prop:deriv2} and Lemma \ref{nabla3}. 
 \begin{lemma}\label{Wlem}
-	Assume that $Y$ is a mean-zero unit-variance Gaussian random field which is almost surely 3 times differentiable. Let $t_0 \in \text{int}(S)$ and $r \in \mathbb{R}$ and given $ 1\leq i,j,k \leq D$ for each $t, s \in B_r(t_0) $, let $(a_{t,s}, b_s) = \cov(\nabla^3_{ijk} Y(s), (\nabla Y(t), Y(t_0)))\cov((\nabla Y(t), Y(t_0)))^{-1} $ where $a_{t,s}^T \in \mathbb{R}^D$ and $b_s \in \mathbb{R}$. Define $ L_t = \mathbb{E}\left( Y(t_0)\nabla^2 Y(t) \right) $ for each $t \in S$. Let $S' \subseteq S$ be a compact set such that $B_r(t_0) \subset S'$ and for each $t \in S'$, let
+	Assume that $Y$ is a mean-zero unit-variance Gaussian random field which is almost surely 3 times differentiable. Let $t_0 \in \text{int}(S)$ and $r \in \mathbb{R}^+$ and given $ 1\leq i,j,k \leq D$ for each $t, s \in B_r(t_0) $, let $(a_{t,s}, b_s) = \cov(\nabla^3_{ijk} Y(s), (\nabla Y(t), Y(t_0)))\cov((\nabla Y(t), Y(t_0)))^{-1} $ where $a_{t,s}^T \in \mathbb{R}^D$ and $b_s \in \mathbb{R}$. Define $ L_t = \mathbb{E}\left( Y(t_0)\nabla^2 Y(t) \right) $ for each $t \in S$. Let $S' \subseteq S$ be a compact set such that $B_r(t_0) \subset S'$ and for each $t \in S'$, let
 	\begin{equation*}
 		W_{ijk}(t) = \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0) \right|.
 	\end{equation*}
 	Then for each $c \in \mathbb{R}$, 
 	\begin{align*}
-		&\lim_{\epsilon \rightarrow 0} \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ W(t) > c, Y(t_0) > u \right]  \right] \,dt \\
-		&\hspace{2cm}\leq \int_{B_r(t_0)}\mathbb{P}\left(W(t) > c\right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\
-		&\hspace{4cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max(cB^{-1}, u)\right]  \middle| \nabla Y(t) = 0 \right] \,dt\\
-		&\hspace{6cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt.
+		&\lim_{\epsilon \rightarrow 0} \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > c, Y(t_0) > u \right]  \right] \,dt \\
+		&\hspace{1cm}\leq \int_{B_r(t_0)}\mathbb{P}\left(W(t) > c/3 \right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\
+		&\hspace{2cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max(cB^{-1}/3, u)\right]  \middle| \nabla Y(t) = 0 \right] \,dt\\
+		&\hspace{4cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt,
 	\end{align*}
+	where $ B = \sup_{s \in S'} | b_s |$ and $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $
 \end{lemma}
 \begin{proof}
 		Given  $ 1\leq i,j,k \leq D$, let $ A = \sup_{s,t \in S'} ||a_{t,s}|| $ and $ B = \sup_{s \in S'} | b_s |$ and observe that these quantities exist (i.e. are not infinite) due to continuity of the covariance structure of $Y$ and compactness of $S'$. To reduce notation we write $W(t) := W_{ijk}(t)$. Then we have $$ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla^T Y(t) -b_s Y(t_0) + a_{s,t}\nabla^T Y(t) + b_s Y(t_0) $$
@@ -955,7 +956,7 @@ Given Lemma \ref{lemlem} we are able to establish the following result which wil
 	\end{align*}
 	Note that crucially the choice of these parameters ensures that $\nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0)$ is independent of $Y(t)$ and $Y(t_0)$ for each $t$. In particular it follows that $W(t)$ is independent of $Y(t)$ and $Y(t_0)$ by invoking Lemma \ref{lemlem}, since $W$ is an almost surely continuous random field in $t$. It follows that, for each $\epsilon > 0$, 
 	\begin{align*}
-		\int_{B_r(t_0)} \mathbb{E}&\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ W(t) > c, Y(t_0) > u \right]  \right] \,dt\\
+		\int_{B_r(t_0)} \mathbb{E}&\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > c, Y(t_0) > u \right]  \right] \,dt\\
 		&\leq \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ W(t) > c, Y(t_0) > u \right]  \right] \,dt\\
 		&\hspace{2cm} + \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ A\left\lVert \nabla Y(t)\right\rVert > c, Y(t_0) > u \right]  \right] \,dt\\
 		&\hspace{2cm} + \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ B|Y(t_0)| > c, Y(t_0) > u \right]  \right] \,dt.
@@ -1144,44 +1145,14 @@ where $ a_u $ is a real-valued sequence such that
 		\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right] &\leq \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1[A_u'] \right] \,dt\\
 		&\leq \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u), Y(t_0) > u \right]  \right] \,dt.
 	\end{align*}
-	Define $ (a_{t,s}, b_s) = \cov(\nabla^3_{ijk} Y(s), (\nabla Y(t), Y(t_0)))\cov((\nabla Y(t), Y(t_0)))^{-1} $ where $a_{t,s}^T \in \mathbb{R}^D$ and $b_s \in \mathbb{R}$ for each $t,s \in S'$. Moreover let $ A = \sup_{s,t \in S'} ||a_{t,s}|| $ and $ B = \sup_{s \in S'} | b_s |$ and observe that these quantities exist (i.e. are not infinite) due to continuity of the covariance structure of $Y$ and compactness of $S'$. Then we have $$ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla^T Y(t) -b_s Y(t_0) + a_{s,t}\nabla^T Y(t) + b_s Y(t_0) $$
-	and so 
-	\begin{equation*}
-		\sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| \leq \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0)\right| + A\left\lVert \nabla Y(t)\right\rVert + B |Y(t_0)|
-	\end{equation*}
-	Note that crucially the particular choice of these parameters ensures that $\nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0)$ is independent of $Y(t)$ and $Y(t_0)$. Defining $$ W(t) = \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0) \right|, $$ we can then bound $\mathbb{E}\left[ N_{\epsilon} 1[A_u']\right] $  by 
+	Applying Lemma \ref{Wlem}, defining $W(t) = W_{ijk}(t)$ as in the statement of the lemma, we have
 	\begin{align*}
-		\int_{B_r(t_0)} \mathbb{E}&\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ 3 W(t) > f(u), Y(t_0) > u \right]  \right] \,dt\\
-		&+ \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ 3A\left\lVert \nabla Y(t)\right\rVert > f(u), Y(t_0) > u \right]  \right] \,dt\\
-		&+ \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ 3B|Y(t_0)| > f(u), Y(t_0) > u \right]  \right] \,dt
+		&\lim_{\epsilon \rightarrow 0} \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u), Y(t_0) > u \right]  \right] \,dt \\
+		&\hspace{1cm}\leq \int_{B_r(t_0)}\mathbb{P}\left(3 W(t) > f(u) \right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\
+		&\hspace{2cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max( f(u) B^{-1}/3, u)\right]  \middle| \nabla Y(t) = 0 \right] \,dt\\
+		&\hspace{4cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt.
 	\end{align*}
-	The middle term above is equal to zero for all sufficiently small $ \epsilon $ and the third term (after pre-multiplying by $r^{-D}$ and taking limits as $\epsilon$ and then $r$ converge to 0) can be seen to be $ O(f(u)^{D-1}e^{-f(u)^2/18\sigma^2}) $ by arguing as in the proof of Proposition \ref{prop:deriv2}. For the first term, let $ L_t = \mathbb{E}\left( Y(t_0)\nabla Y(t) \right) $ for each $t \in S$. Then $ V(t) := \nabla^2 Y(t) -  Y(t_0)L_t$ is independent of $ Y(t_0) $ for all $ t. $ Moreover,
-	\begin{equation*}
-		\det\left( \nabla^2 Y(t)\right) =\det\left( V(t) + Y(t_0)L_t \right) = (-1)^D\det(L_t)\det\left( Y(t_0) + L_t^{-1}V(t)\right) = 
-	\end{equation*}
-	As such we can write 
-	\begin{align*}
-		&\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ 3 W(t) > f(u), Y(t_0) > u \right]  \right] \,dt \\
-		&\hspace{0.5cm}=\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|\det(L_t)\det\left( Y(t_0) + L_t^{-1}V(t)\right) \right|1\left[ 3 W(t) > f(u), Y(t_0) > u \right]  \right] \,dt.
-	\end{align*}
-	The leading term of this integral (in $Y(t_0)$) is
-	\begin{align*}
-		\int_{B_r(t_0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(t_0)^D \det(L_t)| 1\left[ 3 W(t) > f(u), Y(t_0) > u \right]  \right] \,dt\\
-		&=\int_{B_r(t_0)} \mathbb{P}\left(3 W(t) > f(u)\right)\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \right] \,dt.
-	\end{align*}
-	Here the equality follows as $W(t)$ is independent of $Y(t_0)$ and $\nabla Y(t)$ by Lemma \ref{lemlem}, using the fact that by construction $\nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0)$ is independent of $\nabla Y(t)$ and $Y(t_0)$. By Lemma \ref{lem:adlerconv}, as $ \epsilon \rightarrow 0, $
-	$$\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \right] \rightarrow \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t) = 0 \right]. $$ As such by the Dominated Convergence Theorem, the leading term converges to 
-	\begin{equation*}
-		\int_{B_r(t_0)} \mathbb{P}\left(3 W(t) > f(u)\right)\mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t) = 0 \right]  \,dt
-	\end{equation*}
-	as $ \epsilon $ tends to 0. We can write the lower order terms as 
-	\begin{align*}
-		\int_{B_r(t_0)} &\mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(t_0)) \right|1\left[ 3 W(t) > f(u), Y(t_0) > u \right]  \right] \,dt\\
-		&\leq\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right]  \right] \,dt\\
-		& \underset{\epsilon \rightarrow 0}{\longrightarrow}
-		\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt
-	\end{align*}
-	where for each $ t, $ $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $ The final convergence step follows by Lemma \ref{lemlem}. Combining these bounds over all $i,j,k$ it follows that $ \mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right] $ is bounded above by
+	The middle term can be seen to be $ O(f(u)^{D-1}e^{-f(u)^2/18\sigma^2}) $ by arguing as in the proof of Proposition \ref{prop:deriv2}. As such, combining these bounds over all $i,j,k$, it follows that $ \mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right] $ is bounded above by
 	\begin{align*}
 		\int_{B_r(t_0)}\mathbb{P}\left(3 W(t) > f(u)\right)& \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
 		\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
@@ -1214,35 +1185,38 @@ Applying Lemma \ref{lem:upperbound}, taking $ A = A_u(t_0)$, we have
 	&\subseteq \left\lbrace  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} - \frac{\nabla^2 Y(t)}{Y(t_0)}   \right\rVert + \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace \\
 	&\subseteq  \left\lbrace  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} - \frac{\nabla^2 Y(t)}{Y(t_0)}   \right\rVert  > \frac{\eta}{2}, Y(t_0) > u \right\rbrace \cup  \left\lbrace   \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right\rbrace\\
 	&\subseteq  \left\lbrace  \left\lVert \nabla^2 Y(t_0) - \nabla^2 Y(t)  \right\rVert  > \frac{u\eta}{2}, Y(t_0) > u \right\rbrace \cup  \left\lbrace   \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right\rbrace\\
-	&\subseteq  \left\lbrace  \sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2D^{3/2}r}, Y(t_0) > u \right\rbrace \cup  \left\lbrace   \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right\rbrace,
+	&\subseteq  \left\lbrace \sum_{i,j ,k= 1}^D \sup_{s \in S'} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2r}, Y(t_0) > u \right\rbrace \cup  \left\lbrace   \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right\rbrace\\
+	&\subseteq \bigcup_{i,j,k = 1}^D  \left\lbrace \sup_{s \in S'}|\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2rD^3}, Y(t_0) > u \right\rbrace \cup  \left\lbrace   \left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u \right\rbrace.
 \end{align*}
-This follows since for $t \in B_r(t_0)$,
+This follows since for $t \in S' := \mybar{B_r(t_0)}$,
 \begin{align*}
 	 \left\lVert \nabla^2 Y(t_0) - \nabla^2 Y(t)  \right\rVert &= \left(\sum_{i,j = 1}^D \left( \frac{\partial^2Y(t_0)}{\partial x_i x_j} - \frac{\partial^2Y(t)}{\partial x_i x_j}  \right)^2\right)^{1/2}\\
-	 &\leq \left( \sum_{i,j = 1}^D \sup_{s \in S} \left\lVert \nabla|_{s} \frac{\partial^2Y}{\partial x_i x_j}  \right\rVert ^2  \lVert t - t_0 \rVert^2 \right)^{1/2} \\
-	 &= \left( \sum_{i,j = 1}^D \sum_{k = 1}^D \sup_{s \in S} (\nabla^3_{ijk} Y(s))^2 \right)^{1/2}\lVert t - t_0 \rVert \\
-	 &\leq D^{3/2}r\sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|.
+	 &\leq \left( \sum_{i,j = 1}^D \sup_{s \in S'} \left\lVert \nabla|_{s} \frac{\partial^2Y}{\partial x_i x_j}  \right\rVert ^2  \lVert t - t_0 \rVert^2 \right)^{1/2} \\
+	 &= \left( \sum_{i,j = 1}^D \sum_{k = 1}^D \sup_{s \in S'} (\nabla^3_{ijk} Y(s))^2 \right)^{1/2}\lVert t - t_0 \rVert \\
+	 &=  r\sum_{i,j ,k= 1}^D \sup_{s \in S'} |\nabla^3_{ijk}Y(s)|.
+%	 &\leq D^{3/2}r\sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|
 \end{align*}
 It follows that we can bound $\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A_u(t_0)]\right] \,dt$ above by 
 \begin{align*}
-	&\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[ \sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2D^{3/2}r}, Y(t_0) > u\right]\right] \,dt \\
+	&\sum_{i,j,k = 1}^D \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[ \sup_{s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2rD^3}, Y(t_0) > u\right]\right] \,dt \\
 	&\quad\quad+ \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[\left\lVert \frac{\nabla^2 Y(t)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \frac{\eta}{2}, Y(t_0) > u\right]\right] \,dt. 
 \end{align*}
 %It follows that we can bound \eqref{sdf} above by 
-Now, arguing as in the proof of Lemma \ref{nabla3}, (after taking the limit as $\epsilon \rightarrow 0$) we can bound 
+Now for each $1\leq i,j,k \leq D$, applying Lemma \ref{Wlem} (defining $W(t) = W_{ijk}(t)$ and $L_t$ as in the lemma), we can bound 
 \begin{equation*}
-	r^{-D}\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[ \sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2D^{3/2}r}, Y(t_0) > u\right]\right] \,dt 
+	r^{-D} \lim_{\epsilon \rightarrow 0} \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1\left[ \sup_{s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2rD^3}, Y(t_0) > u\right]\right] \,dt 
 \end{equation*}
 above by 
 \begin{align*}
-	r^{-D}\int_{B_r(t_0)}\mathbb{P}\left(3 W(t) > \frac{\eta}{2Dr}\right)& \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
-	r^{-D}\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
+	r^{-D}&\int_{B_r(t_0)}\mathbb{P}\left(3W(t) > \frac{u\eta}{2rD^3} \right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\
+	&\hspace{2cm}+	r^{-D}\int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max\left(\frac{u\eta }{6r B D^3}, u\right)\right]  \middle| \nabla Y(t) = 0 \right] \,dt\\
+	&\hspace{4cm}+	r^{-D}\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt,
 \end{align*}
 We can bound the first term of this above by 
 \begin{equation*}
-	\mathbb{P}\left(3 \sup_{t\in S} W'(t) > \frac{\eta}{2Dr}\right)r^{-D}\int_{B_r(t_0)}  \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt.
+	\mathbb{P}\left(3 \sup_{t\in S} W(t) > \frac{u\eta}{2rD^3} \right)r^{-D}\int_{B_r(t_0)}  \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt.
 \end{equation*}
-Taking limits as $r \rightarrow 0$, this term converges to zero since the integral converges by Lesbesgue's Continuity Theorem and the fact that $	\mathbb{P}\left(3 \sup_{t\in S} W'(t) > \frac{\eta}{2Dr}\right) \rightarrow 0$ as $r \rightarrow 0$. The second term converges by Lebesgue's Continuity Theorem and is $O(u^{D-2}e^{-u^2/2\sigma^2})$, this is then dominated by the denominator, see Lemma \ref{lem:denom}.
+Without loss of generality we can assume that $u > $. As such taking limits as $r \rightarrow 0$, this term converges to zero as $r \rightarrow 0$ since the integral converges by Lesbesgue's Continuity Theorem and we have $	\mathbb{P}\left(3 \sup_{t\in S} W(t) >  \frac{u\eta}{2rD^3}\right) \rightarrow 0$. The second term converges by Lebesgue's Continuity Theorem and is $O(u^{D-2}e^{-u^2/2\sigma^2})$, this is then dominated by the denominator, see Lemma \ref{lem:denom}.
 
 As such, dividing by $\mathbb{P}\left( \mathcal{M}(B_r(t_0)), Y(t_0) > u \right)$ and taking the limit as $r \rightarrow 0$, we have
 \begin{align*}
