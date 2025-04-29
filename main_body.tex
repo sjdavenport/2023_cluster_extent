@@ -203,21 +203,6 @@ If $ t_0 $ is a maximum of $ Y $, then $ \nabla Y(t_0) = 0 $. As such as the pea
 	\nabla^2 Y(t_0)/u \underset{hw}{\overset{\mathbb{P}}{\longrightarrow}} -\Lambda(t_0).
 	\end{equation*}
 \end{proposition}
-\begin{proof}
-	For any $ \eta > 0 $ and $ u \in \mathbb{R} $, define the event 
-	\begin{equation*}
-	A_u(t_0) = \left\lbrace  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace.
-	\end{equation*}
-	Then, invoking HW conditioning,
-	\begin{align}
-	\mathbb{P}&\left(  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0)  \right\rVert > \eta \, \Big|\Big| \mathcal{M}_u(t_0)\right)\\
-	&\hspace{4cm}= \limsup_{r \rightarrow 0}\frac{\mathbb{P}\left( \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)}{\mathbb{P}\left( \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)}\\
-	&\hspace{4cm}= \limsup_{r \rightarrow 0} \frac{\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u(t_0)\right]\right]+ o(r^D)}{\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right] + o(r^D)}\\
-	&\hspace{4cm}= \limsup_{r \rightarrow 0} \frac{r^{-D}\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u(t_0)\right]\right]}{r^{-D}\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right]},\label{sdf}
-	\end{align}
-	where we have applied Lemma \ref{lem:order} twice. The proof then proceeds by establishing an upper bound on the numerator and showing that this bound is of lower order in $u$ than the denominator, see Section \ref{AA:lemderiv2proof} for the full details. Note that the second result follows immediately from the first result by applying Proposition \ref{lem:expdist}.
-\end{proof}
-
 
 %This Lemma allow us to show...
 %
@@ -244,7 +229,7 @@ Because the derivative is zero at the maximum, following similar arguments we ob
 
 Propositions \ref{prop:deriv2} and \ref{prop:deriv1} are important because they allow us to characterize how the field behaves HW conditional on there being a peak at a given point of a given height. In order to establish our upcoming results we will also need the following lemma which establishes HW convergence of the third derivatives above a function which increases at a faster than linear rate. 
 \begin{lemma}\label{nabla3}
-	Assume that $Y$ is a unit-variance mean-zero almost surely $C^3$ Gaussian random field. Let $f: \mathbb{R} \rightarrow \mathbb{R}$ be a function for which $ f(u) = \omega(u) $ as $u \rightarrow \infty$. Assume that $Y$ is locally non-degenerate at $t_0$ then we have that for each $1 \leq i,j,k \leq D$, for some compact set $S'$ such that $S' \subseteq \mybar{B}_\gamma(t_0)$, we have 
+	Assume that $Y$ is a unit-variance mean-zero almost surely $C^3$ Gaussian random field. Let $f: \mathbb{R} \rightarrow \mathbb{R}$ be a function for which $ f(u) = \omega(u) $ as $u \rightarrow \infty$. Assume that $Y$ is locally non-degenerate at $t_0$ (with respect to $B_\gamma(t_0), \gamma > 0$). Then for each $1 \leq i,j,k \leq D$, for any compact set $S'$ such that $t_0 \in S' \subset \mybar{B}_\gamma(t_0)$, we have 
 	\begin{equation*}
 		\lim_{u \rightarrow \infty} \mathbb{P}\left( \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u) \, \Big|\Big| \, \mathcal{M}_u(t_0) \right) = 0. 
 	\end{equation*}
@@ -948,13 +933,13 @@ Given Lemma \ref{lemlem} we are able to establish the following result which wil
 	where $ B = \sup_{s \in S'} | b_s |$ and $ p_t $ is a polynomial of degree $ D-1, $ whose coefficients are continuous functions, in $ t $, of the elements of $ L_t $ and $ V(t). $
 \end{lemma}
 \begin{proof}
-		Given  $ 1\leq i,j,k \leq D$, let $ A = \sup_{s,t \in S'} ||a_{t,s}|| $ and $ B = \sup_{s \in S'} | b_s |$ and observe that these quantities exist (i.e. are not infinite) due to continuity of the covariance structure of $Y$ and compactness of $S'$. To reduce notation we write $W(t) := W_{ijk}(t)$. Then we have $$ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla^T Y(t) -b_s Y(t_0) + a_{s,t}\nabla^T Y(t) + b_s Y(t_0) $$
+		Given  $ 1\leq i,j,k \leq D$, let $ A = \sup_{s,t \in S'} ||a_{t,s}|| $ and $ B = \sup_{s \in S'} | b_s |$ and observe that these quantities exist (i.e. are not infinite) due to continuity of the covariance structure of $Y$ and compactness of $S'$. To reduce notation, for each $ t \in S'$ we write $W(t) := W_{ijk}(t)$. Moreover we have $$ \nabla^3_{ijk}Y(s) = \nabla^3_{ijk}Y(s) - a_{t,s}\nabla^T Y(t) -b_s Y(t_0) + a_{s,t}\nabla^T Y(t) + b_s Y(t_0) $$
 	and so 
 	\begin{align*}
 		\sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| &\leq \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0)\right| + A\left\lVert \nabla Y(t)\right\rVert + B |Y(t_0)|\\
 		&\leq W(t)+ A\left\lVert \nabla Y(t)\right\rVert + B |Y(t_0)|.
 	\end{align*}
-	Note that crucially the choice of these parameters ensures that $\nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0)$ is independent of $Y(t)$ and $Y(t_0)$ for each $t$. In particular it follows that $W(t)$ is independent of $Y(t)$ and $Y(t_0)$ by invoking Lemma \ref{lemlem}, since $W$ is an almost surely continuous random field in $t$. It follows that, for each $\epsilon > 0$, 
+	Note that crucially the choice of these parameters ensures that $\nabla^3_{ijk}Y(s) - a_{s,t}\nabla Y(t)  -b_s Y(t_0)$ is independent of $Y(t)$ and $Y(t_0)$ for each $t$. In particular it follows that $W(t)$ is independent of $\nabla Y(t)$ and $Y(t_0)$ by invoking Lemma \ref{lemlem}, since $W$ is an almost surely continuous random field in $t$. It follows that, for each $\epsilon > 0$, 
 	\begin{align*}
 		\int_{B_r(t_0)} \mathbb{E}&\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > c, Y(t_0) > u \right]  \right] \,dt\\
 		&\leq \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ W(t) > c, Y(t_0) > u \right]  \right] \,dt\\
@@ -1128,52 +1113,20 @@ where $ a_u $ is a real-valued sequence such that
 	%	The second part follows similarly as $ \mu_{> v} \leq \mu. $
 \end{proof}
 
-\subsubsection{Proof of Lemma \ref{nabla3}}
-\begin{proof}
-	For each $u \in\mathbb{R}$, let $$ A_u' = \left\lbrace \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u), Y(t_0) > u \right\rbrace. $$ Then, applying Lemma \ref{lem:order}, we have
-	\begin{align*}\label{eq:rat2}
-		&\mathbb{P}\left( \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u) \, \Big|\Big| \, \mathcal{M}_u(t_0) \right)  \\
-		&\hspace{3cm}=\lim_{r \rightarrow 0} \frac{\mathbb{P}\left(  \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u), \mathcal{M}_u(B_r(t_0)) \right)}{\mathbb{P}\left( \mathcal{M}_u(B_r(t_0)) \right)} \\
-		&\hspace{3cm}= \lim_{r \rightarrow 0} \frac{\mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right] + o(r^D)}{\mathbb{E}\left[ \mu(B_r(t_0))1[ Y(t_0) > u ]\right] + o(r^D)}
-	\end{align*}
-	where in particular, by Lemma \ref{lem:upperbound},
-	\begin{equation*}
-		\mathbb{E}\left[\mu(B_r(t_0))1[A_u'] \right] \leq \lim_{\epsilon \rightarrow 0}\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right].
-	\end{equation*}
-	where $ N_{\epsilon} $ is defined as in the proof of Lemma \ref{lem:upperbound}. For $ \epsilon > 0 $,
-	\begin{align*}
-		\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right] &\leq \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1[A_u'] \right] \,dt\\
-		&\leq \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u), Y(t_0) > u \right]  \right] \,dt.
-	\end{align*}
-	Applying Lemma \ref{Wlem}, defining $W(t) = W_{ijk}(t)$ as in the statement of the lemma, we have
-	\begin{align*}
-		&\lim_{\epsilon \rightarrow 0} \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u), Y(t_0) > u \right]  \right] \,dt \\
-		&\hspace{1cm}\leq \int_{B_r(t_0)}\mathbb{P}\left(3 W(t) > f(u) \right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\
-		&\hspace{2cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max( f(u) B^{-1}/3, u)\right]  \middle| \nabla Y(t) = 0 \right] \,dt\\
-		&\hspace{4cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt.
-	\end{align*}
-	The middle term can be seen to be $ O(f(u)^{D-1}e^{-f(u)^2/18\sigma^2}) $ by arguing as in the proof of Proposition \ref{prop:deriv2}. As such, combining these bounds over all $i,j,k$, it follows that $ \mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right] $ is bounded above by
-	\begin{align*}
-		\int_{B_r(t_0)}\mathbb{P}\left(3 W(t) > f(u)\right)& \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
-		\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
-	\end{align*}
-	plus lower order terms.	It follows, applying Lebesgue's Continuity Theorem, that we can bound $ \lim_{r \rightarrow 0} r^{-D}\mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right]  $ by
-	\begin{align*}
-	\mathbb{P}\left( W(t_0) > \frac{f(u)}{3} \right) &\mathbb{E}\left[|Y(t_0)^D \det(\Lambda(0))| 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t_0) = 0 \right]\\
-		&+ \mathbb{E}\left[ \left|p_0(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t_0) = 0 \right]
-	\end{align*}
-	since $ L_0 = \mathbb{E}\left(Y(t_0)\nabla Y(t_0)\right) = -\Lambda(0) $. Arguing as in the proof of XXX, $$\mathbb{E}\left[ \left|p_0(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t_0) = 0 \right]$$ is bounded above by a polynomial in $u$ of degree $ D-2$. Now, since $ Y(t_0) $ is independent of $ \nabla Y(t_0), $ it follows that
-	\begin{equation*}
-		\mathbb{E}\left[|Y(t_0)^D | 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t_0) = 0 \right] = 	\mathbb{E}\left[|Y(t_0)^D | 1\left[ Y(t_0) > u \right] \right] \int_{u}^{\infty} y^D \phi(y) \,dy.
-	\end{equation*}
-	and so the highest order term in the numerator is
-	\begin{equation*}
-		\det(\Lambda(0))\mathbb{P}\left(W(t_0) > \frac{f(u)}{3}\right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{D-1}e^{-u^2/2\sigma^2}.
-	\end{equation*}
-	The highest order term in the denominator of  \eqref{eq:rat2} is of order $ u^{D-1}e^{-u^2/2\sigma^2} $, see Lemma \ref{lem:denom}. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty$ including the $O(f(u)^{D-1}e^{-f(u)^2/18\sigma^2}) $ term discussed previously as $f(u) = \omega(u^2)$. Considering on the highest order term of the numerator then, it follows that \eqref{eq:rat2} goes to zero as $ u \rightarrow \infty $ because $ \mathbb{P}\left(W(t_0) > \frac{f(u)}{3}\right)$ converges to 0. It follows that \eqref{eq:main1} converges to 0 and so in particular \eqref{eq:firstterm} converges to zero. Combining this with the results for the second and the third term in \eqref{eq:secondterms} yields the overall result.
-\end{proof}
-
 \subsubsection{Proof of Proposition \ref{prop:deriv2} }\label{AA:lemderiv2proof}
+We first note that the second result follows immediately from the first result by applying Proposition \ref{lem:expdist}. Now in order to establish the first result, for any $ \eta > 0 $ and $ u \in \mathbb{R} $, define the event 
+\begin{equation*}
+	A_u(t_0) = \left\lbrace  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, Y(t_0) > u \right\rbrace.
+\end{equation*}
+Then, invoking HW conditioning,
+\begin{align}
+	\mathbb{P}&\left(  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0)  \right\rVert > \eta \, \Big|\Big| \mathcal{M}_u(t_0)\right)\\
+	&\hspace{4cm}= \limsup_{r \rightarrow 0}\frac{\mathbb{P}\left( \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)}{\mathbb{P}\left( \mathcal{M}(U_r(t_0)), Y(t_0) > u \right)}\\
+	&\hspace{4cm}= \limsup_{r \rightarrow 0} \frac{\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u(t_0)\right]\right]+ o(r^D)}{\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right] + o(r^D)}\\
+	&\hspace{4cm}= \limsup_{r \rightarrow 0} \frac{r^{-D}\mathbb{E}\left[ \mu(U_r(t_0))1\left[A_u(t_0)\right]\right]}{r^{-D}\mathbb{E}\left[  \mu(U_r(t_0))1[Y(t_0) > u]\right]},\label{sdf}
+\end{align}
+where we have applied Lemma \ref{lem:order} twice. \\
+
 Applying Lemma \ref{lem:upperbound}, taking $ A = A_u(t_0)$, we have 
 \begin{equation*}
 	\mathbb{E}\left[ \mu(B_r(t_0))1\left[A_u(t_0)\right]\right] \leq \lim_{\epsilon \rightarrow 0}\int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right| 1[A_u(t_0)]\right] \,dt.
@@ -1216,15 +1169,25 @@ We can bound the first term of this above by
 \begin{equation*}
 	\mathbb{P}\left(3 \sup_{t\in S} W(t) > \frac{u\eta}{2rD^3} \right)r^{-D}\int_{B_r(t_0)}  \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt.
 \end{equation*}
-Without loss of generality we can assume that $u > $. As such taking limits as $r \rightarrow 0$, this term converges to zero as $r \rightarrow 0$ since the integral converges by Lesbesgue's Continuity Theorem and we have $	\mathbb{P}\left(3 \sup_{t\in S} W(t) >  \frac{u\eta}{2rD^3}\right) \rightarrow 0$. The second term converges by Lebesgue's Continuity Theorem and is $O(u^{D-2}e^{-u^2/2\sigma^2})$, this is then dominated by the denominator, see Lemma \ref{lem:denom}.
+Without loss of generality we can assume that $u > 0$. As such taking limits as $r \rightarrow 0$, this term converges to zero as $r \rightarrow 0$ since the integral converges by Lesbesgue's Continuity Theorem and we have $	\mathbb{P}\left(3 \sup_{t\in S} W(t) >  \frac{u\eta}{2rD^3}\right) \rightarrow 0$. For the second term, for any $ r > 0$ and $K > 0 $ for $ r < 1/K$ we can bound it above by 
+\begin{equation*}
+	r^{-D}\int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max\left(\frac{u\eta K}{6B D^3}, u\right)\right]  \middle| \nabla Y(t) = 0 \right] \,dt
+\end{equation*}
+taking limits, applying  Lebesgue's Continuity Theorem,  this converges to 
+\begin{equation*}
+	\mathbb{E}\left[ \left| \det(\nabla^2 Y(t_0)) \right|1\left[ |Y(t_0)| > \max\left(\frac{u\eta K}{6B D^3}, u\right)\right]  \middle| \nabla Y(t_0) = 0 \right]
+\end{equation*}
+This holds for all $K > 0$ so taking the limit as $K \rightarrow \infty$ it follows that the limit of the middle term is 0 as $r \rightarrow 0$. Finally the third term converges to $$\mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right]$$ by Lebesgue's Continuity Theorem and is thus $O(u^{D-2}e^{-u^2/2\sigma^2})$ by Lemma \ref{lem:lowerorder}.
 
 As such, dividing by $\mathbb{P}\left( \mathcal{M}(B_r(t_0)), Y(t_0) > u \right)$ and taking the limit as $r \rightarrow 0$, we have
 \begin{align*}
 	\mathbb{P}&\left(  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert> \eta|| \mathcal{M}_u(t_0)\right) \\
-	&\quad\quad\leq 	\mathbb{P}\left(  \sup_{ijk, s \in S} |\nabla^3_{ijk}Y(s)|  > \frac{u\eta}{2D^{3/2}h} \, \Big| \Big| \, \mathcal{M}_u(t_0)\right)
+	&\quad\quad\leq \frac{\mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right]}{\mathbb{E}\left[ \left| \det( \nabla^2 Y(t_0))\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]}
 	\\&\quad\quad\quad\quad+\frac{\mathbb{E}\left[\left| \det(\nabla^2 Y(t_0)) \right| 1\left[  \left\lVert \frac{\nabla^2 Y(t_0)}{Y(t_0)} + \Lambda(t_0) \right\rVert > \eta, Y(t_0) > u \right] \middle| \nabla Y(t_0) = 0 \right]}{\mathbb{E}\left[ \left| \det( \nabla^2 Y(t_0))\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]}.
 \end{align*}
-Taking the limit as $u \rightarrow \infty$, the first term converges to zero by Lemma \ref{nabla3}. Instead for the second term, let $ V = \nabla^2 Y(t_0) + \Lambda(t_0)Y(t_0) $, then the distribution of $ V $ conditional on $ \nabla Y(t_0) = 0 $ is Gaussian and doesn't depend on $ Y(t_0) $ (with pdf $p'_{V} := p_{V|\nabla Y(t_0) = 0} $). We can thus write (and expand as in \cite{Adler1981} Theorem 6.3.1) the numerator of the second term as
+Applying Lemma \ref{lem:denom}, $\mathbb{E}\left[ \left| \det( \nabla^2 Y(t_0))\right| 1[Y(t_0) > u, \nabla^2 Y(t_0) \prec 0] \middle| \nabla Y(t_0) = 0 \right]$ is of order $u^{D-1}$.  Taking the limit as $u \rightarrow \infty$ it follows that the first term converges to zero.
+
+Instead for the second term, let us consider the numerator since the order of the denominator is known. To do so let $ V = \nabla^2 Y(t_0) + \Lambda(t_0)Y(t_0) $, then the distribution of $ V $ conditional on $ \nabla Y(t_0) = 0 $ is Gaussian and is independent of $ Y(t_0) $ (with pdf $p'_{V} := p_{V|\nabla Y(t_0) = 0} $). We can thus write (and expand as in \cite{Adler1981} Theorem 6.3.1) the numerator of the second term as
 \begin{align*}
 	&\left| \int_{u}^{\infty} \phi(y) \int_{\mathbb{R}^{D(D+1)/2}} \det\left( v - y\Lambda(t_0)\right) 1\left[ \left\lVert v\right\rVert > y\eta\right] p'_V(v) \,dv \,dy \right|\\
 	\\
@@ -1401,7 +1364,50 @@ where $W'(t) = \sup_{s \in S} \left| \nabla^3_{ij}Y(s) - a_{s,t}\nabla Y(t)  -b_
 \end{align*}
 Taking limits as $r \rightarrow 0$, the first two terms converge to zero by Lesbesgue's continuity theorem. The third term is $O(u^{k-2}e^{-u^2/2\sigma^2})$ and so is negligible with respect to the denominator in the limit which converges and has a highest order term of the form $u^{k-1}e^{-u^2/2\sigma^2}$. As such it follows that $\mathbb{P}\left( \left\lVert  \nabla Y(t_0) \right\rVert > \eta || \mathcal{M}_u(t_0)\right) \rightarrow 0$ as $ u \rightarrow \infty$ as required.
 
-
+\subsubsection{Proof of Lemma \ref{nabla3}}
+\begin{proof}
+	For each $u \in\mathbb{R}$, let $$ A_u' = \left\lbrace \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u), Y(t_0) > u \right\rbrace. $$ Then, applying Lemma \ref{lem:order}, we have
+	\begin{align*}\label{eq:rat2}
+		&\mathbb{P}\left( \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u) \, \Big|\Big| \, \mathcal{M}_u(t_0) \right)  \\
+		&\hspace{3cm}=\limsup_{r \rightarrow 0} \frac{\mathbb{P}\left(  \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u), \mathcal{M}_u(B_r(t_0)) \right)}{\mathbb{P}\left( \mathcal{M}_u(B_r(t_0)) \right)} \\
+		&\hspace{3cm}= \limsup_{r \rightarrow 0} \frac{\mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right] + o(r^D)}{\mathbb{E}\left[ \mu(B_r(t_0))1[ Y(t_0) > u ]\right] + o(r^D)}
+	\end{align*}
+	where in particular, by Lemma \ref{lem:upperbound},
+	\begin{equation*}
+		\mathbb{E}\left[\mu(B_r(t_0))1[A_u'] \right] \leq \lim_{\epsilon \rightarrow 0}\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right].
+	\end{equation*}
+	where $ N_{\epsilon} $ is defined as in the proof of Lemma \ref{lem:upperbound}. For $ \epsilon > 0 $,
+	\begin{align*}
+		\mathbb{E}\left[ N_{\epsilon} 1[A_u'] \right] &\leq \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1[A_u'] \right] \,dt\\
+		&\leq \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u), Y(t_0) > u \right]  \right] \,dt.
+	\end{align*}
+	Applying Lemma \ref{Wlem}, defining $W(t) = W_{ijk}(t)$ as in the statement of the lemma, we have
+	\begin{align*}
+		&\lim_{\epsilon \rightarrow 0} \int_{B_r(t_0)} \mathbb{E}\left[ \delta_{\epsilon}(\nabla Y(t))\left| \det(\nabla^2 Y(t)) \right|1\left[ \sup_{s \in S'} \left| \nabla^3_{ijk}Y(s) \right| > f(u), Y(t_0) > u \right]  \right] \,dt \\
+		&\hspace{1cm}\leq \int_{B_r(t_0)}\mathbb{P}\left(3 W(t) > f(u) \right) \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\
+		&\hspace{2cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left| \det(\nabla^2 Y(t)) \right|1\left[ |Y(t_0)| > \max( f(u) B^{-1}/3, u)\right]  \middle| \nabla Y(t) = 0 \right] \,dt\\
+		&\hspace{4cm}+\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt.
+	\end{align*}
+	The middle term can be seen to be $ O(f(u)^{D-1}e^{-f(u)^2/18\sigma^2}) $ by arguing as in the proof of Lemma \ref{lem:denom}. As such, combining these bounds over all $i,j,k$, it follows that $ \mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right] $ is bounded above by
+	\begin{align*}
+		\int_{B_r(t_0)}\mathbb{P}\left(3 W(t) > f(u)\right)& \mathbb{E}\left[|Y(t_0)^D \det(L_t)| 1\left[ Y(t_0) > u \right]  \middle|\nabla Y(t) = 0 \right]  \,dt\\ &+ 
+		\int_{B_r(t_0)} \mathbb{E}\left[ \left|p_t(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t) = 0 \right] \,dt 
+	\end{align*}
+	plus lower order terms.	It follows, applying Lebesgue's Continuity Theorem, that we can bound $ \lim_{r \rightarrow 0} r^{-D}\mathbb{E}\left[ \mu(B_r(t_0))1[A_u'] \right]  $ by
+	\begin{align*}
+		\mathbb{P}\left( W(t_0) > \frac{f(u)}{3} \right) &\mathbb{E}\left[|Y(t_0)^D \det(\Lambda(0))| 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t_0) = 0 \right]\\
+		&+ \mathbb{E}\left[ \left|p_0(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t_0) = 0 \right]
+	\end{align*}
+	since $ L_0 = \mathbb{E}\left(Y(t_0)\nabla Y(t_0)\right) = -\Lambda(0) $. Arguing as in the proof of XXX, $$\mathbb{E}\left[ \left|p_0(Y(t_0)) \right|1\left[ Y(t_0) > u \right] | \nabla Y(t_0) = 0 \right]$$ is bounded above by a polynomial in $u$ of degree $ D-2$. Now, since $ Y(t_0) $ is independent of $ \nabla Y(t_0), $ it follows that
+	\begin{equation*}
+		\mathbb{E}\left[|Y(t_0)^D | 1\left[ Y(t_0) > u \right]  \middle| \nabla Y(t_0) = 0 \right] = 	\mathbb{E}\left[|Y(t_0)^D | 1\left[ Y(t_0) > u \right] \right] \int_{u}^{\infty} y^D \phi(y) \,dy.
+	\end{equation*}
+	and so the highest order term in the numerator is
+	\begin{equation*}
+		\det(\Lambda(0))\mathbb{P}\left(W(t_0) > \frac{f(u)}{3}\right)\left( \frac{\sigma^2}{2\pi} \right)^{1/2}u^{D-1}e^{-u^2/2\sigma^2}.
+	\end{equation*}
+	The highest order term in the denominator of  \eqref{eq:rat2} is of order $ u^{D-1}e^{-u^2/2\sigma^2} $, see Lemma \ref{lem:denom}. As such it follows that the lower order terms in the numerator are negligible in the limit as $ u \rightarrow \infty$ including the $O(f(u)^{D-1}e^{-f(u)^2/18\sigma^2}) $ term discussed previously as $f(u) = \omega(u^2)$. Considering on the highest order term of the numerator then, it follows that \eqref{eq:rat2} goes to zero as $ u \rightarrow \infty $ because $ \mathbb{P}\left(W(t_0) > \frac{f(u)}{3}\right)$ converges to 0. It follows that \eqref{eq:main1} converges to 0 and so in particular \eqref{eq:firstterm} converges to zero. Combining this with the results for the second and the third term in \eqref{eq:secondterms} yields the overall result.
+\end{proof}
 
 %% What happens here is that once you switch the integrals, X(l) is fixed. So for r s.t
 %X(l)r > eta/2 the indicator is zero so for sure the limit is zero no matter what power of r is used!!
@@ -1432,6 +1438,8 @@ Here we continue the proof of Theorem \ref{thm:flim}. See the main text for the 
 	\end{align*}
 	This converges to zero as $u \rightarrow \infty$ by muliple applications of Lemma \ref{nabla3}.
 	\end{proof}
+	
+
 
 \subsection{Proofs for Section \ref{SS:manifold}}
 
